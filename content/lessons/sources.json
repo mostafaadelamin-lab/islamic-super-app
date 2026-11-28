@@ -1,5 +1,5 @@
 {
-  "note": "Lesson series (audio, streamed or downloaded per lesson). Built by tools/lessons_build.py. Sources = archive.org items (docs/CONTENT_SOURCES.md), never shown in the app. Owner approved list 2026-11-23. \"sharawi\": series shown in the Sha'rawi section (owner 2026-11-23), not in the lesson list.",
+  "note": "Lesson series (audio, streamed or downloaded per lesson). Built by tools/lessons_build.py. Sources = archive.org items (docs/CONTENT_SOURCES.md), never shown in the app. Owner approved list 2026-11-23. \"sharawi\": series shown in the Sha'rawi section (owner 2026-11-23), not in the lesson list. \"videoSeries\" (owner 2026-11-28, tajweed): published YouTube lessons, watched in the official embed only (no listen/download); a series \"videos\" list = the same lessons on YouTube, one id per audio lesson.",
   "topics": [
     {
       "id": "aqeedah",
@@ -35,6 +35,11 @@
       "id": "quran",
       "ar": "مع القرآن",
       "en": "With the Quran"
+    },
+    {
+      "id": "tajweed",
+      "ar": "أحكام التلاوة والتجويد",
+      "en": "Tajweed (reciting rules)"
     },
     {
       "id": "family",
@@ -396,6 +401,29 @@
       "groups": [
         "egypt"
       ]
+    },
+    {
+      "id": "habba",
+      "ar": "الشيخ رزق خليل حبّة",
+      "en": "Sheikh Rizq Khalil Habba",
+      "groups": [
+        "azhar",
+        "egypt"
+      ]
+    },
+    {
+      "id": "ruzaiqi",
+      "ar": "الشيخ أحمد الرزيقي",
+      "en": "Sheikh Ahmed Al-Ruzaiqi",
+      "groups": [
+        "egypt"
+      ]
+    },
+    {
+      "id": "salama",
+      "ar": "القارئ ياسر سلامة",
+      "en": "Reciter Yasser Salama",
+      "groups": []
     }
   ],
   "series": [
@@ -1047,6 +1075,101 @@
       ]
     },
     {
+      "id": "tajweed-habba",
+      "topic": "tajweed",
+      "sheikh": "habba",
+      "ar": "أحكام التلاوة",
+      "en": "The rules of recitation",
+      "items": [
+        "IslamicTape-226"
+      ]
+    },
+    {
+      "id": "tajweed-alaa",
+      "topic": "tajweed",
+      "sheikh": "alaa",
+      "ar": "تعلّم التجويد بطريقة عملية مبسّطة",
+      "en": "Learn tajweed the simple, practical way",
+      "items": [
+        "tajweed_lesson_1",
+        "tajweed_lesson_2",
+        "tajweed_lesson_3",
+        "tajweed_lesson_4",
+        "tajweed_lesson_5",
+        "tajweed_lesson_6"
+      ],
+      "videos": [
+        "exqxpd33s1Q",
+        "mgKuf7JMYQg",
+        "P9gOC0jKqpU",
+        "VKxwdOPBLt4",
+        "hp-GlZQhBEk",
+        "Th6uDpvHxrQ"
+      ]
+    },
+    {
+      "id": "tajweed-ruzaiqi",
+      "topic": "tajweed",
+      "sheikh": "ruzaiqi",
+      "ar": "الجامع لأحكام التلاوة",
+      "en": "The rules of recitation, applied",
+      "items": [
+        "Tajweed-Rules-Sheikh-Ahmed-Al-Ruzaiqi"
+      ],
+      "names": [
+        "حلقة البرنامج رقم ٣٦",
+        "حلقة البرنامج رقم ٣٧",
+        "حلقة البرنامج رقم ٣٨",
+        "حلقة البرنامج رقم ٣٩",
+        "حلقة البرنامج رقم ٤٠",
+        "حلقة البرنامج رقم ٤١",
+        "حلقة البرنامج رقم ٤٢",
+        "حلقة البرنامج رقم ٤٣",
+        "حلقة البرنامج رقم ٤٤",
+        "حلقة البرنامج رقم ٤٥",
+        "حلقة البرنامج رقم ٤٦",
+        "حلقة البرنامج رقم ٤٧",
+        "حلقة البرنامج رقم ٤٨",
+        "حلقة البرنامج رقم ٤٩",
+        "حلقة البرنامج رقم ٥٠",
+        "حلقة البرنامج رقم ٥١",
+        "حلقة البرنامج رقم ٥٢",
+        "حلقة البرنامج رقم ٥٣",
+        "حلقة البرنامج رقم ٥٤",
+        "حلقة البرنامج رقم ٥٥",
+        "حلقة البرنامج رقم ٥٦",
+        "حلقة البرنامج رقم ٥٧",
+        "حلقة البرنامج رقم ٥٨",
+        "حلقة البرنامج رقم ٥٩",
+        "حلقة البرنامج رقم ٦٠",
+        "حلقة البرنامج رقم ٦١",
+        "حلقة البرنامج رقم ٦٢",
+        "حلقة البرنامج رقم ٦٣",
+        "حلقة البرنامج رقم ٦٤",
+        "حلقة البرنامج رقم ٦٥",
+        "حلقة البرنامج رقم ٦٦",
+        "حلقة البرنامج رقم ٦٧",
+        "حلقة البرنامج رقم ٦٨",
+        "حلقة البرنامج رقم ٦٩",
+        "حلقة البرنامج رقم ٧٠",
+        "حلقة البرنامج رقم ٧١",
+        "حلقة البرنامج رقم ٧٢",
+        "حلقة البرنامج رقم ٧٣",
+        "حلقة البرنامج رقم ٧٤",
+        "حلقة البرنامج رقم ٧٥",
+        "حلقة البرنامج رقم ٧٦",
+        "حلقة البرنامج رقم ٧٧",
+        "حلقة البرنامج رقم ٧٨",
+        "حلقة البرنامج رقم ٧٩",
+        "حلقة البرنامج رقم ٨٠",
+        "حلقة البرنامج رقم ٨١",
+        "حلقة البرنامج رقم ٨٢",
+        "حلقة البرنامج رقم ٨٣",
+        "حلقة البرنامج رقم ٨٤",
+        "حلقة البرنامج رقم ٨٥"
+      ]
+    },
+    {
       "id": "usra-tayeb",
       "topic": "family",
       "sheikh": "tayeb",
@@ -1579,6 +1702,93 @@
         "يونس",
         "زكريا",
         "عيسى"
+      ]
+    }
+  ],
+  "videoSeries": [
+    {
+      "id": "tajweed-azhar-rattil",
+      "topic": "tajweed",
+      "sheikh": "azhar",
+      "ar": "حملة «ورتِّل القرآن»",
+      "en": "«Recite the Quran» campaign",
+      "playlist": "PLznkin5eO9r5-tpmqmfQaK2eGFCwZP0GR",
+      "episodes": [
+        {
+          "y": "faz1jMJYGLk",
+          "t": "بداية الحملة: خطوة بخطوة مع أحكام التلاوة",
+          "s": 371
+        },
+        {
+          "y": "T4_nBvLmKNQ",
+          "t": "الدرس الأول: حروف الهجاء المفردة",
+          "s": 736
+        },
+        {
+          "y": "7fw0BOraE40",
+          "t": "الدرس الثاني: حروف الهجاء المركّبة",
+          "s": 610
+        },
+        {
+          "y": "iGRVanrS1fE",
+          "t": "الدرس الثالث: الحروف المقطّعة في فواتح السور",
+          "s": 239
+        },
+        {
+          "y": "arvHs0D_1PM",
+          "t": "الدرس الرابع: نطق الحركات",
+          "s": 354
+        }
+      ]
+    },
+    {
+      "id": "tajweed-salama-2min",
+      "topic": "tajweed",
+      "sheikh": "salama",
+      "ar": "تعلّم التجويد في دقيقتين",
+      "en": "Tajweed in two minutes",
+      "playlist": "PLV2pvap3uE6CIve876vyPqezOUsSXLCww",
+      "episodes": [
+        {
+          "y": "zCY3n64fxN4",
+          "t": "أحكام النون الساكنة والتنوين (١)",
+          "s": 134
+        },
+        {
+          "y": "sTMXoR_SUNA",
+          "t": "أحكام النون الساكنة والتنوين (٢)",
+          "s": 146
+        },
+        {
+          "y": "s1iVxMx_sPo",
+          "t": "أحكام الميم الساكنة",
+          "s": 131
+        },
+        {
+          "y": "GMFOhwsH6z0",
+          "t": "أحكام النون والميم المشدّدتين",
+          "s": 106
+        },
+        {
+          "y": "N_j6U9LVz6Y",
+          "t": "حكم القلقلة",
+          "s": 128
+        },
+        {
+          "y": "mf9P3PYWfnc",
+          "t": "المدّ بسبب الهمز",
+          "s": 179
+        },
+        {
+          "y": "pYvWqsmZsMg",
+          "t": "المدّ بسبب السكون",
+          "s": 118
+        },
+        {
+          "y": "0BBdLpJLDFA",
+          "t": "المدّ اللازم الحرفي",
+          "s": 153
+        }
       ]
     }
   ]

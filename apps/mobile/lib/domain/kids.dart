@@ -62,7 +62,7 @@ class KidsEpisode {
 }
 
 class KidsSeries {
-  const KidsSeries({required this.id, required this.group, required this.episodes});
+  const KidsSeries({required this.id, required this.group, required this.episodes, this.audioOnly = false});
 
   /// Also the download folder name ("kids-…": saved as video files).
   final String id;
@@ -70,6 +70,9 @@ class KidsSeries {
   /// "prophets" or "stories".
   final String group;
   final List<KidsEpisode> episodes;
+
+  /// Sound-only files (mp3, «تحفة الأطفال»): listen and download, no «watch» button.
+  final bool audioOnly;
 }
 
 class KidsContent {
@@ -137,6 +140,7 @@ class KidsContent {
           KidsSeries(
             id: s['id'] as String,
             group: s['group'] as String,
+            audioOnly: s['audio'] == true,
             episodes: [for (final e in s['episodes'] as List) _episode(e as Map<String, dynamic>)],
           ),
       ],

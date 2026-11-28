@@ -57,6 +57,8 @@ class KidsScreen extends StatelessWidget {
             final prophetsNew = k.byId('kids-prophets-new');
             final prophets3d = k.byId('kids-prophets-3d');
             final rasoul = k.byId('kids-rasoul');
+            final tajweedCartoon = k.byId('kids-tajweed-cartoon');
+            final tuhfa = k.byId('kids-tuhfa');
             final ramadan = k.byId('kids-ramadan');
             return ListView(
               key: const Key('kidsHub'),
@@ -74,6 +76,15 @@ class KidsScreen extends StatelessWidget {
                   l.kidsTeacherSub,
                   () => push(TeacherMushafScreen(content: k)),
                 ),
+                // Owner 2026-11-28: tajweed for children (cartoon + «تحفة الأطفال» read aloud), after the Mushaf.
+                if (tajweedCartoon != null || tuhfa != null)
+                  tile('tajweed', RIcons.quran, l.kidsTajweed, l.kidsTajweedSub, () {
+                    final choices = [
+                      if (tajweedCartoon != null) (tajweedCartoon, l.kidsTajweedCartoon, l.kidsTajweedCartoonSub),
+                      if (tuhfa != null) (tuhfa, l.kidsTuhfa, l.kidsTuhfaSub),
+                    ];
+                    push(KidsSeriesScreen(series: choices.first.$1, title: l.kidsTajweed, choices: choices));
+                  }),
                 if (prophets != null)
                   tile('prophets', RIcons.video, l.kidsProphets, l.kidsProphetsSub, () {
                     final choices = [
@@ -332,16 +343,17 @@ class _KidsSeriesScreenState extends State<KidsSeriesScreen> {
                               Wrap(
                                 spacing: DesignTokens.spaceSm,
                                 children: [
-                                  FilledButton.tonalIcon(
-                                    key: Key('kidsWatch.${e.id}'),
-                                    icon: const RIcon(RIcons.play, size: 18),
-                                    label: Text(l.kidsWatch),
-                                    onPressed: () => Navigator.of(context).push(
-                                      MaterialPageRoute<void>(
-                                        builder: (_) => KidsVideoScreen(series: series, episode: e),
+                                  if (!series.audioOnly)
+                                    FilledButton.tonalIcon(
+                                      key: Key('kidsWatch.${e.id}'),
+                                      icon: const RIcon(RIcons.play, size: 18),
+                                      label: Text(l.kidsWatch),
+                                      onPressed: () => Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) => KidsVideoScreen(series: series, episode: e),
+                                        ),
                                       ),
                                     ),
-                                  ),
                                   OutlinedButton.icon(
                                     key: Key('kidsListen.${e.id}'),
                                     icon: RIcon(listening ? RIcons.pause : RIcons.headphones, size: 18),

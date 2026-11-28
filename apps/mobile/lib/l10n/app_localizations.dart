@@ -3536,6 +3536,30 @@ abstract class AppLocalizations {
   /// **'Stories from the Seerah and short meaningful stories'**
   String get kidsStoriesSub;
 
+  /// shared key "kids.tajweed"
+  ///
+  /// In en, this message translates to:
+  /// **'Learn tajweed'**
+  String get kidsTajweed;
+
+  /// shared key "kids.tajweedCartoon"
+  ///
+  /// In en, this message translates to:
+  /// **'«Tajweed story» cartoon'**
+  String get kidsTajweedCartoon;
+
+  /// shared key "kids.tajweedCartoonSub"
+  ///
+  /// In en, this message translates to:
+  /// **'30 episodes: letter sounds, their qualities and the reciting rules, told as a story'**
+  String get kidsTajweedCartoonSub;
+
+  /// shared key "kids.tajweedSub"
+  ///
+  /// In en, this message translates to:
+  /// **'The «Tajweed story» cartoon and the Tuhfat al-Atfal poem read aloud'**
+  String get kidsTajweedSub;
+
   /// shared key "kids.teacher"
   ///
   /// In en, this message translates to:
@@ -3655,6 +3679,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teach your child'**
   String get kidsTitle;
+
+  /// shared key "kids.tuhfa"
+  ///
+  /// In en, this message translates to:
+  /// **'Tuhfat al-Atfal, read aloud'**
+  String get kidsTuhfa;
+
+  /// shared key "kids.tuhfaSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Read by Sheikh Saad Al-Ghamdi, chapter by chapter to make it easy to learn by heart'**
+  String get kidsTuhfaSub;
 
   /// shared key "kids.videoError"
   ///
@@ -4099,6 +4135,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Understand your religion'**
   String get lessonsTitle;
+
+  /// shared key "lessons.video"
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get lessonsVideo;
+
+  /// shared key "lessons.videoCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} videos'**
+  String lessonsVideoCount(String n);
+
+  /// shared key "lessons.videoNote"
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons published on YouTube: watched here and need internet; no listening or download.'**
+  String get lessonsVideoNote;
+
+  /// shared key "lessons.watch"
+  ///
+  /// In en, this message translates to:
+  /// **'Watch this lesson on video'**
+  String get lessonsWatch;
 
   /// shared key "library.allRiwayat"
   ///

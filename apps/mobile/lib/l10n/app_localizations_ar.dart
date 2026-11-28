@@ -1940,6 +1940,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kidsStoriesSub => 'قصص من السيرة وقصص قصيرة هادفة';
 
   @override
+  String get kidsTajweed => 'تعلّم التجويد';
+
+  @override
+  String get kidsTajweedCartoon => 'كرتون «حكاية التجويد»';
+
+  @override
+  String get kidsTajweedCartoonSub => '٣٠ حلقة: مخارج الحروف وصفاتها وأحكام التلاوة بأسلوب قصصي';
+
+  @override
+  String get kidsTajweedSub => 'كرتون «حكاية التجويد» ومتن «تحفة الأطفال» مسموعًا';
+
+  @override
   String get kidsTeacher => 'المصحف المعلّم للأطفال';
 
   @override
@@ -2004,6 +2016,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kidsTitle => 'علّم طفلك';
+
+  @override
+  String get kidsTuhfa => 'متن «تحفة الأطفال» مسموعًا';
+
+  @override
+  String get kidsTuhfaSub => 'بصوت الشيخ سعد الغامدي، مقسّم باب باب ليسهل حفظه';
 
   @override
   String get kidsVideoError => 'تعذّر تشغيل الفيديو. تأكد من الاتصال بالإنترنت أو حمّل الحلقة أولًا.';
@@ -2266,6 +2284,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lessonsTitle => 'افهم دينك';
+
+  @override
+  String get lessonsVideo => 'فيديو';
+
+  @override
+  String lessonsVideoCount(String n) {
+    return '$n فيديو';
+  }
+
+  @override
+  String get lessonsVideoNote => 'دروس منشورة على يوتيوب: تُشاهد هنا وتحتاج إنترنت، وليس لها استماع أو تحميل.';
+
+  @override
+  String get lessonsWatch => 'شاهد الدرس بالفيديو';
 
   @override
   String get libraryAllRiwayat => 'كل الروايات';

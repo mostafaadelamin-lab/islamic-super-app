@@ -127,6 +127,51 @@
         {"file": "هل انسحبت؟؟ متسابق غريب! - كوميكس شهر رمضان الهادف للأطفال.mp4", "title": "متسابق غريب!"},
         {"file": "هل مل الله منك؟- كوميكس شهر رمضان الهادف للأطفال.mp4", "title": "هل ملّ الله منك؟"}
       ]
-    }
+    },
+    {"id": "kids-tajweed-cartoon", "group": "tajweed", "youtube": true, "episodes": [
+        {"youtube": "mBos4bGbrOs", "title": "الحلقة ١: مدينة التجويد", "seconds": 902},
+        {"youtube": "WbsRIoMjKlM", "title": "الحلقة ٢: مخارج الحروف", "seconds": 876},
+        {"youtube": "WUtuYyjblkw", "title": "الحلقة ٣: مراجعة مخارج الحروف مع التطبيق", "seconds": 828},
+        {"youtube": "-PyuAx-97s4", "title": "الحلقة ٤: صفات الحروف", "seconds": 927},
+        {"youtube": "MDoQkOx1h5s", "title": "الحلقة ٥", "seconds": 811},
+        {"youtube": "S3_jO_Y8Y8s", "title": "الحلقة ٦", "seconds": 493},
+        {"youtube": "nwph9wGiRSw", "title": "الحلقة ٧", "seconds": 1095},
+        {"youtube": "K8FsW8hKm_E", "title": "الحلقة ٨", "seconds": 626},
+        {"youtube": "1XEKMPw-TlQ", "title": "الحلقة ٩", "seconds": 861},
+        {"youtube": "pYmlAno84J8", "title": "الحلقة ١٠", "seconds": 1047},
+        {"youtube": "QQcFd_850P4", "title": "الحلقة ١١", "seconds": 872},
+        {"youtube": "meJppOQ5_fA", "title": "الحلقة ١٢", "seconds": 1085},
+        {"youtube": "yhmA7vG-ubo", "title": "الحلقة ١٣", "seconds": 806},
+        {"youtube": "TyEoj0nhz90", "title": "الحلقة ١٤", "seconds": 955},
+        {"youtube": "Kb3HIaMPgJs", "title": "الحلقة ١٥", "seconds": 869},
+        {"youtube": "S1n9uPHZuyg", "title": "الحلقة ١٦", "seconds": 1128},
+        {"youtube": "Jsm0EbpYJpo", "title": "الحلقة ١٧", "seconds": 871},
+        {"youtube": "zieOYbGs7G4", "title": "الحلقة ١٨", "seconds": 1006},
+        {"youtube": "tIRtbBtyKVg", "title": "الحلقة ١٩", "seconds": 794},
+        {"youtube": "rUj0cqcWz30", "title": "الحلقة ٢٠", "seconds": 687},
+        {"youtube": "FJYbqbT0Xs8", "title": "الحلقة ٢١", "seconds": 750},
+        {"youtube": "zu-n2kKpZjQ", "title": "الحلقة ٢٢", "seconds": 767},
+        {"youtube": "NgWk4g5IzRE", "title": "الحلقة ٢٣", "seconds": 621},
+        {"youtube": "rlUzG1A7XW8", "title": "الحلقة ٢٤", "seconds": 739},
+        {"youtube": "QsQhqB0NgNU", "title": "الحلقة ٢٥", "seconds": 681},
+        {"youtube": "M6a3Hn2WOUw", "title": "الحلقة ٢٦", "seconds": 869},
+        {"youtube": "JalKYQbZXa0", "title": "الحلقة ٢٧", "seconds": 689},
+        {"youtube": "VEH0bVao93I", "title": "الحلقة ٢٨", "seconds": 860},
+        {"youtube": "IbHR5YUVPUg", "title": "الحلقة ٢٩", "seconds": 877},
+        {"youtube": "0MSfGJK-c7I", "title": "الحلقة ٣٠", "seconds": 422}
+      ]},
+    {"id": "kids-tuhfa", "group": "tajweed", "archive": "Tou7fatAl-AtfalSaadAl-GhamediSaaidChabou", "audio": true, "episodes": [
+        {"file": "2-1-.mp3", "title": "المقدّمة"},
+        {"file": "2-2-.mp3", "title": "أحكام النون الساكنة والتنوين"},
+        {"file": "2-3-4--.mp3", "title": "أحكام الميم الساكنة، والنون والميم المشدّدتين"},
+        {"file": "2-5-.mp3", "title": "حكم لام «أل» ولام الفعل"},
+        {"file": "2-6-.mp3", "title": "المثلان والمتقاربان والمتجانسان"},
+        {"file": "2-7-.mp3", "title": "أقسام المدّ"},
+        {"file": "2-8-.mp3", "title": "أحكام المدّ"},
+        {"file": "2-9-.mp3", "title": "أقسام المدّ اللازم"},
+        {"file": "2-10-.mp3", "title": "الخاتمة"},
+        {"file": "1-2--.mp3", "title": "المتن كاملًا"},
+        {"file": "1-1-التعريف بتحفة الأطفال والمصنف.mp3", "title": "التعريف بالمتن ومؤلّفه"}
+      ]}
   ]
 }

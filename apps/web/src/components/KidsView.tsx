@@ -23,11 +23,14 @@ function EpisodeRow({
   locale,
   open,
   setOpen,
+  audio = false,
 }: {
   ep: KidsEpisode;
   locale: Locale;
   open: string | null;
   setOpen: (v: string | null) => void;
+  /** A sound-only series: no «watch» button. */
+  audio?: boolean;
 }) {
   const n = (v: number): string => localizeDigits(v, locale);
   const watching = open === `v:${ep.id}`;
@@ -46,14 +49,16 @@ function EpisodeRow({
           <strong>{ep.title}</strong>
           {meta.length ? <div className="muted small">{meta.join(" · ")}</div> : null}
         </div>
-        <button
-          type="button"
-          className={`btn btn-sm${watching ? " btn-primary" : ""}`}
-          aria-pressed={watching}
-          onClick={() => setOpen(watching ? null : `v:${ep.id}`)}
-        >
-          <Icon name="video" /> {t(locale, "kids.watch")}
-        </button>
+        {audio ? null : (
+          <button
+            type="button"
+            className={`btn btn-sm${watching ? " btn-primary" : ""}`}
+            aria-pressed={watching}
+            onClick={() => setOpen(watching ? null : `v:${ep.id}`)}
+          >
+            <Icon name="video" /> {t(locale, "kids.watch")}
+          </button>
+        )}
         <button
           type="button"
           className={`btn btn-sm${listening ? " btn-primary" : ""}`}
@@ -163,7 +168,14 @@ function SeriesBlock({
         data-testid={`kids-series-${series.id}`}
       >
         {series.episodes.map((ep) => (
-          <EpisodeRow key={ep.id} ep={ep} locale={locale} open={open} setOpen={setOpen} />
+          <EpisodeRow
+            key={ep.id}
+            ep={ep}
+            locale={locale}
+            open={open}
+            setOpen={setOpen}
+            audio={series.audio}
+          />
         ))}
       </ul>
     </>
@@ -251,10 +263,35 @@ function ProphetsPicker({
   );
 }
 
+/** Strings of «تعلّم التجويد» (owner 2026-11-28), kept with this page so an update stays small. */
+const TAJWEED_STR: Record<"ar" | "en", Record<string, string>> = {
+  ar: {
+    "kids.tajweed": "تعلّم التجويد",
+    "kids.tajweedSub": "كرتون «حكاية التجويد» ومتن «تحفة الأطفال» مسموعًا",
+    "kids.tajweedCartoon": "كرتون «حكاية التجويد»",
+    "kids.tajweedCartoonSub": "٣٠ حلقة: مخارج الحروف وصفاتها وأحكام التلاوة بأسلوب قصصي",
+    "kids.tuhfa": "متن «تحفة الأطفال» مسموعًا",
+    "kids.tuhfaSub": "بصوت الشيخ سعد الغامدي، مقسّم باب باب ليسهل حفظه",
+  },
+  en: {
+    "kids.tajweed": "Learn tajweed",
+    "kids.tajweedSub": "The «Tajweed story» cartoon and the Tuhfat al-Atfal poem read aloud",
+    "kids.tajweedCartoon": "«Tajweed story» cartoon",
+    "kids.tajweedCartoonSub":
+      "30 episodes: letter sounds, their qualities and the reciting rules, told as a story",
+    "kids.tuhfa": "Tuhfat al-Atfal, read aloud",
+    "kids.tuhfaSub": "Read by Sheikh Saad Al-Ghamdi, chapter by chapter to make it easy to learn by heart",
+  },
+};
+const kt = (locale: Locale, key: string): string =>
+  TAJWEED_STR[locale === "ar" ? "ar" : "en"][key] ?? t(locale, key);
+
 // Kids order (owner 2026-11-21): teaching Mushaf, prophets (drop-down of the three series), stories,
 // books, hadith, adhkar cards, wudu, salah, ruqyah.
 const SECTIONS: readonly [string, IconName][] = [
   ["teacher", "quran"],
+  // Owner 2026-11-28: tajweed for children, after the teaching Mushaf.
+  ["tajweed", "quran"],
   ["prophets", "book"],
   ["stories", "kids"],
 ];
@@ -299,13 +336,16 @@ export function KidsView({ locale }: { locale: Locale }) {
                 <Icon name={icon} />
               </span>
               <span className="tile-text">
-                <strong>{t(locale, `kids.${id}`)}</strong>
-                <span className="muted small">{t(locale, `kids.${id}Sub`)}</span>
+                <strong>{kt(locale, `kids.${id}`)}</strong>
+                <span className="muted small">{kt(locale, `kids.${id}Sub`)}</span>
               </span>
             </button>
           </li>
         ))}
-        <KidsLearnTiles locale={locale} ids={["books", "hadith", "cards", "wudu", "salah", "islam", "iman"]} />
+        <KidsLearnTiles
+          locale={locale}
+          ids={["books", "hadith", "cards", "wudu", "salah", "islam", "iman"]}
+        />
         <li>
           <Link className="tile tile-sm" href={href(locale, "kids/ruqyah")} data-testid="kids-tab-ruqyah">
             <span className="tile-icon">
@@ -319,6 +359,26 @@ export function KidsView({ locale }: { locale: Locale }) {
         </li>
       </ul>
       <section className="kids-section">
+        {tab === "tajweed" ? (
+          <>
+            <SeriesBlock
+              series={KIDS.series.find((s) => s.id === "kids-tajweed-cartoon")}
+              locale={locale}
+              title={kt(locale, "kids.tajweedCartoon")}
+              sub={`${kt(locale, "kids.tajweedCartoonSub")} · ${t(locale, "kids.ytNote")}`}
+              open={open}
+              setOpen={setOpen}
+            />
+            <SeriesBlock
+              series={KIDS.series.find((s) => s.id === "kids-tuhfa")}
+              locale={locale}
+              title={kt(locale, "kids.tuhfa")}
+              sub={`${kt(locale, "kids.tuhfaSub")} · ${t(locale, "kids.offlineNote")}`}
+              open={open}
+              setOpen={setOpen}
+            />
+          </>
+        ) : null}
         {tab === "prophets" ? <ProphetsPicker locale={locale} open={open} setOpen={setOpen} /> : null}
         {tab === "teacher" ? (
           <>

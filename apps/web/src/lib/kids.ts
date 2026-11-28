@@ -20,6 +20,8 @@ export interface KidsEpisode {
 export interface KidsSeries {
   id: string;
   group: string;
+  /** Sound-only files (mp3, «تحفة الأطفال»): listen and download, no «watch» button. */
+  audio?: boolean;
   episodes: KidsEpisode[];
 }
 interface KidsFile {

@@ -29,6 +29,7 @@ class LessonEpisode {
     this.seconds = 0,
     this.bytes = 0,
     this.skips = const [],
+    this.youtube,
   });
 
   /// 1-based position in the series.
@@ -42,6 +43,39 @@ class LessonEpisode {
 
   /// Music stretches the player jumps over, in seconds [from, to).
   final List<(int, int)> skips;
+
+  /// The same lesson published on YouTube (owner 2026-11-28, tajweed): a «watch» button beside it.
+  final String? youtube;
+}
+
+/// One lesson published only as a YouTube video: watched in the official embed (no listening or download).
+class LessonVideo {
+  const LessonVideo({required this.index, required this.youtube, required this.title, this.seconds = 0});
+  final int index;
+  final String youtube;
+  final String title;
+  final int seconds;
+}
+
+/// A lesson series published only on YouTube (owner 2026-11-28: tajweed «فيديو» series). Kept apart from
+/// the audio series, so players, downloads and CarPlay never see it.
+class LessonVideoSeries {
+  const LessonVideoSeries({
+    required this.id,
+    required this.topic,
+    required this.sheikh,
+    required this.ar,
+    required this.en,
+    required this.episodes,
+  });
+  final String id;
+  final LessonLabel topic;
+  final LessonSheikh sheikh;
+  final String ar;
+  final String en;
+  final List<LessonVideo> episodes;
+
+  String title(bool arabic) => arabic ? ar : en;
 }
 
 class LessonSeries {
@@ -102,6 +136,7 @@ class LessonCatalog {
     required this.series,
     this.sharawi = const [],
     this.sharawiTafsir,
+    this.videos = const [],
   });
   final List<LessonLabel> topics;
   final List<LessonLabel> groups;
@@ -114,6 +149,15 @@ class LessonCatalog {
 
   /// His Quran tafsir as a card ([LessonSeries.summary], no episodes): opens the surah list.
   final LessonSeries? sharawiTafsir;
+
+  /// Video-only series (YouTube), shown first in their topic.
+  final List<LessonVideoSeries> videos;
+
+  /// [topic] null = all.
+  List<LessonVideoSeries> videosOf({String? topic}) => [
+    for (final v in videos)
+      if (topic == null || v.topic.id == topic) v,
+  ];
 
   /// Everything the lesson list shows: each Sha'rawi part right after the last series of its topic.
   List<LessonSeries> get listed {
@@ -178,6 +222,7 @@ class LessonCatalog {
             skips: [
               for (final m in (e['m'] as List?) ?? const []) (((m as List)[0] as num).toInt(), (m[1] as num).toInt()),
             ],
+            youtube: e['y'] as String?,
           ),
       ],
     );
@@ -187,6 +232,25 @@ class LessonCatalog {
       sheikhs: sheikhs,
       series: [for (final s in j['series'] as List) series(s)],
       sharawi: [for (final s in (j['sharawi'] as List?) ?? const []) series(s)],
+      videos: [
+        for (final v in (j['videos'] as List?) ?? const [])
+          LessonVideoSeries(
+            id: v['id'] as String,
+            topic: topicById[v['topic']]!,
+            sheikh: sheikhById[v['sheikh']]!,
+            ar: v['ar'] as String,
+            en: v['en'] as String,
+            episodes: [
+              for (final (i, e) in (v['episodes'] as List).indexed)
+                LessonVideo(
+                  index: i + 1,
+                  youtube: e['y'] as String,
+                  title: e['t'] as String,
+                  seconds: (e['s'] as num?)?.toInt() ?? 0,
+                ),
+            ],
+          ),
+      ],
       sharawiTafsir: switch (j['sharawiTafsir']) {
         final Map<String, dynamic> t => LessonSeries(
           id: t['id'] as String,

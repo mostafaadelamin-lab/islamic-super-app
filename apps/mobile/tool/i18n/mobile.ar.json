@@ -1311,5 +1311,15 @@
   "radio.madinah": "المسجد النبوي",
   "radio.madinahSub": "المدينة المنورة",
   "radio.videoClose": "إغلاق الفيديو",
-  "radio.videoFull": "ملء الشاشة"
+  "radio.videoFull": "ملء الشاشة",
+  "lessons.video": "فيديو",
+  "lessons.videoCount": "{n} فيديو",
+  "lessons.watch": "شاهد الدرس بالفيديو",
+  "lessons.videoNote": "دروس منشورة على يوتيوب: تُشاهد هنا وتحتاج إنترنت، وليس لها استماع أو تحميل.",
+  "kids.tajweed": "تعلّم التجويد",
+  "kids.tajweedSub": "كرتون «حكاية التجويد» ومتن «تحفة الأطفال» مسموعًا",
+  "kids.tajweedCartoon": "كرتون «حكاية التجويد»",
+  "kids.tajweedCartoonSub": "٣٠ حلقة: مخارج الحروف وصفاتها وأحكام التلاوة بأسلوب قصصي",
+  "kids.tuhfa": "متن «تحفة الأطفال» مسموعًا",
+  "kids.tuhfaSub": "بصوت الشيخ سعد الغامدي، مقسّم باب باب ليسهل حفظه"
 }

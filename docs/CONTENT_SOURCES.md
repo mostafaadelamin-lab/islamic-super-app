@@ -200,4 +200,13 @@ Shelf books (saaid id, title, author):
 | Word meanings (gharib, 6104 words) | «السراج في بيان غريب القرآن», Dr Muhammad ibn Abd al-Aziz al-Khudairi (1st ed. 1429H), Quranpedia dump `meanings.json.gz` (book 491); `tools/word_meanings.py` → `content/word-meanings/dist/siraj.v1.json` | Quranpedia licence allows in-app use; the contemporary book stays its author's property |
 | Dhikr reminder sounds | clips of the bundled Alafasy morning adhkar recording (audio.islamweb.net 146980), cut by `tools/dhikr_reminder_clips.py` | nothing added |
 
+## Tajweed for adults and children (2026-11-28, owner)
+
+| Content | Source | Licence / note |
+|---|---|---|
+| «افهم دينك» topic `tajweed`, audio series | archive.org `IslamicTape-226` (Sheikh Rizq Khalil Habba, Shaykh of the Egyptian Maqari', «أحكام التلاوة», 22 files); `Tajweed-Rules-Sheikh-Ahmed-Al-Ruzaiqi` (Sheikh Ahmed al-Ruzaiqi's radio programme «الجامع لأحكام التلاوة», episodes 36–85 as uploaded; titles say so); `tajweed_lesson_1` … `tajweed_lesson_6` (Eng. Alaa Hamed, «تعلم التجويد بطريقة عملية مبسطة»; the same lessons on his YouTube playlist `PL1i_D1Vw3d5PrPubon8D1z9Cl3Hl8jJsX` give each lesson a «watch» button) | free download (owner rule 2026-11-12); al-Ruzaiqi item CC BY-NC-ND 4.0 (played unedited, free app). Streamed / downloaded per lesson |
+| «افهم دينك» video-only series (`videoSeries` in `content/lessons/sources.json` → `videos` in lessons.v1.json) | YouTube: Al-Azhar's official playlist `PLznkin5eO9r5-tpmqmfQaK2eGFCwZP0GR` («ورتل القرآن»; the 1-minute trailer left out); reciter Yasser Salama `PLV2pvap3uE6CIve876vyPqezOUsSXLCww` («تعلم التجويد في دقيقتين», ordered by rule) | official embed only, no download; kept apart from the audio series (players, downloads, CarPlay) |
+| Kids «تعلّم التجويد» | YouTube playlist `PLvyGBbvV4C2vT1qzDTzj6IEigq9IQRcKr` («حكاية التجويد» cartoon, 30 episodes, FEDDA animation, way2allah watermark; re-uploaded by «حدائق الرحمن»; frames checked from YouTube thumbnails: a sheikh and a boy, letters as characters; the owner must listen-check for music); archive.org `Tou7fatAl-AtfalSaadAl-GhamediSaaidChabou` (Tuhfat al-Atfal read by Sheikh Saad al-Ghamdi, chapter files, `audio: true` = listen/download, no watch) | public uploads; rights with their publishers |
+| Left out | Dr Ayman Rushdi Suwaid (political controversy over his stance on the Syrian regime, Arabi21 / Step News 2019); Sheikh Othman al-Khamees (sectarian controversy); Badr al-Mishari (jailed; videos rule) | owner rule 2026-11-27 |
+
 A full Arabic list for the owner is kept in `E:\Quaran-App-Project\reports\قائمة-مصادر-رتل-وصل-<date>.md/.docx`; update it with every new source.

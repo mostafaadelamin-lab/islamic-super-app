@@ -89,7 +89,8 @@ for s in src['series']:
         else:
             title = e['title']
         eps.append({'id': f'{s["id"]}-{k + 1}', 'title': title, **meta(it, e['file'])})
-    series.append({'id': s['id'], 'group': s['group'], 'episodes': eps})
+    # "audio": sound-only files (mp3, e.g. «تحفة الأطفال»): listen and download, no «watch» button.
+    series.append({'id': s['id'], 'group': s['group'], **({'audio': True} if s.get('audio') else {}), 'episodes': eps})
 
 full = src['ruqyah']['full']
 out = {

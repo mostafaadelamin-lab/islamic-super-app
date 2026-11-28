@@ -1948,6 +1948,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kidsStoriesSub => 'Stories from the Seerah and short meaningful stories';
 
   @override
+  String get kidsTajweed => 'Learn tajweed';
+
+  @override
+  String get kidsTajweedCartoon => '«Tajweed story» cartoon';
+
+  @override
+  String get kidsTajweedCartoonSub =>
+      '30 episodes: letter sounds, their qualities and the reciting rules, told as a story';
+
+  @override
+  String get kidsTajweedSub => 'The «Tajweed story» cartoon and the Tuhfat al-Atfal poem read aloud';
+
+  @override
   String get kidsTeacher => 'Teaching Mushaf for kids';
 
   @override
@@ -2013,6 +2026,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kidsTitle => 'Teach your child';
+
+  @override
+  String get kidsTuhfa => 'Tuhfat al-Atfal, read aloud';
+
+  @override
+  String get kidsTuhfaSub => 'Read by Sheikh Saad Al-Ghamdi, chapter by chapter to make it easy to learn by heart';
 
   @override
   String get kidsVideoError => 'Could not play the video. Check the internet connection or download the episode first.';
@@ -2277,6 +2296,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonsTitle => 'Understand your religion';
+
+  @override
+  String get lessonsVideo => 'Video';
+
+  @override
+  String lessonsVideoCount(String n) {
+    return '$n videos';
+  }
+
+  @override
+  String get lessonsVideoNote =>
+      'Lessons published on YouTube: watched here and need internet; no listening or download.';
+
+  @override
+  String get lessonsWatch => 'Watch this lesson on video';
 
   @override
   String get libraryAllRiwayat => 'All riwayat';

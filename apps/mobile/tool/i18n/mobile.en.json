@@ -1311,5 +1311,15 @@
   "radio.madinah": "The Prophet's Mosque",
   "radio.madinahSub": "Madinah",
   "radio.videoClose": "Close video",
-  "radio.videoFull": "Full screen"
+  "radio.videoFull": "Full screen",
+  "lessons.video": "Video",
+  "lessons.videoCount": "{n} videos",
+  "lessons.watch": "Watch this lesson on video",
+  "lessons.videoNote": "Lessons published on YouTube: watched here and need internet; no listening or download.",
+  "kids.tajweed": "Learn tajweed",
+  "kids.tajweedSub": "The «Tajweed story» cartoon and the Tuhfat al-Atfal poem read aloud",
+  "kids.tajweedCartoon": "«Tajweed story» cartoon",
+  "kids.tajweedCartoonSub": "30 episodes: letter sounds, their qualities and the reciting rules, told as a story",
+  "kids.tuhfa": "Tuhfat al-Atfal, read aloud",
+  "kids.tuhfaSub": "Read by Sheikh Saad Al-Ghamdi, chapter by chapter to make it easy to learn by heart"
 }

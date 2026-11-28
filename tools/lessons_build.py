@@ -218,6 +218,12 @@ def build(src, refetch=False):
                 raise SystemExit(f'{se["id"]}: {len(se["names"])} names for {len(eps)} lessons')
             for ep, name in zip(eps, se['names']):
                 ep['t'] = name
+        if 'videos' in se:
+            # The same lessons published on YouTube (one id per audio lesson, in order): a «watch» button.
+            if len(se['videos']) != len(eps):
+                raise SystemExit(f'{se["id"]}: {len(se["videos"])} videos for {len(eps)} lessons')
+            for ep, y in zip(eps, se['videos']):
+                ep['y'] = y
         if not eps:
             raise SystemExit(f'no audio in {se["id"]}')
         out = {k: se[k] for k in ('id', 'topic', 'sheikh', 'ar', 'en')}
@@ -236,7 +242,17 @@ def build(src, refetch=False):
         'sharawi': series_list(src.get('sharawi', [])),
         # His Quran tafsir (content/sharawi), summed for its card in the lesson list and his section.
         'sharawiTafsir': tafsir_summary(),
+        # Lessons published only as YouTube videos (owner 2026-11-28, tajweed): watched in the official embed,
+        # no listening or download, so kept apart from the audio series (players, CarPlay, downloads).
+        'videos': [video_series(v, topics, sheikhs) for v in src.get('videoSeries', [])],
     }
+
+
+def video_series(v, topics, sheikhs):
+    assert v['topic'] in topics and v['sheikh'] in sheikhs, v['id']
+    assert v['episodes'] and all(re.fullmatch(r'[\w-]{11}', e['y']) for e in v['episodes']), v['id']
+    return {k: v[k] for k in ('id', 'topic', 'sheikh', 'ar', 'en')} | {
+        'episodes': [{'y': e['y'], 't': e['t'], 's': e['s']} for e in v['episodes']]}
 
 
 def tafsir_summary():

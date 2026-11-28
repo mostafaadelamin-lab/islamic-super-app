@@ -1,7 +1,7 @@
 /**
  * «سلاسل الدروس»: complete audio lesson series by well-known scholars, grouped by topic and by scholars
  * (Al-Azhar / Egypt / Saudi). List built by tools/lessons_build.py (content/lessons/dist/lessons.v1.json →
- * /data/lessons-6.json); audio is streamed per lesson, or saved per lesson / whole series for offline listening.
+ * /data/lessons-7.json); audio is streamed per lesson, or saved per lesson / whole series for offline listening.
  * Sources are recorded in docs/CONTENT_SOURCES.md, never shown on the site.
  */
 import { AUDIO_CACHE, offlineSupported } from "./audio-offline";
@@ -27,6 +27,25 @@ export interface LessonEpisode {
   seconds: number;
   /** Music stretches the player jumps over, seconds [from, to). */
   skips: [number, number][];
+  /** The same lesson published on YouTube (owner 2026-11-28, tajweed): a «watch» button beside it. */
+  youtube?: string;
+}
+/** A lesson published only as a YouTube video: watched in the official embed, no listening or download. */
+export interface LessonVideo {
+  id: string;
+  index: number;
+  youtube: string;
+  title: string;
+  seconds: number;
+}
+/** A video-only series (owner 2026-11-28, tajweed), kept apart from the audio series and their players. */
+export interface LessonVideoSeries {
+  id: string;
+  topic: LessonLabel;
+  sheikh: LessonSheikh;
+  ar: string;
+  en: string;
+  episodes: LessonVideo[];
 }
 export interface LessonSeries {
   id: string;
@@ -51,6 +70,8 @@ export interface LessonCatalog {
   sharawi: LessonSeries[];
   /** His Quran tafsir as a card (summary, no episodes): opens the surah list. */
   sharawiTafsir?: LessonSeries;
+  /** Video-only series, shown first in their topic. */
+  videos: LessonVideoSeries[];
 }
 
 type RawSeries = {
@@ -59,8 +80,16 @@ type RawSeries = {
   sheikh: string;
   ar: string;
   en: string;
-  episodes: { u: string; t?: string; s?: number; m?: [number, number][] }[];
+  episodes: { u: string; t?: string; s?: number; m?: [number, number][]; y?: string }[];
   fx?: AudioFx;
+};
+type RawVideoSeries = {
+  id: string;
+  topic: string;
+  sheikh: string;
+  ar: string;
+  en: string;
+  episodes: { y: string; t: string; s?: number }[];
 };
 
 interface RawFile {
@@ -70,10 +99,11 @@ interface RawFile {
   series: RawSeries[];
   sharawi?: RawSeries[];
   sharawiTafsir?: { id: string; topic: string; sheikh: string; ar: string; en: string; n: number; s: number };
+  videos?: RawVideoSeries[];
 }
 
 /** Renamed (not overwritten) when the list changes, so no browser or service worker keeps the old one. */
-export const LESSONS_URL = (): string => withBase("/data/lessons-6.json");
+export const LESSONS_URL = (): string => withBase("/data/lessons-7.json");
 
 export function parseLessons(raw: unknown): LessonCatalog {
   const j = raw as RawFile;
@@ -94,6 +124,7 @@ export function parseLessons(raw: unknown): LessonCatalog {
       title: e.t,
       seconds: e.s ?? 0,
       skips: e.m ?? [],
+      ...(e.y ? { youtube: e.y } : {}),
     })),
   });
   return {
@@ -102,6 +133,20 @@ export function parseLessons(raw: unknown): LessonCatalog {
     sheikhs: j.sheikhs,
     series: j.series.map(one),
     sharawi: (j.sharawi ?? []).map(one),
+    videos: (j.videos ?? []).map((v) => ({
+      id: v.id,
+      topic: topics.get(v.topic)!,
+      sheikh: sheikhs.get(v.sheikh)!,
+      ar: v.ar,
+      en: v.en,
+      episodes: v.episodes.map((e, i) => ({
+        id: `${v.id}-${i + 1}`,
+        index: i + 1,
+        youtube: e.y,
+        title: e.t,
+        seconds: e.s ?? 0,
+      })),
+    })),
     ...(j.sharawiTafsir
       ? {
           sharawiTafsir: {
@@ -144,6 +189,10 @@ export function filterSeries(c: LessonCatalog, group: string | null, topic: stri
     (s) => (group === null || s.sheikh.groups.includes(group)) && (topic === null || s.topic.id === topic),
   );
 }
+
+/** Video-only series of [topic] (null = all). */
+export const videosOf = (c: LessonCatalog, topic: string | null): LessonVideoSeries[] =>
+  c.videos.filter((v) => topic === null || v.topic.id === topic);
 
 const strings = (raw: unknown): string[] =>
   Array.isArray(raw) ? raw.filter((v): v is string => typeof v === "string") : [];

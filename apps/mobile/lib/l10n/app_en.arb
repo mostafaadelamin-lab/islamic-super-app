@@ -2853,6 +2853,22 @@
   "@kidsStoriesSub": {
     "description": "shared key \"kids.storiesSub\""
   },
+  "kidsTajweed": "Learn tajweed",
+  "@kidsTajweed": {
+    "description": "shared key \"kids.tajweed\""
+  },
+  "kidsTajweedCartoon": "«Tajweed story» cartoon",
+  "@kidsTajweedCartoon": {
+    "description": "shared key \"kids.tajweedCartoon\""
+  },
+  "kidsTajweedCartoonSub": "30 episodes: letter sounds, their qualities and the reciting rules, told as a story",
+  "@kidsTajweedCartoonSub": {
+    "description": "shared key \"kids.tajweedCartoonSub\""
+  },
+  "kidsTajweedSub": "The «Tajweed story» cartoon and the Tuhfat al-Atfal poem read aloud",
+  "@kidsTajweedSub": {
+    "description": "shared key \"kids.tajweedSub\""
+  },
   "kidsTeacher": "Teaching Mushaf for kids",
   "@kidsTeacher": {
     "description": "shared key \"kids.teacher\""
@@ -2947,6 +2963,14 @@
   "kidsTitle": "Teach your child",
   "@kidsTitle": {
     "description": "shared key \"kids.title\""
+  },
+  "kidsTuhfa": "Tuhfat al-Atfal, read aloud",
+  "@kidsTuhfa": {
+    "description": "shared key \"kids.tuhfa\""
+  },
+  "kidsTuhfaSub": "Read by Sheikh Saad Al-Ghamdi, chapter by chapter to make it easy to learn by heart",
+  "@kidsTuhfaSub": {
+    "description": "shared key \"kids.tuhfaSub\""
   },
   "kidsVideoError": "Could not play the video. Check the internet connection or download the episode first.",
   "@kidsVideoError": {
@@ -3364,6 +3388,27 @@
   "lessonsTitle": "Understand your religion",
   "@lessonsTitle": {
     "description": "shared key \"lessons.title\""
+  },
+  "lessonsVideo": "Video",
+  "@lessonsVideo": {
+    "description": "shared key \"lessons.video\""
+  },
+  "lessonsVideoCount": "{n} videos",
+  "@lessonsVideoCount": {
+    "description": "shared key \"lessons.videoCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonsVideoNote": "Lessons published on YouTube: watched here and need internet; no listening or download.",
+  "@lessonsVideoNote": {
+    "description": "shared key \"lessons.videoNote\""
+  },
+  "lessonsWatch": "Watch this lesson on video",
+  "@lessonsWatch": {
+    "description": "shared key \"lessons.watch\""
   },
   "libraryAllRiwayat": "All riwayat",
   "@libraryAllRiwayat": {

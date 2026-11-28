@@ -16,6 +16,7 @@ import 'report_error_link.dart';
 import 'r_icon.dart';
 import 'sharawi_screen.dart' show SharawiPart, SharawiScreen;
 import 'stories_screen.dart' show InlineNarrationPlayer, NarrationBar;
+import 'youtube_player.dart';
 
 Future<LessonCatalog> loadLessons() async =>
     LessonCatalog.parse(await rootBundle.loadString('assets/content/lessons.v1.json'));
@@ -45,6 +46,7 @@ const _topicColors = <String, Color>{
   'history': Color(0xFF3D2F1C),
   'fikr': Color(0xFF233F4F),
   'podcast': Color(0xFF5A3A12),
+  'tajweed': Color(0xFF1E4D3B),
 };
 
 Color lessonTopicColor(String topic) => _topicColors[topic] ?? AppTheme.brand('heroTop');
@@ -151,6 +153,11 @@ class _LessonsScreenState extends State<LessonsScreen> {
                     _norm(s.topic.ar).contains(q))
                   s,
             ];
+            final videos = [
+              for (final v in all.videosOf(topic: _topic))
+                if (q.isEmpty || _norm(v.ar).contains(q) || _norm(v.sheikh.ar).contains(q) || _norm(v.en).contains(q))
+                  v,
+            ];
             Widget chip(String key, String label, bool on, VoidCallback tap) => Padding(
               padding: const EdgeInsetsDirectional.only(end: DesignTokens.spaceXs),
               // Owner (2026-11-24): the chosen topic is shaded more strongly.
@@ -206,7 +213,7 @@ class _LessonsScreenState extends State<LessonsScreen> {
                               () => setState(() => _topic = null),
                             ),
                             for (final t in all.topics)
-                              if (all.filter(topic: t.id).isNotEmpty)
+                              if (all.filter(topic: t.id).isNotEmpty || all.videosOf(topic: t.id).isNotEmpty)
                                 chip(
                                   'lessonsTopic.${t.id}',
                                   t.of(ar),
@@ -274,6 +281,17 @@ class _LessonsScreenState extends State<LessonsScreen> {
                             spacing: gap,
                             runSpacing: gap,
                             children: [
+                              // Video-only series (owner 2026-11-28, tajweed) first in their topic.
+                              for (final v in videos)
+                                SizedBox(
+                                  width: w,
+                                  child: _VideoSeriesCard(
+                                    series: v,
+                                    onTap: () => Navigator.of(
+                                      context,
+                                    ).push(MaterialPageRoute<void>(builder: (_) => LessonVideosScreen(series: v))),
+                                  ),
+                                ),
                               for (final s in list)
                                 SizedBox(
                                   width: w,
@@ -284,7 +302,7 @@ class _LessonsScreenState extends State<LessonsScreen> {
                         );
                       },
                     ),
-                    if (list.isEmpty)
+                    if (list.isEmpty && videos.isEmpty)
                       Padding(
                         padding: const EdgeInsets.all(DesignTokens.spaceLg),
                         child: Text(l.lessonsNoMatch, key: const Key('lessonsEmpty')),
@@ -295,6 +313,143 @@ class _LessonsScreenState extends State<LessonsScreen> {
               },
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+/// A video-only series card: same cover as the audio series, with «فيديو · n» under it.
+class _VideoSeriesCard extends StatelessWidget {
+  const _VideoSeriesCard({required this.series, required this.onTap});
+  final LessonVideoSeries series;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final ar = context.isArabic;
+    final theme = Theme.of(context);
+    return Card(
+      key: Key('lessonsVideo.${series.id}'),
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              height: 84,
+              color: lessonTopicColor(series.topic.id),
+              padding: const EdgeInsets.all(DesignTokens.spaceSm),
+              alignment: Alignment.center,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    series.title(ar),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: const Color(0xFFF3E9D2),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    series.sheikh.of(ar),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(color: AppTheme.brand('gold')),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                DesignTokens.spaceSm,
+                DesignTokens.spaceXs,
+                DesignTokens.spaceSm,
+                DesignTokens.spaceSm,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    series.topic.of(ar),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelLarge,
+                  ),
+                  Row(
+                    children: [
+                      const RIcon(RIcons.video, size: 16),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          '${l.lessonsVideo} · ${l.lessonsVideoCount(context.num(series.episodes.length))}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A video-only series: every lesson in order, watched in the official YouTube embed.
+class LessonVideosScreen extends StatelessWidget {
+  const LessonVideosScreen({super.key, required this.series});
+  final LessonVideoSeries series;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final ar = context.isArabic;
+    final theme = Theme.of(context);
+    final title = series.title(ar);
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: ReadableWidth(
+        child: ListView(
+          key: Key('lessonVideos.${series.id}'),
+          padding: const EdgeInsets.only(bottom: DesignTokens.spaceXl),
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(DesignTokens.spaceLg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(series.sheikh.of(ar), style: theme.textTheme.titleSmall),
+                  const SizedBox(height: DesignTokens.spaceXs),
+                  Text(l.lessonsVideoNote, style: theme.textTheme.bodyMedium),
+                ],
+              ),
+            ),
+            for (final e in series.episodes) ...[
+              ListTile(
+                key: Key('lessonVideo-${series.id}-${e.index}'),
+                leading: CircleAvatar(child: Text(context.num(e.index))),
+                title: Text(e.title),
+                subtitle: e.seconds > 0 ? Text(context.lessonDuration(e.seconds)) : null,
+                trailing: const RIcon(RIcons.play),
+                onTap: () => showYouTubeSheet(context, videoId: e.youtube, title: e.title, subtitle: title),
+              ),
+              const Divider(height: 1),
+            ],
+            ReportErrorLink(page: title),
+          ],
         ),
       ),
     );
@@ -662,10 +817,23 @@ class _LessonSeriesScreenState extends State<LessonSeriesScreen> {
                     : Icon(Icons.play_circle, color: scheme.primary, size: 32),
                 title: Text(context.lessonEpisodeTitle(e, podcast: s.isPodcast)),
                 subtitle: sub.isEmpty ? null : Text(sub),
-                trailing: OfflineButton(
-                  key: ValueKey('off-${ep.id}-$_savedVersion'),
-                  series: s.playerSeries,
-                  episode: ep,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (e.youtube != null)
+                      IconButton(
+                        key: Key('lessonWatch-${ep.id}'),
+                        tooltip: l.lessonsWatch,
+                        icon: const RIcon(RIcons.video),
+                        onPressed: () => showYouTubeSheet(
+                          context,
+                          videoId: e.youtube!,
+                          title: context.lessonEpisodeTitle(e),
+                          subtitle: s.title(ar),
+                        ),
+                      ),
+                    OfflineButton(key: ValueKey('off-${ep.id}-$_savedVersion'), series: s.playerSeries, episode: ep),
+                  ],
                 ),
                 onTap: () => _play(episodes, idx),
                 onLongPress: () => services.settings.setEpisodeDone(key, !done),

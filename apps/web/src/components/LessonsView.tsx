@@ -21,7 +21,10 @@ import {
   type LessonCatalog,
   type LessonEpisode,
   type LessonSeries,
+  type LessonVideoSeries,
+  videosOf,
 } from "@/lib/lessons";
+import { embedVideoUrl } from "@/lib/videos";
 import { normalizeArabic } from "@/lib/search";
 import { withBase } from "@/lib/base-path";
 import { href } from "@/lib/locale-path";
@@ -51,7 +54,109 @@ const TOPIC_COLORS: Record<string, string> = {
   podcast: "#5A3A12",
   history: "#3D2F1C",
   fikr: "#233F4F",
+  tajweed: "#1E4D3B",
 };
+/** Strings of the YouTube lessons (owner 2026-11-28, tajweed), kept with this page so an update stays small. */
+const VIDEO_STR = {
+  ar: {
+    video: "فيديو",
+    count: (n: string) => `${n} فيديو`,
+    watch: "شاهد الدرس بالفيديو",
+    note: "دروس منشورة على يوتيوب: تُشاهد هنا وتحتاج إنترنت، وليس لها استماع أو تحميل.",
+  },
+  en: {
+    video: "Video",
+    count: (n: string) => `${n} videos`,
+    watch: "Watch this lesson on video",
+    note: "Lessons published on YouTube: watched here and need internet; no listening or download.",
+  },
+};
+const vstr = (locale: Locale) => (locale === "ar" ? VIDEO_STR.ar : VIDEO_STR.en);
+
+/** A lesson's YouTube video in place (the official embed). */
+function LessonYouTube({ id, title }: { id: string; title: string }) {
+  return (
+    <div className="kids-yt lessons-yt">
+      <iframe
+        src={embedVideoUrl(id)}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    </div>
+  );
+}
+
+/** A video-only series: every lesson in order, each opens its video in place. */
+function VideoSeriesPage({
+  locale,
+  series: v,
+  onBack,
+  backLabel,
+}: {
+  locale: Locale;
+  series: LessonVideoSeries;
+  onBack: () => void;
+  backLabel: string;
+}) {
+  const [open, setOpen] = useState<string | null>(null);
+  const ar = locale === "ar";
+  const n = (x: number): string => localizeDigits(x, locale);
+  const title = ar ? v.ar : v.en;
+  return (
+    <>
+      <button type="button" className="btn btn-sm" data-testid="lessons-back" onClick={onBack}>
+        <Icon name="back" /> {backLabel}
+      </button>
+      <section
+        className="lessons-hero"
+        style={{ background: `linear-gradient(160deg, ${topicColor(v.topic.id)}, #0A1830)` }}
+        data-testid="lessons-video-hero"
+      >
+        <h2>{title}</h2>
+        <p>{ar ? v.sheikh.ar : v.sheikh.en}</p>
+        <p className="lessons-meta small">
+          {[ar ? v.topic.ar : v.topic.en, vstr(locale).count(n(v.episodes.length))].join(" · ")}
+        </p>
+      </section>
+      <p className="muted small">{vstr(locale).note}</p>
+      <ol className="episode-list" data-testid="lessons-videos">
+        {v.episodes.map((e) => {
+          const on = open === e.id;
+          return (
+            <li key={e.id} className={on ? "row has-player" : "row"}>
+              <button
+                type="button"
+                className="episode"
+                data-testid={`lesson-video-${e.id}`}
+                aria-pressed={on}
+                onClick={() => setOpen(on ? null : e.id)}
+              >
+                <Icon name={on ? "pause" : "video"} />
+                <span className="tile-text">
+                  <strong>{e.title}</strong>
+                  {e.seconds ? (
+                    <span className="muted small">{lessonDuration(locale, e.seconds)}</span>
+                  ) : null}
+                </span>
+              </button>
+              {on ? <LessonYouTube id={e.youtube} title={e.title} /> : null}
+              {on ? (
+                <PlayerClose
+                  locale={locale}
+                  testId={`lesson-video-close-${e.id}`}
+                  className="btn-sm"
+                  onClose={() => setOpen(null)}
+                />
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
 const DEFAULT_COLOR = "#1D3A64";
 const SEC_PER_MIN = 60;
 const SEC_PER_HOUR = 3600;
@@ -212,6 +317,14 @@ export function LessonsView({
     );
   }, [data, topic, query]);
 
+  const videos = useMemo(() => {
+    if (!data || fixedTopic) return [];
+    const q = norm(query.trim());
+    return videosOf(data, topic).filter(
+      (v) => !q || [v.ar, v.en, v.sheikh.ar, v.sheikh.en, v.topic.ar].some((x) => norm(x).includes(q)),
+    );
+  }, [data, topic, query, fixedTopic]);
+
   if (failed) return <p className="alert alert-error">{t(locale, "lessons.loadError")}</p>;
   if (!data) return <p className="muted">{t(locale, "common.loading")}</p>;
 
@@ -250,6 +363,18 @@ export function LessonsView({
       }}
     />
   ) : null;
+
+  const videoSeries = wanted && !only ? data.videos.find((v) => v.id === wanted) : undefined;
+  if (videoSeries) {
+    return (
+      <VideoSeriesPage
+        locale={locale}
+        series={videoSeries}
+        onBack={() => go(null)}
+        backLabel={t(locale, "lessons.title")}
+      />
+    );
+  }
 
   if (series) {
     return (
@@ -314,7 +439,7 @@ export function LessonsView({
         <div className="row lessons-chips" role="group">
           {chip("lessons-topic-all", t(locale, "lessons.allTopics"), topic === null, () => setTopic(null))}
           {data.topics
-            .filter((x) => filterSeries(data, null, x.id).length > 0)
+            .filter((x) => filterSeries(data, null, x.id).length > 0 || videosOf(data, x.id).length > 0)
             .map((x) =>
               chip(`lessons-topic-${x.id}`, ar ? x.ar : x.en, topic === x.id, () => setTopic(x.id)),
             )}
@@ -357,12 +482,38 @@ export function LessonsView({
           />
         </div>
       ) : null}
-      {list.length === 0 ? (
+      {list.length === 0 && videos.length === 0 ? (
         <p className="muted" data-testid="lessons-empty">
           {t(locale, "lessons.noMatch")}
         </p>
       ) : null}
       <ul className="lessons-grid" data-testid="lessons-grid">
+        {/* Video-only series (owner 2026-11-28, tajweed) first in their topic. */}
+        {videos.map((v) => (
+          <li key={v.id}>
+            <a
+              className="lessons-card"
+              href={`#${encodeURIComponent(v.id)}`}
+              data-testid={`lessons-video-${v.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                go(v.id);
+              }}
+            >
+              <span className="lessons-cover" style={{ background: topicColor(v.topic.id) }}>
+                <strong>{ar ? v.ar : v.en}</strong>
+                <span>{ar ? v.sheikh.ar : v.sheikh.en}</span>
+              </span>
+              <span className="lessons-card-body">
+                <strong className="small">{ar ? v.topic.ar : v.topic.en}</strong>
+                <span className="muted small">
+                  <Icon name="video" size={14} /> {vstr(locale).video} ·{" "}
+                  {vstr(locale).count(n(v.episodes.length))}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
         {list.map((s) => {
           const h = heard(s);
           const total = lessonTotal(s);
@@ -450,6 +601,7 @@ function SeriesPage({
   const [busy, setBusy] = useState<Record<string, "saving" | "error">>({});
   const [bulk, setBulk] = useState<number | null>(null);
   const [bulkFailed, setBulkFailed] = useState(false);
+  const [watching, setWatching] = useState<string | null>(null);
   const stop = useRef(false);
   const canSave = typeof window !== "undefined" && offlineSupported();
   const sheikh = ar ? s.sheikh.ar : s.sheikh.en;
@@ -632,6 +784,19 @@ function SeriesPage({
               >
                 <Icon name={isDone ? "checkCircle" : "check"} />
               </button>
+              {e.youtube ? (
+                <button
+                  type="button"
+                  className={watching === e.id ? "btn btn-sm btn-primary" : "btn btn-sm"}
+                  data-testid={`lesson-watch-${e.id}`}
+                  aria-pressed={watching === e.id}
+                  aria-label={vstr(locale).watch}
+                  title={vstr(locale).watch}
+                  onClick={() => setWatching(watching === e.id ? null : e.id)}
+                >
+                  <Icon name="video" />
+                </button>
+              ) : null}
               {canSave ? (
                 <button
                   type="button"
@@ -647,6 +812,9 @@ function SeriesPage({
                 </button>
               ) : null}
               {on ? <PlayerSlot onSlot={onSlot} /> : null}
+              {watching === e.id && e.youtube ? (
+                <LessonYouTube id={e.youtube} title={t(locale, ek("lessons.lesson", s), { n: n(e.index) })} />
+              ) : null}
             </li>
           );
         })}
