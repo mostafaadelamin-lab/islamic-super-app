@@ -3553,6 +3553,15 @@
   "@meaningsTitle": {
     "description": "shared key \"meanings.title\""
   },
+  "moreAppSub": "About, privacy, sources and contact · version {version}",
+  "@moreAppSub": {
+    "description": "shared key \"more.appSub\"",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "moreAsma": "The Names of Allah explained",
   "@moreAsma": {
     "description": "shared key \"more.asma\""

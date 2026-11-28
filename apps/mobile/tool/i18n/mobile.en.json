@@ -1191,6 +1191,7 @@
   "adhan.tabTitle": "Adhan",
   "adhan.alertsHeader": "Adhan alerts",
   "settings.permissionsHeader": "Permissions the app needs",
+  "more.appSub": "About, privacy, sources and contact · version {version}",
   "settings.appSection": "The app",
   "settings.suggest": "Request a feature or suggest an idea",
   "settings.suggestTitle": "Idea suggestion",

@@ -279,6 +279,14 @@ Future<void> openSettings(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Opens «التطبيق» (More tab → app: about, privacy, sources, contact…), owner 2026-11-28.
+Future<void> openAppInfo(WidgetTester tester) async {
+  await goToTab(tester, 5);
+  await tester.scrollUntilVisible(find.byKey(const Key('more.app')), 200, scrollable: find.byType(Scrollable).first);
+  await tester.tap(find.byKey(const Key('more.app')));
+  await tester.pumpAndSettle();
+}
+
 /// Opens Bookmarks (More tab → Bookmarks) — formerly the 4th tab.
 Future<void> openBookmarks(WidgetTester tester) async {
   await pushScreen(tester, const BookmarksScreen());
@@ -611,5 +619,8 @@ class TestDriveCues implements DriveCues {
 }
 
 /// The settings page's own list (its cards hold other scrollables, e.g. the permission steps).
+Finder get appInfoScroll =>
+    find.descendant(of: find.byKey(const Key('appInfoList')), matching: find.byType(Scrollable)).first;
+
 Finder get settingsScroll =>
     find.descendant(of: find.byKey(const Key('settingsList')), matching: find.byType(Scrollable)).first;

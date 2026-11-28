@@ -4316,6 +4316,12 @@ abstract class AppLocalizations {
   /// **'Word meanings'**
   String get meaningsTitle;
 
+  /// shared key "more.appSub"
+  ///
+  /// In en, this message translates to:
+  /// **'About, privacy, sources and contact · version {version}'**
+  String moreAppSub(String version);
+
   /// shared key "more.asma"
   ///
   /// In en, this message translates to:

@@ -2404,6 +2404,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meaningsTitle => 'Word meanings';
 
   @override
+  String moreAppSub(String version) {
+    return 'About, privacy, sources and contact · version $version';
+  }
+
+  @override
   String get moreAsma => 'The Names of Allah explained';
 
   @override

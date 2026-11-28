@@ -182,6 +182,9 @@ void main() {
     // Owner (2026-11-24): all permissions together in the settings, each with its explanation.
     expect(find.byKey(const Key('settingsPermissions')), findsOneWidget);
     expect(find.byKey(const Key('setupBattery')), findsOneWidget);
+    // Owner 2026-11-28: the tour sits in «التطبيق» (More, under the settings).
+    await goBack(tester);
+    await openAppInfo(tester);
     await tester.ensureVisible(find.byKey(const Key('tourTile')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tourTile')));
@@ -196,6 +199,6 @@ void main() {
     await tester.tap(find.byKey(const Key('tourStart')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('onboarding')), findsNothing);
-    expect(find.byKey(const Key('settingsPermissions')), findsOneWidget);
+    expect(find.byKey(const Key('tourTile')), findsOneWidget);
   });
 }

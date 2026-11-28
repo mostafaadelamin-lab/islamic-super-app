@@ -1191,6 +1191,7 @@
   "adhan.tabTitle": "الأذان",
   "adhan.alertsHeader": "تنبيهات الأذان",
   "settings.permissionsHeader": "الصلاحيات التي يحتاجها التطبيق",
+  "more.appSub": "عن التطبيق والخصوصية والمصادر وتواصل معنا · الإصدار {version}",
   "settings.appSection": "التطبيق",
   "settings.suggest": "اطلب تطوير أو اقترح فكرة",
   "settings.suggestTitle": "اقتراح فكرة",

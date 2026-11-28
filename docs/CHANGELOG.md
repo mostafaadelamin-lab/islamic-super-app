@@ -3,6 +3,7 @@
 ## [1.2.28] — «فيديوهات»: new page layout, readable player tabs, Makkah live plays — 2026-11-28
 Owner 2026-11-28 (phone screenshots): in the video player the unselected tabs were blank white pills (white text on white), and the Makkah live stream said "This video is unavailable".
 ### Phone apps (Android + iPhone) and website
+- «التطبيق» (owner): the app items (tour, share, rate, contact, idea, FAQ, about, sources and proof, privacy, our apps) left the settings; app = own entry in «المزيد» under the settings with the version; «المصادر والإثبات» added there (opens in the app). Website: those links moved from the settings page to «حول التطبيق».
 - أحكام التلاوة والتجويد: موضوع جديد في «افهم دينك» للكبار (3 سلاسل صوتية + 2 فيديو)، و«تعلّم التجويد» في «علّم طفلك» للأطفال (كرتون «حكاية التجويد» + «تحفة الأطفال» استماع وتحميل)؛ «تحفة الأطفال» في السيارة كمان.
 - إذاعة القرآن الكريم: كلمة «صوتي» على كل إذاعة + زرّين «مباشر الآن فيديو» للمسجد الحرام والمسجد النبوي يفتحوا البث المباشر بالفيديو جوه الكارت (التطبيق والموقع)؛ في العربية الإذاعات مكتوب عليها «صوتي».
 - Videos section name (owner): «فيديوهات تلاوات متنوعة وبث الحرمين مباشر» / "Recitation videos and Haramain live" (was «تلاوات القرآن الكريم»); the app header shrinks the long name to fit, never cuts it.

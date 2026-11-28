@@ -11,6 +11,8 @@ import 'mosques_screen.dart';
 import '../domain/lessons.dart' show podcastTopicId;
 import 'lessons_screen.dart';
 import 'settings_screen.dart';
+import 'app_info_screen.dart';
+import 'about_screen.dart';
 import 'sharawi_screen.dart';
 import 'tafsir_library_screen.dart';
 import 'widgets.dart';
@@ -65,7 +67,19 @@ class MoreScreen extends StatelessWidget {
                 tile('lessons', RIcons.headphones, l.lessonsTitle, () => const LessonsScreen(), sub: l.moreLessonsSub),
               ],
             ),
-            SectionCard(children: [tile('settings', RIcons.settings, l.navSettings, () => const SettingsScreen())]),
+            // Owner 2026-11-28: «التطبيق» (about, privacy, sources, contact…) is its own entry under the settings.
+            SectionCard(
+              children: [
+                tile('settings', RIcons.settings, l.navSettings, () => const SettingsScreen()),
+                tile(
+                  'app',
+                  RIcons.info,
+                  l.settingsAppSection,
+                  () => const AppInfoScreen(),
+                  sub: l.moreAppSub(context.num(AboutScreen.appVersion)),
+                ),
+              ],
+            ),
           ],
         ),
       ),

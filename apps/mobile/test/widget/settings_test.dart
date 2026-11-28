@@ -99,10 +99,9 @@ void main() {
     tester,
   ) async {
     final app = await open(tester);
-    for (final k in ['prayerAuto', 'rateTile', 'shareTile', 'faqTile', 'contactTile', 'ourAppsTile', 'aboutTile']) {
-      await tester.scrollUntilVisible(find.byKey(Key(k)), 200, scrollable: find.byType(Scrollable).first);
-      expect(find.byKey(Key(k)), findsOneWidget, reason: k);
-    }
+    // Owner 2026-11-28: the app items moved out of the settings into «التطبيق» (More, under the settings).
+    expect(find.byKey(const Key('aboutTile')), findsNothing);
+    expect(find.byKey(const Key('privacyTile')), findsNothing);
     expect(find.byKey(const Key('accountTile')), findsNothing);
     expect(app.services.settings.prayerAuto, isTrue);
     await tester.scrollUntilVisible(
@@ -114,16 +113,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.services.settings.prayerAuto, isFalse);
     expect(find.byKey(const Key('prayerManualTile')), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('contactTile')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await goBack(tester);
+    await openAppInfo(tester);
+    for (final k in [
+      'rateTile',
+      'shareTile',
+      'faqTile',
+      'contactTile',
+      'sourcesTile',
+      'privacyTile',
+      'ourAppsTile',
+      'aboutTile',
+    ]) {
+      await tester.scrollUntilVisible(find.byKey(Key(k)), 200, scrollable: appInfoScroll);
+      expect(find.byKey(Key(k)), findsOneWidget, reason: k);
+    }
+    await tester.scrollUntilVisible(find.byKey(const Key('contactTile')), -200, scrollable: appInfoScroll);
     await tester.tap(find.byKey(const Key('contactTile')));
     await tester.pumpAndSettle();
     expect(find.byType(ContactScreen), findsOneWidget);
     expect(find.textContaining('@'), findsNothing, reason: 'no email address is shown');
     await goBack(tester);
+    await tester.scrollUntilVisible(find.byKey(const Key('aboutTile')), 200, scrollable: appInfoScroll);
     await tester.tap(find.byKey(const Key('aboutTile')));
     await tester.pumpAndSettle();
     expect(find.byType(AboutScreen), findsOneWidget);
@@ -133,8 +144,9 @@ void main() {
   });
 
   testWidgets('about: free-forever statement, no content sources (owner 2026-11-15)', (tester) async {
-    await open(tester, locale: 'en');
-    await tester.scrollUntilVisible(find.byKey(const Key('aboutTile')), 200, scrollable: settingsScroll);
+    await pumpApp(tester, size: tallPhone, locale: 'en');
+    await openAppInfo(tester);
+    await tester.scrollUntilVisible(find.byKey(const Key('aboutTile')), 200, scrollable: appInfoScroll);
     await tester.ensureVisible(find.byKey(const Key('aboutTile')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('aboutTile')));
@@ -147,8 +159,9 @@ void main() {
   });
 
   testWidgets('about in Arabic', (tester) async {
-    await open(tester);
-    await tester.scrollUntilVisible(find.byKey(const Key('aboutTile')), 200, scrollable: settingsScroll);
+    await pumpApp(tester, size: tallPhone);
+    await openAppInfo(tester);
+    await tester.scrollUntilVisible(find.byKey(const Key('aboutTile')), 200, scrollable: appInfoScroll);
     await tester.ensureVisible(find.byKey(const Key('aboutTile')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('aboutTile')));

@@ -2390,6 +2390,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get meaningsTitle => 'معاني الكلمات';
 
   @override
+  String moreAppSub(String version) {
+    return 'عن التطبيق والخصوصية والمصادر وتواصل معنا · الإصدار $version';
+  }
+
+  @override
   String get moreAsma => 'شرح أسماء الله الحسنى';
 
   @override
