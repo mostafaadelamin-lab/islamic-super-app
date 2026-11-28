@@ -62,9 +62,10 @@ void main() {
     await shot(tester, 'app-2-list');
     await tester.tap(find.text('إذاعة القرآن الكريم من القاهرة').last);
     await tester.pumpAndSettle();
-    await tester.runAsync(
-      () => precacheImage(MemoryImage(thumb.readAsBytesSync()), tester.element(find.byType(Scaffold).last)),
-    );
+    // The stand-in picture is optional (CI has none): without it the video area stays black.
+    if (img != null) {
+      await tester.runAsync(() => precacheImage(img, tester.element(find.byType(Scaffold).last)));
+    }
     await tester.tap(find.byKey(const Key('radio.live-makkah')));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 300));
