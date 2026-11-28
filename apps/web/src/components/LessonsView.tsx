@@ -286,13 +286,20 @@ export function LessonsView({
   useEffect(() => {
     const load = async (): Promise<void> => {
       try {
-        setData(await loader());
+        const d = await loader();
+        setData(d);
+        // A link to one topic (?topic=tajweed, the home Quran card, owner 2026-11-28) opens with it chosen.
+        const want = fixedTopic ? null : new URLSearchParams(window.location.search).get("topic");
+        if (want && d.topics.some((x) => x.id === want)) {
+          setTopic(want);
+          window.scrollTo?.({ top: 0 });
+        }
       } catch {
         setFailed(true);
       }
     };
     void load();
-  }, [loader]);
+  }, [loader, fixedTopic]);
   // The series page is in the address (#series-id), so the back button and links work.
   useEffect(() => {
     if (only) return undefined;

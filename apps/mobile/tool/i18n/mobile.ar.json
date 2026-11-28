@@ -7,6 +7,8 @@
   "quran.pageNumberHint": "١–٦٠٤",
   "quran.go": "اذهب",
   "quran.pageInvalid": "أدخل رقمًا صحيحًا من ١ إلى ٦٠٤",
+  "quran.tajweed": "أحكام التلاوة والتجويد",
+  "quran.tajweedSub": "دروس صوتية ومرئية في «افهم دينك»",
   "quran.searchAction": "ابحث",
   "quran.searchTooShort": "اكتب حرفين عربيين على الأقل",
   "quran.resultsCount": "{count} نتيجة",

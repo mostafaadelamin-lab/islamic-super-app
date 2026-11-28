@@ -3180,6 +3180,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quranTabSurahs => 'Surahs';
 
   @override
+  String get quranTajweed => 'Tajweed lessons';
+
+  @override
+  String get quranTajweedSub => 'Audio and video lessons in “Understand your religion”';
+
+  @override
   String get radioAll => 'All radios';
 
   @override

@@ -104,8 +104,12 @@ LessonEpisode? _lastEpisode(BuildContext context, LessonSeries s) {
 /// «افهم دينك» (lesson series): all series as cards, filtered by topic, with a search box.
 /// and topic, with search and a "continue" card for the last series listened to.
 class LessonsScreen extends StatefulWidget {
-  const LessonsScreen({super.key, this.loader = loadLessons, this.topic});
+  const LessonsScreen({super.key, this.loader = loadLessons, this.topic, this.initialTopic});
   final Future<LessonCatalog> Function() loader;
+
+  /// The topic chosen when the screen opens, chips still shown (owner 2026-11-28: «أحكام التلاوة والتجويد»
+  /// from the Quran tab).
+  final String? initialTopic;
 
   /// Only this topic, with its own title and no topic chips (owner 2026-11-27: «بودكاست» is its own
   /// section under «المزيد» and also a topic inside «افهم دينك»).
@@ -117,7 +121,7 @@ class LessonsScreen extends StatefulWidget {
 
 class _LessonsScreenState extends State<LessonsScreen> {
   late final Future<LessonCatalog> _future = widget.loader();
-  late String? _topic = widget.topic;
+  late String? _topic = widget.topic ?? widget.initialTopic;
   bool get _fixed => widget.topic != null;
   String _query = '';
 

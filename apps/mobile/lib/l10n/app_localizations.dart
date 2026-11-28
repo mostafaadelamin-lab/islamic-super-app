@@ -5678,6 +5678,18 @@ abstract class AppLocalizations {
   /// **'Surahs'**
   String get quranTabSurahs;
 
+  /// shared key "quran.tajweed"
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed lessons'**
+  String get quranTajweed;
+
+  /// shared key "quran.tajweedSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Audio and video lessons in “Understand your religion”'**
+  String get quranTajweedSub;
+
   /// shared key "radio.all"
   ///
   /// In en, this message translates to:

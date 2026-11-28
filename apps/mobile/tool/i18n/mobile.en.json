@@ -7,6 +7,8 @@
   "quran.pageNumberHint": "1–604",
   "quran.go": "Go",
   "quran.pageInvalid": "Enter a whole number from 1 to 604",
+  "quran.tajweed": "Tajweed lessons",
+  "quran.tajweedSub": "Audio and video lessons in “Understand your religion”",
   "quran.searchAction": "Search",
   "quran.searchTooShort": "Type at least 2 Arabic letters",
   "quran.resultsCount": "{count} results",

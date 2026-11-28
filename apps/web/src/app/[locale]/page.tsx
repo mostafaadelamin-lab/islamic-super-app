@@ -46,6 +46,9 @@ function Tiles({ locale, list, kind }: { locale: Locale; list: readonly HomeTile
   );
 }
 
+/** «أحكام التلاوة والتجويد» in the Quran card (owner 2026-11-28): the adult tajweed lessons of «افهم دينك». */
+const TAJWEED_LINK = { ar: "أحكام التلاوة والتجويد", en: "Tajweed lessons" } as const;
+
 /** Home cards: Quran, Prayer, Adhkar, Library and Hajj & Umrah as the fifth (owner, 2026-11-15). */
 const EXPLORE_GROUPS = SITE_GROUPS.filter((g) => g.path !== "about");
 
@@ -84,6 +87,14 @@ function Explore({ locale }: { locale: Locale }) {
                   </li>
                 );
               })}
+              {g.path === "quran" ? (
+                <li>
+                  <Link href={`${href(locale, "lessons")}?topic=tajweed`} data-section="quran-tajweed">
+                    <Icon name="openBook" size={18} />
+                    <span>{TAJWEED_LINK[locale === "ar" ? "ar" : "en"]}</span>
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </li>
         ))}

@@ -4717,6 +4717,14 @@
   "@quranTabSurahs": {
     "description": "shared key \"quran.tabSurahs\""
   },
+  "quranTajweed": "Tajweed lessons",
+  "@quranTajweed": {
+    "description": "shared key \"quran.tajweed\""
+  },
+  "quranTajweedSub": "Audio and video lessons in “Understand your religion”",
+  "@quranTajweedSub": {
+    "description": "shared key \"quran.tajweedSub\""
+  },
   "radioAll": "All radios",
   "@radioAll": {
     "description": "shared key \"radio.all\""

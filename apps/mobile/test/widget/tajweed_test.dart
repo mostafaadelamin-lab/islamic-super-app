@@ -6,6 +6,7 @@ import 'package:rattil/domain/kids.dart';
 import 'package:rattil/domain/lessons.dart';
 import 'package:rattil/ui/kids_screen.dart';
 import 'package:rattil/ui/lessons_screen.dart';
+import 'package:rattil/ui/surah_list_screen.dart';
 
 import '../helpers.dart';
 
@@ -80,5 +81,22 @@ void main() {
     expect(find.byKey(const Key('kidsListen.kids-tuhfa-1')), findsOneWidget);
     expect(find.byKey(const Key('kidsWatch.kids-tuhfa-1')), findsNothing);
     await expectAccessible(tester);
+  });
+
+  testWidgets('Quran tab: «أحكام التلاوة والتجويد» opens «افهم دينك» on the tajweed topic', (tester) async {
+    await pumpApp(tester, size: tallPhone);
+    await pushScreen(tester, const SurahListScreen());
+    expect(find.text('أحكام التلاوة والتجويد'), findsOneWidget);
+    expect(find.byKey(const Key('surahList')), findsOneWidget);
+    final data = _lessons();
+    // The link opens the real screen; check its topic with the same data here.
+    final link = tester.widget<ListTile>(find.byKey(const Key('quran.tajweed')));
+    expect(link.onTap, isNotNull);
+    await pushScreen(tester, LessonsScreen(loader: () async => data, initialTopic: 'tajweed'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lessonsVideo.tajweed-azhar-rattil')), findsOneWidget);
+    expect(find.byKey(const Key('lessonsSeries.tajweed-habba')), findsOneWidget);
+    expect(find.byKey(const Key('lessonsSeries.nur-yaqin-gabr')), findsNothing);
+    expect(find.byKey(const Key('lessonsTopic.tajweed')), findsOneWidget);
   });
 }

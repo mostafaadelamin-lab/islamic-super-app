@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_services.dart';
 import 'l10n_ext.dart';
 import 'page_reader_screen.dart';
+import 'lessons_screen.dart';
 import 'quran_index.dart';
 import 'search_screen.dart';
 import 'adaptive.dart';
@@ -47,7 +48,26 @@ class _SurahListScreenState extends State<SurahListScreen> {
         ],
       ),
       // The index (Surahs / Quarters, grouped by juz); tapping a row opens the Mushaf page.
-      body: ReadableWidth(child: const QuranIndexView(showTitle: false)),
+      // Owner 2026-11-28: «أحكام التلاوة والتجويد» above the index opens the adult tajweed lessons of «افهم دينك».
+      body: ReadableWidth(
+        child: Column(
+          children: [
+            ListTile(
+              key: const Key('quran.tajweed'),
+              dense: true,
+              leading: const RIconBadge(RIcons.headphones),
+              title: Text(l.quranTajweed),
+              subtitle: Text(l.quranTajweedSub),
+              trailing: const RIcon(RIcons.chevronForward),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const LessonsScreen(initialTopic: 'tajweed'))),
+            ),
+            const Divider(height: 1),
+            const Expanded(child: QuranIndexView(showTitle: false)),
+          ],
+        ),
+      ),
     );
   }
 }

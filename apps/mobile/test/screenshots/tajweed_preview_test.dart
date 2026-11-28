@@ -12,6 +12,7 @@ import 'package:rattil/domain/lessons.dart';
 import 'package:rattil/domain/kids.dart';
 import 'package:rattil/ui/lessons_screen.dart';
 import 'package:rattil/ui/kids_screen.dart';
+import 'package:rattil/ui/surah_list_screen.dart';
 
 import '../helpers.dart';
 
@@ -99,5 +100,17 @@ void main() {
     await tester.tap(find.text('متن «تحفة الأطفال» مسموعًا').last);
     await tester.pumpAndSettle();
     await shot(tester, '07-kids-tuhfa-listen-download');
+  });
+
+  testWidgets('Quran tab: the tajweed link above the index', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    await pumpApp(tester, size: size);
+    await pushScreen(tester, const SurahListScreen());
+    await tester.pumpAndSettle();
+    await shot(tester, '08-quran-tab-tajweed-link');
+    final data = lessons();
+    await pushScreen(tester, LessonsScreen(loader: () async => data, initialTopic: 'tajweed'));
+    await tester.pumpAndSettle();
+    await shot(tester, '09-quran-tab-opens-tajweed');
   });
 }
