@@ -96,7 +96,7 @@ class CarBrowser implements MediaBrowser {
   static const kidsRuqyahId = 'car/kids/ruqyah';
 
   /// The kids' series the car lists (audio; the YouTube-only series are left out), in the app's order.
-  static const kidsSeries = ['kids-prophets', 'kids-rasoul', 'kids-ramadan'];
+  static const kidsSeries = ['kids-prophets', 'kids-rasoul', 'kids-ramadan', 'kids-tuhfa'];
   static const nasheedsId = 'car/nasheeds';
 
   /// Series ids the phone screens use (offline copies and saved places are kept per series).
@@ -327,6 +327,7 @@ class CarBrowser implements MediaBrowser {
     'kids-prophets' => _l.kidsProphetsClassic,
     'kids-rasoul' => _l.kidsRasoul,
     'kids-ramadan' => _l.kidsRamadan,
+    'kids-tuhfa' => _l.kidsTuhfa,
     _ => id,
   };
 

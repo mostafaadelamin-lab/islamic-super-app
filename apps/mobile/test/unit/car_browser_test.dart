@@ -249,8 +249,11 @@ void main() {
       'قصص الأنبياء: الحلقات الكاملة',
       'قصص الرسول ﷺ للأطفال',
       'قصص قصيرة هادفة',
+      'متن «تحفة الأطفال» مسموعًا',
       'الرقية الشرعية للأطفال',
     ]);
+    // «تحفة الأطفال» (tajweed for kids) is audio; the tajweed cartoon is YouTube-only and stays on the phone.
+    expect(await car.children(list[4].id), hasLength(11));
     final surahs = await car.children(CarBrowser.teacherId);
     expect(surahs.first.title, '١. الفاتحة');
     await car.play(surahs.first.id);
@@ -264,6 +267,16 @@ void main() {
 
     await car.play(list.last.id);
     expect(rec.current, isNotNull);
+  });
+
+  test('«افهم دينك»: tajweed audio series in the car; the video-only series and kids\' tajweed are not', () async {
+    final series = await car.children('${CarBrowser.afhamId}/tajweed');
+    expect(series.map((e) => e.id.split('/').last), ['tajweed-habba', 'tajweed-alaa', 'tajweed-ruzaiqi']);
+    final ids = <String>[];
+    for (final t in await car.children(CarBrowser.afhamId)) {
+      ids.addAll((await car.children(t.id)).map((e) => e.id));
+    }
+    expect(ids.where((id) => id.contains('kids') || id.contains('tajweed-azhar-rattil')), isEmpty);
   });
 
   test('nasheeds: munshids, then their nasheeds', () async {
