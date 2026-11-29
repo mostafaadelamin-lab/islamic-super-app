@@ -14,6 +14,7 @@ import 'package:flutter/widgets.dart' show Locale;
 
 import '../domain/kids.dart';
 import '../domain/lessons.dart';
+import '../domain/sahaba.dart';
 import '../domain/mp3quran.dart';
 import '../domain/nasheeds.dart' show Munshid, Nasheed;
 import '../domain/radios.dart';
@@ -47,13 +48,15 @@ class CarBrowser implements MediaBrowser {
     Future<KidsContent> Function()? kids,
     Future<TeacherTimings> Function(int surah)? teacher,
     Future<Rukhas> Function()? rukhas,
+    Future<SahabaCatalog> Function()? sahaba,
   }) : _drive = DriveBrowser(drive, settings),
        _loadNasheeds = nasheeds ?? _assetNasheeds,
        _loadSharawi = sharawi ?? _assetSharawi,
        _loadLessons = lessons ?? _assetLessons,
        _loadKids = kids ?? _assetKids,
        _loadTeacher = teacher ?? _assetTeacher,
-       _loadRukhas = rukhas ?? _assetRukhas;
+       _loadRukhas = rukhas ?? _assetRukhas,
+       _loadSahaba = sahaba ?? _assetSahaba;
 
   final DriveModeController drive;
   final NarrationController narration;
@@ -77,6 +80,10 @@ class CarBrowser implements MediaBrowser {
   Future<SharawiTafsir>? _sharawi;
   Future<LessonCatalog>? _lessons;
   Future<KidsContent>? _kids;
+  final Future<SahabaCatalog> Function() _loadSahaba;
+  Future<SahabaCatalog>? _sahaba;
+  static Future<SahabaCatalog> _assetSahaba() async =>
+      SahabaCatalog.parse(await rootBundle.loadString('assets/content/sahaba.v1.json'));
 
   static Future<List<Munshid>> _assetNasheeds() async =>
       Munshid.parse(await rootBundle.loadString('assets/content/nasheeds.v2.json'));
@@ -96,6 +103,9 @@ class CarBrowser implements MediaBrowser {
   static const sharawiId = 'car/sharawi';
   static const afhamId = 'car/afham';
   static const lessonsId = 'car/ls';
+
+  /// «الصحابة والقصص»: audio only in the car (owner 2026-11-29), the «استمع» episode of each story.
+  static const sahabaId = 'car/sahaba';
   static const kidsId = 'car/kids';
   static const teacherId = 'car/kids/teacher';
   static const kidsSeriesId = 'car/kids/s';
@@ -150,6 +160,7 @@ class CarBrowser implements MediaBrowser {
         _folder(afhamId, l.lessonsTitle, l.carAfhamSub, 'building.columns'),
         _folder('$afhamId/$podcastTopicId', l.podcastTitle, l.carPodcastSub, 'mic'),
         _folder(rukhasId, l.rukhasTitle, l.carRukhasSub, 'airplane'),
+        _folder(sahabaId, l.sahabaTitle, l.carSahabaSub, 'person.3'),
         _folder(kidsId, l.kidsTitle, l.carKidsSub, 'figure.and.child.holdinghands'),
         _folder(nasheedsId, l.carNasheeds, l.carNasheedsSub, 'music.note'),
       ];
@@ -206,6 +217,27 @@ class CarBrowser implements MediaBrowser {
       if (s == null) return const [];
       return [
         for (final x in s.lessons) _item('$sharawiId/$surah/${x.id}', _lessonTitle(x), _lessonDetail(x), 'play.circle'),
+      ];
+    }
+    if (parentId == sahabaId) {
+      final c = await (_sahaba ??= _loadSahaba());
+      return [
+        for (final g in c.groups)
+          if (c.inGroup(g.id).any((x) => x.audio.isNotEmpty))
+            _folder(
+              '$sahabaId/${g.id}',
+              _ar ? g.ar : g.en,
+              l.sahabaAudioCount(_n(c.inGroup(g.id).where((x) => x.audio.isNotEmpty).length)),
+              'person.3',
+            ),
+      ];
+    }
+    if (parentId.startsWith('$sahabaId/')) {
+      final c = await (_sahaba ??= _loadSahaba());
+      final g = parentId.substring(sahabaId.length + 1);
+      return [
+        for (final x in c.inGroup(g))
+          if (x.audio.isNotEmpty) _item('$sahabaId/$g/${x.id}', x.ar, x.audio.first.sheikh, 'headphones'),
       ];
     }
     if (parentId == afhamId) {
@@ -325,6 +357,13 @@ class CarBrowser implements MediaBrowser {
       if (!s.isSharawiTafsir && s.episodes.isNotEmpty) s,
   ];
 
+  /// The «استمع» episode of a story: the same lesson as in «افهم دينك» (same id, so a saved copy plays).
+  Future<Episode?> _sahabaEpisode(SahabaAudio a) async {
+    final s = await _series(a.series);
+    if (s == null || a.n < 1 || a.n > s.episodes.length) return null;
+    return _lessonEpisode(s, s.episodes[a.n - 1]);
+  }
+
   Future<LessonSeries?> _series(String id) async {
     final c = await (_lessons ??= _loadLessons());
     return [...c.series, ...c.sharawi].where((s) => s.id == id).firstOrNull;
@@ -406,6 +445,21 @@ class CarBrowser implements MediaBrowser {
         final list = [for (final x in s.lessons) _sharawiEpisode(x)];
         final e = list.where((x) => x.id == 'sharawi-${parts[3]}').firstOrNull;
         if (e != null) await narration.playEpisode(sharawiSeries, e, playlist: list);
+      case 'sahaba' when parts.length == 4:
+        final c = await (_sahaba ??= _loadSahaba());
+        final pairs = <(SahabaItem, Episode)>[];
+        for (final x in c.inGroup(parts[2])) {
+          if (x.audio.isEmpty) continue;
+          final e = await _sahabaEpisode(x.audio.first);
+          if (e != null) pairs.add((x, e));
+        }
+        final i = pairs.indexWhere((p) => p.$1.id == parts[3]);
+        if (i < 0) return;
+        await narration.playEpisode(
+          'lessons-${pairs[i].$1.audio.first.series}',
+          pairs[i].$2,
+          playlist: [for (final p in pairs) p.$2],
+        );
       case 'ls' when parts.length == 4:
         final s = await _series(parts[2]);
         if (s == null) return;

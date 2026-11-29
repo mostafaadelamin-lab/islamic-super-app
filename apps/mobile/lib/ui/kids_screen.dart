@@ -15,6 +15,7 @@ import 'l10n_ext.dart';
 import 'library_screen.dart' show OfflineButton;
 import 'play_origin.dart';
 import 'r_icon.dart';
+import 'sahaba_kids_screen.dart' show KidsHeroesScreen;
 import 'kids_learn_screen.dart';
 import 'kids_mushaf_screen.dart';
 import 'ruqyah_screen.dart';
@@ -115,6 +116,8 @@ class KidsScreen extends StatelessWidget {
                   l.kidsLearnBooksSub,
                   () => push(const KidsBooksScreen()),
                 ),
+                // Owner 2026-11-29: «ركن الأبطال» (Companions' books, quiz with stars, cards).
+                tile('heroes', RIcons.star, l.kidsHeroes, l.kidsHeroesSub, () => push(const KidsHeroesScreen())),
                 tile(
                   'hadith',
                   RIcons.star,

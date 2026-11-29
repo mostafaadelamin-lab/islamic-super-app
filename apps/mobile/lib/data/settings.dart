@@ -89,6 +89,43 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// «الصحابة والقصص»: stories read to the end (✓ قرأتها), by story id.
+  bool storyRead(String id) => _prefs.getBool('sahabaRead.$id') ?? false;
+  int get storiesReadCount => _prefs.getKeys().where((k) => k.startsWith('sahabaRead.')).length;
+  Future<void> setStoryRead(String id, bool v) async {
+    if (v) {
+      await _prefs.setBool('sahabaRead.$id', true);
+    } else {
+      await _prefs.remove('sahabaRead.$id');
+    }
+    notifyListeners();
+  }
+
+  /// Saved stories (the bookmark on the reading page).
+  List<String> get savedStories => _prefs.getStringList('sahabaSaved') ?? const [];
+  Future<void> toggleSavedStory(String id) async {
+    final l = [...savedStories];
+    l.contains(id) ? l.remove(id) : l.insert(0, id);
+    await _prefs.setStringList('sahabaSaved', l);
+    notifyListeners();
+  }
+
+  /// Reading text size of the stories.
+  static const storyScaleMin = 0.85, storyScaleMax = 1.6;
+  double get storyScale => (_prefs.getDouble('sahaba.scale') ?? 1.0).clamp(storyScaleMin, storyScaleMax);
+  Future<void> setStoryScale(double v) async {
+    await _prefs.setDouble('sahaba.scale', v.clamp(storyScaleMin, storyScaleMax));
+    notifyListeners();
+  }
+
+  /// Best quiz score per story (0..3), adults' «اختبر نفسك» and the kids' stars.
+  int quizBest(String id) => _prefs.getInt('sahabaQuiz.$id') ?? 0;
+  Future<void> setQuizScore(String id, int score) async {
+    if (score <= quizBest(id)) return;
+    await _prefs.setInt('sahabaQuiz.$id', score);
+    notifyListeners();
+  }
+
   /// The last episode played in a series (its id), for "continue".
   String? lastEpisode(String series) => _prefs.getString('lastEp.$series');
 

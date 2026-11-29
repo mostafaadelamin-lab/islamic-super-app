@@ -30,6 +30,7 @@ import 'locate.dart';
 import 'tasbih_screen.dart';
 import 'widgets.dart';
 import 'r_icon.dart';
+import 'sahaba_screen.dart' show StoryOfDayCard;
 import 'rattil_logo.dart';
 
 /// Hero colours of the chosen colour style (deep brand colour with white text and light gold
@@ -168,6 +169,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: DesignTokens.spaceMd),
                 const QuranRadioCard(),
                 const SizedBox(height: DesignTokens.spaceMd),
+                // «قصة اليوم» from «الصحابة والقصص» (owner 2026-11-29).
+                const StoryOfDayCard(margin: EdgeInsets.only(bottom: DesignTokens.spaceMd)),
                 _Panel(
                   child: InkWell(
                     key: const Key('home.mainSections'),

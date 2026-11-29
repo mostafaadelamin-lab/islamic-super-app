@@ -216,3 +216,20 @@ Shelf books (saaid id, title, author):
 | 60 fatwas of Sheikh Abdulaziz Ibn Baz on travel, prayer and fasting concessions (ids per topic in `content/rukhas/rukhas.src.json`) | https://binbaz.org.sa/fatwas/<id>/<slug> pages read on 2026-11-29 (`tools/rukhas_build.py --fetch`, raw copies in `content/rukhas/upstream/`). Fetch with the slug URL: the id-only URL can redirect to another fatwa, so the builder checks the canonical URL. Honorific glyphs of the site's Arabesque font turned into words (F049 سبحانه وتعالى, F055 عز وجل, F074 رضي الله عنه, F079 رضي الله عنهم) | public fatwas, quoted unchanged with the page link under each; recordings (42) streamed / downloaded from files.zadapps.info (owner rule 2026-11-12). Only the topic grouping and titles are ours |
 
 A full Arabic list for the owner is kept in `E:\Quaran-App-Project\reports\قائمة-مصادر-رتل-وصل-<date>.md/.docx`; update it with every new source.
+
+## «الصحابة والقصص» under «افهم دينك» + kids «ركن الأبطال» (2026-11-29, owner)
+
+Built by `tools/sahaba_build.py` from `content/sahaba/sources.json` (+ quizzes in `content/sahaba/extra.json`) into `content/sahaba/dist/sahaba.v1.json` (app asset + web `public/data/sahaba-1.json`). Page text fetched from the turath.io API (same texts as shamela.ws); cache in `content/sahaba/raw/` (not in git).
+
+| Content | Source | Handling |
+|---|---|---|
+| Famous Companions (all «N - name» chapters) + 7 of the Ten | «صور من حياة الصحابة», Abd al-Rahman Raafat al-Basha (Dar al-Adab al-Islami), shamela 30089 | chapter text copied verbatim; its footnotes kept only as word meanings (`{page.n}` markers after the word) |
+| Women Companions | «صور من حياة الصحابيات», al-Basha, shamela 14542 | same |
+| Abu Bakr, Umar, Ali; Mothers of the Believers; the Tabi'in | «صفة الصفوة», Ibn al-Jawzi (d. 597 AH), Dar al-Hadith, shamela 12031 | heading ranges copied verbatim (Ten's Abu Bakr/Umar/Ali are missing from al-Basha; Tabi'in taken from here instead of al-Basha's still-copyrighted Tabi'in book) |
+| Seerah in brief | «جوامع السيرة», Ibn Hazm (d. 456 AH), Dar al-Ma'arif, shamela 1036 | heading ranges copied verbatim |
+| Hadith of the Ten | Tirmidhi 3747 (sunnah.com/tirmidhi:3747), al-Albani: sahih | quoted verbatim |
+| 15 stories from the Sunnah | HadeethEnc entries in `content/hadith/hadeethenc-ar.json` | hadith, attribution, grade, explanation quoted verbatim |
+| Prophets | existing Quranic verse stories (`stories.v1.json`, KFGQPC text) + al-Sha'rawi «قصص الأنبياء» episodes (lessons catalog) | no new text |
+| «استمع» | episodes of series already in «افهم دينك» (archive.org), matched per story; al-Huwaini never used | streamed / offline like the lessons |
+| Quizzes | questions written by us, but every answer's proof is the sentence of the story found by `tools/sahaba_build.py` (verbatim) | `review: pending` → hidden in store builds and on the website (`?review=1` shows them) until the owner approves |
+| Kids «ركن الأبطال» books | the kids' shelf books 10123, 10124, 12884, 19605, 10986, 19607, 13041, 13048, 11033 (saaid.org cat 106) | pages already hosted at `rattilwasalli.com/kids-books/` |

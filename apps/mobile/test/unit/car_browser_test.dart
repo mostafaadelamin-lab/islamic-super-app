@@ -18,6 +18,7 @@ import 'package:rattil/domain/adhkar.dart';
 import 'package:rattil/domain/drive_mode.dart';
 import 'package:rattil/domain/kids.dart';
 import 'package:rattil/domain/lessons.dart';
+import 'package:rattil/domain/sahaba.dart';
 import 'package:rattil/domain/teacher_timings.dart';
 import 'package:rattil/domain/nasheeds.dart' show Munshid;
 import 'package:rattil/domain/rukhas.dart';
@@ -131,6 +132,7 @@ void main() {
       teacher: (n) async => TeacherTimings.parse(File(TeacherTimings.assetFor(n)).readAsStringSync()),
       recitation: rec,
       rukhas: () async => Rukhas.parse(File('assets/content/rukhas.v1.json').readAsStringSync()),
+      sahaba: () async => SahabaCatalog.parse(File('assets/content/sahaba.v1.json').readAsStringSync()),
     );
   });
   tearDown(() => drive.dispose());
@@ -146,6 +148,7 @@ void main() {
       CarBrowser.afhamId,
       '${CarBrowser.afhamId}/podcast',
       CarBrowser.rukhasId,
+      CarBrowser.sahabaId,
       CarBrowser.kidsId,
       CarBrowser.nasheedsId,
     ]);
@@ -158,11 +161,23 @@ void main() {
       'افهم دينك',
       'بودكاست',
       'الرُّخَص الشرعية',
+      'الصحابة والقصص',
       'علّم طفلك',
       'الأناشيد',
     ]);
     expect(root.take(2).every((e) => e.playable == true), isTrue);
     expect(root.skip(2).every((e) => e.playable == false), isTrue);
+  });
+
+  test('«الصحابة والقصص»: audio only, its doors, a story plays its «استمع» lesson and goes on', () async {
+    final doors = await car.children(CarBrowser.sahabaId);
+    expect(doors.map((e) => e.id), contains('${CarBrowser.sahabaId}/ten'));
+    final ten = await car.children('${CarBrowser.sahabaId}/ten');
+    expect(ten, isNotEmpty);
+    expect(ten.every((e) => e.playable == true), isTrue);
+    await car.play(ten.first.id);
+    expect(narration.episode, isNotNull);
+    expect(narration.hasNext, ten.length > 1);
   });
 
   test('radio: the live stations, picking one plays it live', () async {
