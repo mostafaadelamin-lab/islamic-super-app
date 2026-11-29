@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.2.29] — one release of the 2026-11-29 work (app + website) — 2026-11-30
+Owner 2026-11-29: «جهزها فى نسخه وحده للموقع و الابليكاشن». Combines: adhkar ornamented themes (749f11e) and their settings fix (868d554); seven home-screen widgets (4239c3d) with their strings kept by gen_arb (d2c158e); kids tajweed in the parent lock (1a5f145); website menus list every part (155a862); coloured tajweed row above the surah index (633f7d8); «الرُّخَص الشرعية» (940ac83); adhkar: morning/evening page, clean hub, Hisn grouped into daily adhkar and duas (19f7b8d); «الصحابة والقصص» + kids «ركن الأبطال» (7e011ba; quiz hidden in store builds until reviewed); al-Habashi ruqyah section (6934c2c, audio served from /ruqyah-audio/). The sections below describe each part.
+
 ## «الرُّخَص الشرعية»: travel, prayer and fasting concessions from Sheikh Ibn Baz — 2026-11-29
 Owner 2026-11-29: «محتاج جزء خاص بالرخص السفر و رخص الصلاه…», approved the outline and the mockups (_sync/rukhas-mockup), «و اعمله فى العربيه ايضا», then «ممتاز نفذه».
 ### Phone apps (Android + iPhone), website and car
