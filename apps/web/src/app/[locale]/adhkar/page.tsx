@@ -7,6 +7,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/page-locale";
 import { AdhkarView } from "@/components/AdhkarView";
 import { AdhkarHub } from "@/components/AdhkarHub";
 import { adhkarExtras } from "@/lib/dhikr-extras";
+import { TravelAlertCard, TravelDuaCard } from "@/components/TravelClient";
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { locale } = await params;
@@ -34,6 +35,11 @@ export default async function AdhkarPage({ params }: { params: LocaleParams }) {
         </Link>
       </p>
       <AdhkarHub locale={locale} />
+      {/* «دعاء الركوب والسفر» and the traveller's notice (owner 2026-11-29). */}
+      <div className="tv-grid" id="travel">
+        <TravelDuaCard locale={locale} />
+        <TravelAlertCard locale={locale} />
+      </div>
       <h2 id="adhkar-sessions">{t(locale, "adhkar.morningEvening")}</h2>
       <AdhkarView
         locale={locale}

@@ -17,6 +17,7 @@ import 'l10n_ext.dart';
 import 'muezzin_screen.dart';
 import 'onboarding_screen.dart';
 import 'widgets.dart';
+import 'travel_screen.dart' show TravelCarScreen;
 import 'adaptive.dart';
 import 'r_icon.dart';
 
@@ -95,6 +96,20 @@ class SettingsScreen extends StatelessWidget {
                   key: const Key('settingsPermissions'),
                   title: l.settingsPermissionsHeader,
                   children: const [DeviceSetupPanel()],
+                ),
+                // Owner 2026-11-29: the riding dua in the car and the traveller's notice (both opt-in).
+                SectionCard(
+                  children: [
+                    ListTile(
+                      key: const Key('settingsTravelCar'),
+                      contentPadding: EdgeInsets.zero,
+                      leading: const RIcon(RIcons.car),
+                      title: Text(l.travelCarTitle),
+                      subtitle: Text(l.travelCarSub),
+                      trailing: const RIcon(RIcons.chevronForward),
+                      onTap: () => _push(context, const TravelCarScreen()),
+                    ),
+                  ],
                 ),
                 SectionCard(
                   title: l.settingsPrayerTimes,

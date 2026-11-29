@@ -14,6 +14,12 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <!-- «دعاء الركوب» (off until the user turns it on): know when the car the user picked connects. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <!-- Traveller's notice (off until the user turns it on): city-level position while the app is closed,
+         compared with home on the phone only. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
     <!-- No advertising ID (no ads, kids audience / Google Play Families): drop it even if a library adds it. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
     <application
@@ -173,6 +179,23 @@
                 <action android:name="android.intent.action.TIME_SET"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+        <!-- «دعاء الركوب»: the car's Bluetooth connecting plays the dua (CarDua.kt). -->
+        <receiver android:name=".CarBluetoothReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".CarDuaService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <!-- Traveller's notice: background positions, and starting them again after a restart (TravelAlert.kt). -->
+        <receiver android:name=".TravelLocationReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
         <!-- Android Auto (1.2.2): the car screen lists the adhkar driving mode and shows Now Playing with the count. -->

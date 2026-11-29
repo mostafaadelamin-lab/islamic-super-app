@@ -56,6 +56,7 @@ flutter:
     - assets/schemas/
     - assets/audio/
     - assets/audio/dhikr/
+    - assets/audio/travel/
     - assets/hadith/
     - assets/hadith/abudawud/
     - assets/hadith/ahmad/

@@ -1,0 +1,948 @@
+{
+ "note": "«الصحابة والقصص» (owner 2026-11-29). Every text is copied word for word from the named published book (turath.io / al-Maktaba al-Shamela page text); nothing here is written by us. tools/sahaba_build.py reads this file and writes dist/sahaba.v1.json.",
+ "books": {
+  "basha": {
+   "turath": 30089,
+   "ar": "صور من حياة الصحابة",
+   "author": "عبد الرحمن رأفت الباشا",
+   "publisher": "دار الأدب الإسلامي، القاهرة",
+   "notes": "meanings",
+   "en": "Suwar min Hayat al-Sahaba, Abd al-Rahman Raafat al-Basha"
+  },
+  "sahabiyat": {
+   "turath": 14542,
+   "ar": "صور من حياة الصحابيات",
+   "author": "عبد الرحمن رأفت الباشا",
+   "publisher": "دار الأدب الإسلامي",
+   "notes": "meanings",
+   "en": "Suwar min Hayat al-Sahabiyat, Abd al-Rahman Raafat al-Basha"
+  },
+  "safwa": {
+   "turath": 12031,
+   "ar": "صفة الصفوة",
+   "author": "ابن الجوزي (ت ٥٩٧ هـ)",
+   "publisher": "دار الحديث، القاهرة",
+   "notes": "none",
+   "en": "Sifat al-Safwa, Ibn al-Jawzi"
+  },
+  "hazm": {
+   "turath": 1036,
+   "ar": "جوامع السيرة",
+   "author": "ابن حزم الأندلسي (ت ٤٥٦ هـ)",
+   "publisher": "دار المعارف، مصر",
+   "notes": "none",
+   "en": "Jawami al-Sira, Ibn Hazm"
+  }
+ },
+ "groups": [
+  {
+   "id": "ten",
+   "ar": "العشرة المبشرون بالجنة",
+   "en": "The Ten promised Paradise"
+  },
+  {
+   "id": "sahaba",
+   "ar": "أشهر الصحابة",
+   "en": "Famous Companions"
+  },
+  {
+   "id": "women",
+   "ar": "أمهات المؤمنين والصحابيات",
+   "en": "Mothers of the Believers and women Companions"
+  },
+  {
+   "id": "tabiin",
+   "ar": "التابعون",
+   "en": "The Successors (Tabi'in)"
+  },
+  {
+   "id": "prophets",
+   "ar": "قصص الأنبياء",
+   "en": "Stories of the Prophets"
+  },
+  {
+   "id": "seerah",
+   "ar": "السيرة النبوية مختصرة",
+   "en": "The Prophet's life in brief"
+  },
+  {
+   "id": "sunnah",
+   "ar": "قصص من السنة النبوية",
+   "en": "Stories from the Sunnah"
+  }
+ ],
+ "ten": [
+  {
+   "id": "abu-bakr",
+   "ar": "أبو بكر الصديق",
+   "sub": "أول الخلفاء الراشدين",
+   "book": "safwa",
+   "heading": 5,
+   "skip": 4
+  },
+  {
+   "id": "umar",
+   "ar": "عمر بن الخطاب",
+   "sub": "الفاروق",
+   "book": "safwa",
+   "heading": 6
+  },
+  {
+   "id": "uthman",
+   "ar": "عثمان بن عفان",
+   "sub": "ذو النورين",
+   "book": "basha",
+   "title": "٦٤ - عثمان بن عفان"
+  },
+  {
+   "id": "ali",
+   "ar": "علي بن أبي طالب",
+   "sub": "أبو الحسن",
+   "book": "safwa",
+   "heading": 8
+  },
+  {
+   "id": "talha",
+   "ar": "طلحة بن عبيد الله",
+   "sub": "طلحة الخير",
+   "book": "basha",
+   "title": "٥٦ - طلحة بن عبيد الله التيمي"
+  },
+  {
+   "id": "zubayr",
+   "ar": "الزبير بن العوام",
+   "sub": "حواريّ رسول الله ﷺ",
+   "book": "basha",
+   "title": "٨٢ - الزبير بن العوام"
+  },
+  {
+   "id": "abdurrahman-awf",
+   "ar": "عبد الرحمن بن عوف",
+   "sub": "من السابقين الأولين",
+   "book": "basha",
+   "title": "٣٠ - عبد الرحمن بن عوف"
+  },
+  {
+   "id": "saad",
+   "ar": "سعد بن أبي وقاص",
+   "sub": "أول من رمى بسهم في سبيل الله",
+   "book": "basha",
+   "title": "٣٣ - سعد بن أبي وقاص"
+  },
+  {
+   "id": "said-zayd",
+   "ar": "سعيد بن زيد",
+   "sub": "من السابقين الأولين",
+   "book": "basha",
+   "title": "٢٧ - سعيد بن زيد"
+  },
+  {
+   "id": "abu-ubayda",
+   "ar": "أبو عبيدة بن الجراح",
+   "sub": "أمين هذه الأمة",
+   "book": "basha",
+   "title": "١١ - أبو عبيدة بن الجراح"
+  }
+ ],
+ "sahaba": {
+  "book": "basha",
+  "all": true
+ },
+ "women": [
+  {
+   "id": "khadija",
+   "ar": "خديجة بنت خويلد",
+   "sub": "أم المؤمنين",
+   "book": "safwa",
+   "heading": 135
+  },
+  {
+   "id": "aisha",
+   "ar": "عائشة بنت أبي بكر",
+   "sub": "أم المؤمنين",
+   "book": "safwa",
+   "heading": 137
+  },
+  {
+   "id": "hafsa",
+   "ar": "حفصة بنت عمر",
+   "sub": "أم المؤمنين",
+   "book": "safwa",
+   "heading": 138
+  },
+  {
+   "id": "umm-salama",
+   "ar": "أم سلمة",
+   "sub": "أم المؤمنين",
+   "book": "sahabiyat",
+   "heading": 7
+  },
+  {
+   "id": "ramla",
+   "ar": "أم حبيبة رملة بنت أبي سفيان",
+   "sub": "أم المؤمنين",
+   "book": "sahabiyat",
+   "heading": 5
+  },
+  {
+   "id": "zaynab-jahsh",
+   "ar": "زينب بنت جحش",
+   "sub": "أم المؤمنين",
+   "book": "safwa",
+   "heading": 141
+  },
+  {
+   "id": "juwayriya",
+   "ar": "جويرية بنت الحارث",
+   "sub": "أم المؤمنين",
+   "book": "safwa",
+   "heading": 142
+  },
+  {
+   "id": "safiyya-huyay",
+   "ar": "صفية بنت حيي",
+   "sub": "أم المؤمنين",
+   "book": "safwa",
+   "heading": 143
+  },
+  {
+   "id": "fatima",
+   "ar": "فاطمة الزهراء",
+   "sub": "بنت رسول الله ﷺ",
+   "book": "sahabiyat",
+   "heading": 2
+  },
+  {
+   "id": "halima",
+   "ar": "حليمة السعدية",
+   "sub": "مرضعة النبي ﷺ",
+   "book": "sahabiyat",
+   "heading": 0
+  },
+  {
+   "id": "safiyya-muttalib",
+   "ar": "صفية بنت عبد المطلب",
+   "sub": "عمة النبي ﷺ",
+   "book": "sahabiyat",
+   "heading": 1
+  },
+  {
+   "id": "asma",
+   "ar": "أسماء بنت أبي بكر",
+   "sub": "ذات النطاقين",
+   "book": "sahabiyat",
+   "heading": 3
+  },
+  {
+   "id": "nusayba",
+   "ar": "نسيبة المازنية (أم عمارة)",
+   "sub": "",
+   "book": "sahabiyat",
+   "heading": 4
+  },
+  {
+   "id": "umm-sulaym",
+   "ar": "الغميصاء بنت ملحان (أم سليم)",
+   "sub": "",
+   "book": "sahabiyat",
+   "heading": 6
+  },
+  {
+   "id": "sumayya",
+   "ar": "سمية بنت خباط",
+   "sub": "أول شهيدة في الإسلام",
+   "book": "safwa",
+   "heading": 150
+  }
+ ],
+ "tabiin": [
+  {
+   "id": "ibn-musayyib",
+   "ar": "سعيد بن المسيب",
+   "book": "safwa",
+   "heading": 172
+  },
+  {
+   "id": "urwa",
+   "ar": "عروة بن الزبير",
+   "book": "safwa",
+   "heading": 175
+  },
+  {
+   "id": "qasim",
+   "ar": "القاسم بن محمد بن أبي بكر",
+   "book": "safwa",
+   "heading": 176
+  },
+  {
+   "id": "salim",
+   "ar": "سالم بن عبد الله بن عمر",
+   "book": "safwa",
+   "heading": 177
+  },
+  {
+   "id": "zayn-abidin",
+   "ar": "علي بن الحسين (زين العابدين)",
+   "book": "safwa",
+   "heading": 179
+  },
+  {
+   "id": "umar-abdulaziz",
+   "ar": "عمر بن عبد العزيز",
+   "book": "safwa",
+   "heading": 187
+  },
+  {
+   "id": "zuhri",
+   "ar": "ابن شهاب الزهري",
+   "book": "safwa",
+   "heading": 194
+  },
+  {
+   "id": "mujahid",
+   "ar": "مجاهد بن جبر",
+   "book": "safwa",
+   "heading": 232
+  },
+  {
+   "id": "ata",
+   "ar": "عطاء بن أبي رباح",
+   "book": "safwa",
+   "heading": 233
+  },
+  {
+   "id": "tawus",
+   "ar": "طاوس بن كيسان",
+   "book": "safwa",
+   "heading": 268
+  },
+  {
+   "id": "wahb",
+   "ar": "وهب بن منبه",
+   "book": "safwa",
+   "heading": 269
+  },
+  {
+   "id": "masruq",
+   "ar": "مسروق بن الأجدع",
+   "book": "safwa",
+   "heading": 401
+  },
+  {
+   "id": "alqama",
+   "ar": "علقمة بن قيس النخعي",
+   "book": "safwa",
+   "heading": 402
+  },
+  {
+   "id": "uways",
+   "ar": "أويس القرني",
+   "book": "safwa",
+   "heading": 419
+  },
+  {
+   "id": "rabi-khuthaym",
+   "ar": "الربيع بن خثيم",
+   "book": "safwa",
+   "heading": 424
+  },
+  {
+   "id": "shabi",
+   "ar": "عامر الشعبي",
+   "book": "safwa",
+   "heading": 432
+  },
+  {
+   "id": "ibn-jubayr",
+   "ar": "سعيد بن جبير",
+   "book": "safwa",
+   "heading": 433
+  },
+  {
+   "id": "sila",
+   "ar": "صلة بن أشيم العدوي",
+   "book": "safwa",
+   "heading": 510
+  },
+  {
+   "id": "hasan-basri",
+   "ar": "الحسن البصري",
+   "book": "safwa",
+   "heading": 522
+  },
+  {
+   "id": "ibn-sirin",
+   "ar": "محمد بن سيرين",
+   "book": "safwa",
+   "heading": 526
+  },
+  {
+   "id": "malik-dinar",
+   "ar": "مالك بن دينار",
+   "book": "safwa",
+   "heading": 545
+  },
+  {
+   "id": "muadha",
+   "ar": "معاذة العدوية",
+   "book": "safwa",
+   "heading": 602
+  },
+  {
+   "id": "abu-muslim-khawlani",
+   "ar": "أبو مسلم الخولاني",
+   "book": "safwa",
+   "heading": 782
+  }
+ ],
+ "seerah": [
+  {
+   "id": "birth",
+   "ar": "مولده ومبعثه ووفاته",
+   "book": "hazm",
+   "heading": 6,
+   "to": 8
+  },
+  {
+   "id": "description",
+   "ar": "صفته وأسماؤه",
+   "book": "hazm",
+   "heading": 12
+  },
+  {
+   "id": "akhlaq",
+   "ar": "أخلاقه ﷺ",
+   "book": "hazm",
+   "heading": 20
+  },
+  {
+   "id": "makkah",
+   "ar": "جمل من التاريخ: الدعوة في مكة",
+   "book": "hazm",
+   "heading": 21
+  },
+  {
+   "id": "isra",
+   "ar": "الإسراء والمعراج",
+   "book": "hazm",
+   "heading": 22,
+   "to": 24
+  },
+  {
+   "id": "aqaba",
+   "ar": "بيعة العقبة",
+   "book": "hazm",
+   "heading": 24,
+   "to": 28
+  },
+  {
+   "id": "qibla",
+   "ar": "صرف القبلة",
+   "book": "hazm",
+   "heading": 39
+  },
+  {
+   "id": "badr",
+   "ar": "غزوة بدر الكبرى",
+   "book": "hazm",
+   "heading": 40
+  },
+  {
+   "id": "uhud",
+   "ar": "غزوة أحد",
+   "book": "hazm",
+   "heading": 50
+  },
+  {
+   "id": "khandaq",
+   "ar": "غزوة الخندق",
+   "book": "hazm",
+   "heading": 58
+  },
+  {
+   "id": "hudaybiya",
+   "ar": "صلح الحديبية",
+   "book": "hazm",
+   "heading": 64
+  },
+  {
+   "id": "khaybar",
+   "ar": "غزوة خيبر",
+   "book": "hazm",
+   "heading": 65
+  },
+  {
+   "id": "muta",
+   "ar": "غزوة مؤتة",
+   "book": "hazm",
+   "heading": 70
+  },
+  {
+   "id": "fath",
+   "ar": "فتح مكة",
+   "book": "hazm",
+   "heading": 72
+  },
+  {
+   "id": "hunayn",
+   "ar": "غزوة حنين",
+   "book": "hazm",
+   "heading": 73
+  },
+  {
+   "id": "tabuk",
+   "ar": "غزوة تبوك",
+   "book": "hazm",
+   "heading": 75
+  },
+  {
+   "id": "wada",
+   "ar": "حجة الوداع",
+   "book": "hazm",
+   "heading": 79
+  },
+  {
+   "id": "wafat",
+   "ar": "وفاته ﷺ",
+   "book": "hazm",
+   "heading": 80,
+   "toEnd": true,
+   "cutAt": "رسائل أخرى"
+  }
+ ],
+ "tenHadith": {
+  "text": "عَنْ عَبْدِ الرَّحْمَنِ بْنِ عَوْفٍ، قَالَ: قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: «أَبُو بَكْرٍ فِي الْجَنَّةِ، وَعُمَرُ فِي الْجَنَّةِ، وَعُثْمَانُ فِي الْجَنَّةِ، وَعَلِيٌّ فِي الْجَنَّةِ، وَطَلْحَةُ فِي الْجَنَّةِ، وَالزُّبَيْرُ فِي الْجَنَّةِ، وَعَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ فِي الْجَنَّةِ، وَسَعْدٌ فِي الْجَنَّةِ، وَسَعِيدٌ فِي الْجَنَّةِ، وَأَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ فِي الْجَنَّةِ».",
+  "source": "سنن الترمذي، كتاب المناقب، رقم ٣٧٤٧ · قال الألباني: صحيح",
+  "url": "https://sunnah.com/tirmidhi:3747"
+ },
+ "sunnah": [
+  {
+   "id": "ghar",
+   "ar": "أصحاب الغار",
+   "hadeethenc": "6465"
+  },
+  {
+   "id": "abras",
+   "ar": "الأبرص والأقرع والأعمى",
+   "hadeethenc": "5926"
+  },
+  {
+   "id": "kalb",
+   "ar": "الكلب الذي كاد يقتله العطش",
+   "hadeethenc": "10100"
+  },
+  {
+   "id": "miat-nafs",
+   "ar": "الذي قتل تسعة وتسعين نفسًا",
+   "hadeethenc": "4310"
+  },
+  {
+   "id": "alf-dinar",
+   "ar": "الذي أسلف ألف دينار",
+   "hadeethenc": "8318"
+  },
+  {
+   "id": "ghulam",
+   "ar": "الغلام والملك والساحر",
+   "hadeethenc": "3303"
+  },
+  {
+   "id": "mahd",
+   "ar": "من تكلم في المهد وجريج العابد",
+   "hadeethenc": "7041"
+  },
+  {
+   "id": "hajar",
+   "ar": "هاجر وإسماعيل وزمزم",
+   "hadeethenc": "8346"
+  },
+  {
+   "id": "musa-khidr",
+   "ar": "موسى والخضر",
+   "hadeethenc": "8304"
+  },
+  {
+   "id": "sadaqa",
+   "ar": "الصدقة على السارق والزانية والغني",
+   "hadeethenc": "8414"
+  },
+  {
+   "id": "ihraq",
+   "ar": "الرجل الذي خاف الله",
+   "hadeethenc": "66220"
+  },
+  {
+   "id": "hirra",
+   "ar": "المرأة والهرة",
+   "hadeethenc": "58193"
+  },
+  {
+   "id": "shawk",
+   "ar": "غصن الشوك على الطريق",
+   "hadeethenc": "6469"
+  },
+  {
+   "id": "umm-sulaym-son",
+   "ar": "أم سليم وصبرها على موت ابنها",
+   "hadeethenc": "6612"
+  },
+  {
+   "id": "kab",
+   "ar": "كعب بن مالك والثلاثة الذين خلفوا",
+   "hadeethenc": "4820"
+  }
+ ],
+ "prophets": [
+  {
+   "id": "adam",
+   "ar": "آدم عليه السلام",
+   "story": "adam",
+   "sharawi": [
+    "ادم"
+   ]
+  },
+  {
+   "id": "nuh",
+   "ar": "نوح عليه السلام",
+   "story": "nuh",
+   "sharawi": [
+    "نوح"
+   ]
+  },
+  {
+   "id": "hud",
+   "ar": "هود عليه السلام",
+   "story": "hud",
+   "sharawi": [
+    "هود"
+   ]
+  },
+  {
+   "id": "salih",
+   "ar": "صالح عليه السلام",
+   "story": "salih",
+   "sharawi": [
+    "صالح"
+   ]
+  },
+  {
+   "id": "ibrahim",
+   "ar": "إبراهيم عليه السلام",
+   "story": "ibrahim",
+   "sharawi": [
+    "ابراهيم"
+   ]
+  },
+  {
+   "id": "lut",
+   "ar": "لوط عليه السلام",
+   "story": "lut",
+   "sharawi": [
+    "لوط"
+   ]
+  },
+  {
+   "id": "yusuf",
+   "ar": "يوسف عليه السلام",
+   "story": "yusuf",
+   "sharawi": [
+    "يوسف"
+   ]
+  },
+  {
+   "id": "shuayb",
+   "ar": "شعيب عليه السلام",
+   "story": "shuayb",
+   "sharawi": [
+    "شعيب"
+   ]
+  },
+  {
+   "id": "ayyub",
+   "ar": "أيوب عليه السلام",
+   "story": "ayyub",
+   "sharawi": [
+    "أيوب"
+   ]
+  },
+  {
+   "id": "musa",
+   "ar": "موسى عليه السلام",
+   "story": "musa",
+   "sharawi": [
+    "موسى"
+   ]
+  },
+  {
+   "id": "musa-khidr",
+   "ar": "موسى والعبد الصالح",
+   "story": "musa-khidr",
+   "sharawi": []
+  },
+  {
+   "id": "dawud-sulayman",
+   "ar": "داود وسليمان عليهما السلام",
+   "story": "dawud-sulayman",
+   "sharawi": [
+    "داوود",
+    "سليمان"
+   ]
+  },
+  {
+   "id": "yunus",
+   "ar": "يونس عليه السلام",
+   "story": "yunus",
+   "sharawi": [
+    "يونس"
+   ]
+  },
+  {
+   "id": "zakariya-yahya",
+   "ar": "زكريا ويحيى عليهما السلام",
+   "story": "zakariya-yahya",
+   "sharawi": [
+    "زكريا"
+   ]
+  },
+  {
+   "id": "maryam-isa",
+   "ar": "مريم وعيسى عليهما السلام",
+   "story": "maryam-isa",
+   "sharawi": [
+    "عيسى"
+   ]
+  }
+ ],
+ "audio": {
+  "khadija": [
+   [
+    "qudwa-amgad",
+    5
+   ],
+   [
+    "nur-yaqin-gabr",
+    5
+   ]
+  ],
+  "fatima": [
+   [
+    "sahaba-waie",
+    7
+   ],
+   [
+    "qudwa-amgad",
+    6
+   ],
+   [
+    "safwa-kafy",
+    62
+   ]
+  ],
+  "aisha": [
+   [
+    "safwa-kafy",
+    55
+   ],
+   [
+    "safwa-kafy",
+    56
+   ]
+  ],
+  "hafsa": [
+   [
+    "safwa-kafy",
+    55
+   ]
+  ],
+  "zaynab-jahsh": [
+   [
+    "safwa-kafy",
+    55
+   ]
+  ],
+  "juwayriya": [
+   [
+    "safwa-kafy",
+    55
+   ]
+  ],
+  "safiyya-huyay": [
+   [
+    "safwa-kafy",
+    55
+   ]
+  ],
+  "umm-salama": [
+   [
+    "safwa-kafy",
+    55
+   ]
+  ],
+  "ramla": [
+   [
+    "safwa-kafy",
+    55
+   ]
+  ],
+  "birth": [
+   [
+    "nur-yaqin-gabr",
+    3
+   ],
+   [
+    "safwa-kafy",
+    50
+   ]
+  ],
+  "makkah": [
+   [
+    "nur-yaqin-gabr",
+    9
+   ],
+   [
+    "nur-yaqin-gabr",
+    10
+   ]
+  ],
+  "isra": [
+   [
+    "seerah-shaarawi",
+    38
+   ]
+  ],
+  "aqaba": [
+   [
+    "seerah-shaarawi",
+    35
+   ],
+   [
+    "nur-yaqin-gabr",
+    15
+   ]
+  ],
+  "qibla": [
+   [
+    "seerah-shaarawi",
+    211
+   ]
+  ],
+  "badr": [
+   [
+    "nur-yaqin-gabr",
+    22
+   ],
+   [
+    "seerah-shaarawi",
+    122
+   ]
+  ],
+  "uhud": [
+   [
+    "nur-yaqin-gabr",
+    26
+   ],
+   [
+    "seerah-shaarawi",
+    151
+   ]
+  ],
+  "khandaq": [
+   [
+    "nur-yaqin-gabr",
+    31
+   ],
+   [
+    "seerah-shaarawi",
+    118
+   ]
+  ],
+  "hudaybiya": [
+   [
+    "nur-yaqin-gabr",
+    37
+   ],
+   [
+    "seerah-shaarawi",
+    208
+   ]
+  ],
+  "khaybar": [
+   [
+    "nur-yaqin-gabr",
+    41
+   ]
+  ],
+  "muta": [
+   [
+    "nur-yaqin-gabr",
+    43
+   ]
+  ],
+  "fath": [
+   [
+    "nur-yaqin-gabr",
+    44
+   ],
+   [
+    "seerah-shaarawi",
+    111
+   ]
+  ],
+  "hunayn": [
+   [
+    "nur-yaqin-gabr",
+    47
+   ],
+   [
+    "seerah-shaarawi",
+    145
+   ]
+  ],
+  "tabuk": [
+   [
+    "nur-yaqin-gabr",
+    51
+   ],
+   [
+    "seerah-shaarawi",
+    164
+   ]
+  ],
+  "wada": [
+   [
+    "nur-yaqin-gabr",
+    54
+   ]
+  ],
+  "wafat": [
+   [
+    "seerah-shaarawi",
+    218
+   ],
+   [
+    "seerah-shaarawi",
+    220
+   ]
+  ],
+  "kab": [
+   [
+    "nur-yaqin-gabr",
+    52
+   ],
+   [
+    "seerah-shaarawi",
+    170
+   ]
+  ],
+  "basha-71": [
+   [
+    "nur-yaqin-gabr",
+    10
+   ]
+  ]
+ },
+ "audioAuto": [
+  "sahaba-alaa",
+  "sahaba-waie"
+ ]
+}

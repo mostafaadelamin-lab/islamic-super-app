@@ -13,6 +13,7 @@ import 'l10n_ext.dart';
 import 'library_screen.dart' show OfflineButton;
 import 'play_origin.dart';
 import 'report_error_link.dart';
+import 'sahaba_screen.dart' show SahabaEntryCard;
 import 'r_icon.dart';
 import 'sharawi_screen.dart' show SharawiPart, SharawiScreen;
 import 'stories_screen.dart' show InlineNarrationPlayer, NarrationBar;
@@ -185,6 +186,8 @@ class _LessonsScreenState extends State<LessonsScreen> {
                   key: const Key('lessonsList'),
                   padding: const EdgeInsets.only(bottom: DesignTokens.spaceXl),
                   children: [
+                    // Owner 2026-11-29: «الصحابة والقصص» lives inside «افهم دينك».
+                    if (!_fixed) const SahabaEntryCard(),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
                         DesignTokens.spaceLg,

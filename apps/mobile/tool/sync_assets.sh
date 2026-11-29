@@ -44,6 +44,7 @@ PAIRS=(
   "content/quran/dist/mushaf-printed.v1.json:assets/content/mushaf-printed.v1.json"
   "content/shabib/dist/shabib.v1.json:assets/content/shabib.v1.json"
   "content/lessons/dist/lessons.v1.json:assets/content/lessons.v1.json"
+  "content/sahaba/dist/sahaba.v1.json:assets/content/sahaba.v1.json"
   "packages/shared-schemas/prayer/methods.json:assets/schemas/methods.json"
   "packages/shared-schemas/geo/wmm2025.json:assets/schemas/wmm2025.json"
   "packages/shared-schemas/cities.json:assets/schemas/cities.json"

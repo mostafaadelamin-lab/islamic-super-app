@@ -342,10 +342,20 @@ export function KidsView({ locale }: { locale: Locale }) {
             </button>
           </li>
         ))}
-        <KidsLearnTiles
-          locale={locale}
-          ids={["books", "hadith", "cards", "wudu", "salah", "islam", "iman"]}
-        />
+        <KidsLearnTiles locale={locale} ids={["books"]} />
+        {/* Owner 2026-11-29: «ركن الأبطال» (Companions' books, quiz with stars, cards) after the books. */}
+        <li>
+          <Link className="tile tile-sm" href={href(locale, "kids/heroes")} data-testid="kids-tab-heroes">
+            <span className="tile-icon">
+              <Icon name="star" />
+            </span>
+            <span className="tile-text">
+              <strong>{t(locale, "kidsHeroes.title")}</strong>
+              <span className="muted small">{t(locale, "kidsHeroes.sub")}</span>
+            </span>
+          </Link>
+        </li>
+        <KidsLearnTiles locale={locale} ids={["hadith", "cards", "wudu", "salah", "islam", "iman"]} />
         <li>
           <Link className="tile tile-sm" href={href(locale, "kids/ruqyah")} data-testid="kids-tab-ruqyah">
             <span className="tile-icon">

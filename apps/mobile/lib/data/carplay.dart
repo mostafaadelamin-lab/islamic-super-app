@@ -94,6 +94,10 @@ class CarPlayBridge {
       case 'ready':
         await send();
         return null;
+      case 'connected':
+        // CarPlay opened the app: «دعاء الركوب» if the user turned it on (owner 2026-11-29).
+        await browser.carDua?.onCarConnected('carplay');
+        return null;
     }
     throw MissingPluginException(call.method);
   }

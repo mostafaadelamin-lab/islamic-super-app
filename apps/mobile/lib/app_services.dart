@@ -38,9 +38,12 @@ import 'data/sharing.dart';
 import 'data/hadith.dart';
 import 'data/mp3quran.dart';
 import 'data/tafsir.dart';
+import 'data/travel.dart';
 import 'data/tafsir_books.dart';
 import 'data/word_meanings.dart';
+import 'domain/adhkar.dart' show AdhkarSession;
 import 'domain/prayer_schedule.dart';
+import 'domain/travel.dart' show sessionAt;
 import 'ui/prayer_model.dart' show PrayerInputs, resolveCity;
 import 'domain/adhan_schedule.dart' show adhanQuietMinutes;
 
@@ -78,9 +81,13 @@ class AppServices {
     required this.reelsFeed,
     this.media,
     this.drive,
+    this.carDua,
+    this.travel,
+    TravelDuas? travelDuas,
     DeviceSetup? deviceSetup,
     WordMeaningsStore? wordMeanings,
-  }) : deviceSetup = deviceSetup ?? PlatformDeviceSetup(),
+  }) : travelDuas = travelDuas ?? TravelDuas(),
+       deviceSetup = deviceSetup ?? PlatformDeviceSetup(),
        wordMeanings = wordMeanings ?? WordMeaningsStore.asset(rootBundle);
 
   factory AppServices.create({
@@ -223,11 +230,13 @@ class AppServices {
         }
       },
     );
+    final travelDuas = TravelDuas(root: storageRoot ?? getApplicationSupportDirectory);
     final narration = NarrationController(
       settings: settings,
       recitation: recitation,
       backendFactory: narrationBackend ?? JustAudioNarrationBackend.new,
-      offlineFile: downloads.offlineFile,
+      // The travel duas' recordings ship inside the app; everything else may be a saved download.
+      offlineFile: (series, id) async => await travelDuas.file(series, id) ?? await downloads.offlineFile(series, id),
     );
     final adhkarAudio = AdhkarAudioFiles(
       httpClient: httpClient,
@@ -252,6 +261,37 @@ class AppServices {
     );
     media.attach(drive);
     final mp3quran = Mp3QuranClient(httpClient: httpClient, prefs: prefs, clock: c);
+    // The adhkar of the time (owner 2026-11-29): morning from Fajr until Asr, evening after Asr.
+    AdhkarSession adhkarNow() {
+      final inputs = PrayerInputs.resolve(content, settings);
+      final now = c().toUtc();
+      final today = inputs.day(PrayerSchedule(content.calculator), PrayerSchedule.localDate(inputs.location, now), settings.adjustments);
+      if (today == null) return c().hour >= 4 && c().hour < 15 ? AdhkarSession.morning : AdhkarSession.evening;
+      return sessionAt(now, fajr: today.day.utc['fajr']!, asr: today.day.utc['asr']!);
+    }
+
+    final carDua = CarDuaController(
+      settings: settings,
+      narration: narration,
+      drive: drive,
+      duas: travelDuas,
+      clock: c,
+      adhkarNow: adhkarNow,
+    );
+    final travel = TravelAlertController(
+      settings: settings,
+      location: location ?? const GeolocatorLocation(),
+      duas: travelDuas,
+      homeDefault: () {
+        final city = resolveCity(content, settings);
+        final gps = settings.gpsLocation;
+        // «My location»: named after the nearest listed city.
+        final named = settings.cityId == SettingsController.gpsCityId && gps != null
+            ? (content.city(gps.nearestCityId) ?? content.cities.first)
+            : city;
+        return (lat: city.lat, lng: city.lng, nameAr: named.nameAr, nameEn: named.nameEn);
+      },
+    );
     if (mediaSession case final AudioServiceMediaSession a) {
       // The car screen: driving mode for the adhkar + radio, library, al-Sha'rawi, stories, nasheeds.
       final browser = CarBrowser(
@@ -261,6 +301,11 @@ class AppServices {
         content: content,
         library: mp3quran,
         recitation: recitation,
+        carDua: carDua,
+        adhkarNow: adhkarNow,
+        travelDuas: travelDuas,
+        clock: c,
+        autoConnect: defaultTargetPlatform == TargetPlatform.android,
       );
       a.browser = browser; // Android Auto
       if (defaultTargetPlatform == TargetPlatform.iOS) CarPlayBridge(browser, settings); // CarPlay
@@ -335,6 +380,9 @@ class AppServices {
       ),
       media: media,
       drive: drive,
+      carDua: carDua,
+      travel: travel,
+      travelDuas: travelDuas,
       deviceSetup: deviceSetup,
       wordMeanings: wordMeanings,
     );
@@ -416,6 +464,15 @@ class AppServices {
 
   /// Driving mode for the morning / evening adhkar (counts out loud, car-screen controls).
   final DriveModeController? drive;
+
+  /// «دعاء الركوب» when the car connects (owner 2026-11-29; null in tests built without it).
+  final CarDuaController? carDua;
+
+  /// The traveller's notice (owner 2026-11-29).
+  final TravelAlertController? travel;
+
+  /// The riding / travel / return duas with their bundled recordings.
+  final TravelDuas travelDuas;
 }
 
 class AppScope extends InheritedWidget {

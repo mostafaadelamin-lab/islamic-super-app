@@ -1,4 +1,5 @@
 import AVFoundation
+import AppIntents
 import CoreLocation
 import Flutter
 import UIKit
@@ -30,6 +31,9 @@ import SwiftUI
     CarPlayChannel.shared.attach(engine.binaryMessenger)
     // Full adhan on iPhone: the recording cut into notification sounds, and iOS 26 alarms (AdhanNative below).
     AdhanNative.attach(engine.binaryMessenger)
+    // «دعاء الركوب» (Shortcuts) and the traveller's notice (CarDuaNative, TravelMonitor below).
+    CarDuaNative.attach(engine.binaryMessenger)
+    TravelMonitor.shared.attach(engine.binaryMessenger)
     return engine
   }()
 
@@ -39,6 +43,9 @@ import SwiftUI
   ) -> Bool {
     // Lets adhan notifications (flutter_local_notifications) show while the app is in the foreground.
     UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate
+    // The traveller's notice: iOS starts the app in the background when the phone leaves home's region,
+    // so the monitor must be ready at every launch.
+    TravelMonitor.shared.start()
     _ = engine
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
@@ -439,3 +446,259 @@ struct ContinueAdhanIntent: LiveActivityIntent {
   }
 }
 #endif
+
+
+// MARK: - «دعاء الركوب» and the traveller's notice (owner 2026-11-29, off until the user turns them on)
+
+/// The flutter_local_notifications format, so a tap on a notice posted here reaches Dart
+/// (lib/data/notifications.dart routeTaps) like the plugin's own notifications.
+enum RattilNotice {
+  static func post(id: Int, title: String, body: String, route: String) {
+    let content = UNMutableNotificationContent()
+    content.title = title
+    content.body = body
+    content.sound = .default
+    content.userInfo = [
+      "NotificationId": id,
+      "presentAlert": true,
+      "presentSound": true,
+      "presentBadge": false,
+      "presentBanner": true,
+      "presentList": true,
+      "payload": "route|\(route)",
+    ]
+    let req = UNNotificationRequest(identifier: String(id), content: content, trigger: nil)
+    UNUserNotificationCenter.current().add(req)
+  }
+}
+
+/// «دعاء الركوب» on iPhone. iOS does not tell an app that the car connected while it is closed, so the user
+/// adds a Shortcuts automation («when CarPlay / the car's Bluetooth connects» → «دعاء الركوب»), which runs
+/// [RideDuaIntent]; CarPlay opening the app plays it too (Dart). The settings come from Dart ("config").
+enum CarDuaNative {
+  static let channelName = "org.rattil.app/car_dua"
+  static let configKey = "rattil.carDua.config"
+  static let lastKey = "rattil.carDua.last"
+  static var player: AVAudioPlayer?
+  private static let delegate = Finish()
+
+  static func attach(_ messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      let args = call.arguments as? [String: Any] ?? [:]
+      switch call.method {
+      case "config":
+        var c = args
+        c.removeValue(forKey: "devices")
+        UserDefaults.standard.set(c, forKey: configKey)
+        result(nil)
+      case "takeTurn":
+        result(takeTurn(gapMinutes: args["gapMinutes"] as? Int ?? 30))
+      case "paired":
+        result(nil)
+      case "openShortcuts":
+        guard let url = URL(string: "shortcuts://") else {
+          result(false)
+          return
+        }
+        UIApplication.shared.open(url) { result($0) }
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  static var config: [String: Any] { UserDefaults.standard.dictionary(forKey: configKey) ?? [:] }
+
+  /// True (and remembered) when the dua may play now: once per ride, shared by CarPlay and the shortcut.
+  static func takeTurn(gapMinutes: Int) -> Bool {
+    let d = UserDefaults.standard
+    let now = Date().timeIntervalSince1970
+    if now - d.double(forKey: lastKey) < Double(gapMinutes * 60) { return false }
+    d.set(now, forKey: lastKey)
+    return true
+  }
+
+  /// Plays the bundled recording (when on and due). [force]: the user ran the shortcut by hand.
+  @discardableResult
+  static func play(force: Bool) -> Bool {
+    let c = config
+    if !force && (c["enabled"] as? Bool ?? false) == false { return false }
+    if !force && !takeTurn(gapMinutes: c["gapMinutes"] as? Int ?? 30) { return false }
+    let asset = c["asset"] as? String ?? "assets/audio/travel/206.mp3"
+    let key = FlutterDartProject.lookupKey(forAsset: asset)
+    guard let path = Bundle.main.path(forResource: key, ofType: nil) else { return false }
+    do {
+      let session = AVAudioSession.sharedInstance()
+      try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+      try session.setActive(true)
+      let p = try AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
+      p.delegate = delegate
+      player = p
+      return p.play()
+    } catch {
+      return false
+    }
+  }
+
+  private final class Finish: NSObject, AVAudioPlayerDelegate {
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+      CarDuaNative.player = nil
+      try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+  }
+}
+
+/// The action the Shortcuts automation runs. Plays in the background, without opening the app.
+@available(iOS 17.0, *)
+struct RideDuaIntent: AudioPlaybackIntent {
+  static let title: LocalizedStringResource = "دعاء الركوب"
+  static let openAppWhenRun: Bool = false
+
+  init() {}
+
+  func perform() async throws -> some IntentResult {
+    await MainActor.run { _ = CarDuaNative.play(force: false) }
+    return .result()
+  }
+}
+
+@available(iOS 17.0, *)
+struct RattilShortcuts: AppShortcutsProvider {
+  static var appShortcuts: [AppShortcut] {
+    AppShortcut(
+      intent: RideDuaIntent(),
+      phrases: ["دعاء الركوب في \(.applicationName)", "Riding dua in \(.applicationName)"],
+      shortTitle: "دعاء الركوب",
+      systemImageName: "car.fill"
+    )
+  }
+}
+
+/// The traveller's notice on iPhone: two circles around home watched by iOS (region monitoring, no GPS
+/// tracking, needs location «Always»). Leaving the [limitKm] circle posts the notice once per trip; coming
+/// back inside the [resetKm] circle lets the next trip notify again. Same rule as lib/domain/travel.dart.
+/// Nothing leaves the phone; only whether this trip was notified is kept.
+final class TravelMonitor: NSObject, CLLocationManagerDelegate {
+  static let shared = TravelMonitor()
+  static let channelName = "org.rattil.app/travel"
+  static let configKey = "rattil.travel.config"
+  static let notifiedKey = "rattil.travel.notified"
+  static let noticeId = 7_200_001
+  private static let far = "rattil.travel.far"
+  private static let near = "rattil.travel.near"
+  private let manager = CLLocationManager()
+  private var started = false
+
+  func start() {
+    if started { return }
+    started = true
+    manager.delegate = self
+    apply()
+  }
+
+  func attach(_ messenger: FlutterBinaryMessenger) {
+    start()
+    let channel = FlutterMethodChannel(name: TravelMonitor.channelName, binaryMessenger: messenger)
+    channel.setMethodCallHandler { [weak self] call, result in
+      let args = call.arguments as? [String: Any] ?? [:]
+      switch call.method {
+      case "config":
+        let d = UserDefaults.standard
+        let before = d.dictionary(forKey: TravelMonitor.configKey) ?? [:]
+        d.set(args, forKey: TravelMonitor.configKey)
+        let moved = (before["lat"] as? Double) != (args["lat"] as? Double) ||
+          (before["lng"] as? Double) != (args["lng"] as? Double)
+        if moved || (args["enabled"] as? Bool ?? false) == false { d.set(false, forKey: TravelMonitor.notifiedKey) }
+        self?.apply()
+        result(nil)
+      case "position":
+        if let lat = args["lat"] as? Double, let lng = args["lng"] as? Double { self?.onPosition(lat, lng) }
+        self?.apply()
+        result(nil)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  private var config: [String: Any] { UserDefaults.standard.dictionary(forKey: TravelMonitor.configKey) ?? [:] }
+
+  /// Starts or stops watching the circles to match the setting.
+  func apply() {
+    for r in manager.monitoredRegions where r.identifier.hasPrefix("rattil.travel") {
+      manager.stopMonitoring(for: r)
+    }
+    let c = config
+    guard (c["enabled"] as? Bool ?? false),
+          let lat = c["lat"] as? Double, let lng = c["lng"] as? Double,
+          manager.authorizationStatus == .authorizedAlways,
+          CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else { return }
+    let center = CLLocationCoordinate2D(latitude: lat, longitude: lng)
+    let maxR = manager.maximumRegionMonitoringDistance
+    let limit = Double(c["limitKm"] as? Int ?? 80) * 1000
+    let reset = Double(c["resetKm"] as? Int ?? 25) * 1000
+    let farRegion = CLCircularRegion(center: center, radius: min(limit, maxR), identifier: TravelMonitor.far)
+    farRegion.notifyOnEntry = false
+    farRegion.notifyOnExit = true
+    let nearRegion = CLCircularRegion(center: center, radius: min(reset, maxR), identifier: TravelMonitor.near)
+    nearRegion.notifyOnEntry = true
+    nearRegion.notifyOnExit = false
+    manager.startMonitoring(for: farRegion)
+    manager.startMonitoring(for: nearRegion)
+  }
+
+  /// One position (the app is open): notice once per trip.
+  func onPosition(_ lat: Double, _ lng: Double) {
+    let c = config
+    guard (c["enabled"] as? Bool ?? false),
+          let hLat = c["lat"] as? Double, let hLng = c["lng"] as? Double else { return }
+    let km = CLLocation(latitude: hLat, longitude: hLng).distance(from: CLLocation(latitude: lat, longitude: lng)) / 1000
+    step(km)
+  }
+
+  private func step(_ km: Double) {
+    let c = config
+    let d = UserDefaults.standard
+    let notified = d.bool(forKey: TravelMonitor.notifiedKey)
+    let limit = Double(c["limitKm"] as? Int ?? 80)
+    let reset = Double(c["resetKm"] as? Int ?? 25)
+    if !notified && km >= limit {
+      d.set(true, forKey: TravelMonitor.notifiedKey)
+      notify(km)
+    } else if notified && km <= reset {
+      d.set(false, forKey: TravelMonitor.notifiedKey)
+    }
+  }
+
+  private func notify(_ km: Double) {
+    let c = config
+    var n = String(Int(km.rounded()))
+    if c["arabicDigits"] as? Bool ?? true {
+      let ar = Array("٠١٢٣٤٥٦٧٨٩")
+      n = String(n.map { ch in ch.wholeNumberValue.map { ar[$0] } ?? ch })
+    }
+    let body = (c["body"] as? String ?? "").replacingOccurrences(of: "{km}", with: n)
+    RattilNotice.post(id: TravelMonitor.noticeId, title: c["title"] as? String ?? "", body: body, route: "traveler")
+  }
+
+  func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
+    guard region.identifier == TravelMonitor.far else { return }
+    let c = config
+    if let loc = manager.location, let lat = c["lat"] as? Double, let lng = c["lng"] as? Double {
+      let km = CLLocation(latitude: lat, longitude: lng).distance(from: loc) / 1000
+      step(max(km, Double(c["limitKm"] as? Int ?? 80)))
+    } else {
+      step(Double(c["limitKm"] as? Int ?? 80))
+    }
+  }
+
+  func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
+    guard region.identifier == TravelMonitor.near else { return }
+    UserDefaults.standard.set(false, forKey: TravelMonitor.notifiedKey)
+  }
+
+  func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    apply()
+  }
+}

@@ -1646,11 +1646,65 @@ abstract class AppLocalizations {
   /// **'No bookmarks yet'**
   String get bookmarksEmpty;
 
+  /// shared key "car.adhkarNowEvening"
+  ///
+  /// In en, this message translates to:
+  /// **'Evening adhkar now'**
+  String get carAdhkarNowEvening;
+
+  /// shared key "car.adhkarNowMorning"
+  ///
+  /// In en, this message translates to:
+  /// **'Morning adhkar now'**
+  String get carAdhkarNowMorning;
+
+  /// shared key "car.adhkarNowSub"
+  ///
+  /// In en, this message translates to:
+  /// **'By the time: morning from Fajr to Asr, evening after Asr'**
+  String get carAdhkarNowSub;
+
+  /// shared key "car.adhkarSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Morning · evening adhkar'**
+  String get carAdhkarSub;
+
+  /// shared key "car.adhkarTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar'**
+  String get carAdhkarTitle;
+
   /// shared key "car.afhamSub"
   ///
   /// In en, this message translates to:
   /// **'Every topic and lesson series'**
   String get carAfhamSub;
+
+  /// shared key "car.duaPlaying"
+  ///
+  /// In en, this message translates to:
+  /// **'Playing because the phone connected to the car'**
+  String get carDuaPlaying;
+
+  /// shared key "car.duaStop"
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get carDuaStop;
+
+  /// shared key "car.duasSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Riding · travelling · returning'**
+  String get carDuasSub;
+
+  /// shared key "car.duasTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'Riding and travel duas'**
+  String get carDuasTitle;
 
   /// shared key "car.episodes"
   ///
@@ -1717,6 +1771,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fatwas in Sheikh Ibn Baz\'s voice'**
   String get carRukhasSub;
+
+  /// shared key "car.sahabaSub"
+  ///
+  /// In en, this message translates to:
+  /// **'The Ten, famous Companions, seerah and prophets'**
+  String get carSahabaSub;
 
   /// shared key "car.seriesCount"
   ///
@@ -2311,6 +2371,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Driving mode'**
   String get driveTitle;
+
+  /// shared key "dua.listen"
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get duaListen;
 
   /// shared key "hadith.attribution"
   ///
@@ -3463,6 +3529,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quran khatma'**
   String get khatmaTitle;
+
+  /// shared key "kids.heroes"
+  ///
+  /// In en, this message translates to:
+  /// **'Heroes\' corner'**
+  String get kidsHeroes;
+
+  /// shared key "kids.heroesBooks"
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get kidsHeroesBooks;
+
+  /// shared key "kids.heroesCards"
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get kidsHeroesCards;
+
+  /// shared key "kids.heroesCardsNote"
+  ///
+  /// In en, this message translates to:
+  /// **'You won {n} of {total} cards. Win a card by answering all three questions about that Companion.'**
+  String kidsHeroesCardsNote(String n, String total);
+
+  /// shared key "kids.heroesLocked"
+  ///
+  /// In en, this message translates to:
+  /// **'Answer all three right to win the card'**
+  String get kidsHeroesLocked;
+
+  /// shared key "kids.heroesQuiz"
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get kidsHeroesQuiz;
+
+  /// shared key "kids.heroesSoon"
+  ///
+  /// In en, this message translates to:
+  /// **'The questions are being reviewed and will appear soon.'**
+  String get kidsHeroesSoon;
+
+  /// shared key "kids.heroesStars"
+  ///
+  /// In en, this message translates to:
+  /// **'You have {n} of {total} stars'**
+  String kidsHeroesStars(String n, String total);
+
+  /// shared key "kids.heroesSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Companions\' picture books, a quiz with stars and cards to collect'**
+  String get kidsHeroesSub;
 
   /// shared key "kids.listen"
   ///
@@ -6902,6 +7022,318 @@ abstract class AppLocalizations {
   /// **'Ruqyah'**
   String get ruqyahTitle;
 
+  /// shared key "sahaba.audioCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} with audio'**
+  String sahabaAudioCount(String n);
+
+  /// shared key "sahaba.badgeAudio"
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get sahabaBadgeAudio;
+
+  /// shared key "sahaba.badgeDone"
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get sahabaBadgeDone;
+
+  /// shared key "sahaba.badgeRead"
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get sahabaBadgeRead;
+
+  /// shared key "sahaba.entrySub"
+  ///
+  /// In en, this message translates to:
+  /// **'The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen'**
+  String get sahabaEntrySub;
+
+  /// shared key "sahaba.explain"
+  ///
+  /// In en, this message translates to:
+  /// **'Simplified explanation'**
+  String get sahabaExplain;
+
+  /// shared key "sahaba.intro"
+  ///
+  /// In en, this message translates to:
+  /// **'Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.'**
+  String get sahabaIntro;
+
+  /// shared key "sahaba.listen"
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get sahabaListen;
+
+  /// shared key "sahaba.listenFrom"
+  ///
+  /// In en, this message translates to:
+  /// **'From «{series}» · {title}'**
+  String sahabaListenFrom(String series, String title);
+
+  /// shared key "sahaba.loadError"
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the stories.'**
+  String get sahabaLoadError;
+
+  /// shared key "sahaba.markRead"
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get sahabaMarkRead;
+
+  /// shared key "sahaba.marks"
+  ///
+  /// In en, this message translates to:
+  /// **'Marks:'**
+  String get sahabaMarks;
+
+  /// shared key "sahaba.meaningsHint"
+  ///
+  /// In en, this message translates to:
+  /// **'Dotted words: tap one to see its meaning from the book\'s footnotes.'**
+  String get sahabaMeaningsHint;
+
+  /// shared key "sahaba.minutes"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min read'**
+  String sahabaMinutes(String n);
+
+  /// shared key "sahaba.new"
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get sahabaNew;
+
+  /// shared key "sahaba.next"
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String sahabaNext(String title);
+
+  /// shared key "sahaba.noResults"
+  ///
+  /// In en, this message translates to:
+  /// **'No story with that name.'**
+  String get sahabaNoResults;
+
+  /// shared key "sahaba.noteProphets"
+  ///
+  /// In en, this message translates to:
+  /// **'Each prophet\'s story in the Quran\'s verses, with Sheikh al-Sha\'rawi\'s «Stories of the Prophets» episodes.'**
+  String get sahabaNoteProphets;
+
+  /// shared key "sahaba.noteSeerah"
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet\'s life in brief, in order, from Ibn Hazm\'s «Jawami al-Sira».'**
+  String get sahabaNoteSeerah;
+
+  /// shared key "sahaba.noteSunnah"
+  ///
+  /// In en, this message translates to:
+  /// **'Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.'**
+  String get sahabaNoteSunnah;
+
+  /// shared key "sahaba.noteTabiin"
+  ///
+  /// In en, this message translates to:
+  /// **'From Ibn al-Jawzi\'s «Sifat al-Safwa».'**
+  String get sahabaNoteTabiin;
+
+  /// shared key "sahaba.ofDay"
+  ///
+  /// In en, this message translates to:
+  /// **'Story of the day'**
+  String get sahabaOfDay;
+
+  /// shared key "sahaba.page"
+  ///
+  /// In en, this message translates to:
+  /// **'p. {n}'**
+  String sahabaPage(String n);
+
+  /// shared key "sahaba.quiz"
+  ///
+  /// In en, this message translates to:
+  /// **'Test yourself'**
+  String get sahabaQuiz;
+
+  /// shared key "sahaba.quizCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} questions'**
+  String sahabaQuizCount(String n);
+
+  /// shared key "sahaba.quizFinish"
+  ///
+  /// In en, this message translates to:
+  /// **'See result'**
+  String get sahabaQuizFinish;
+
+  /// shared key "sahaba.quizNext"
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get sahabaQuizNext;
+
+  /// shared key "sahaba.quizNote"
+  ///
+  /// In en, this message translates to:
+  /// **'Every right answer comes with its sentence from the story itself.'**
+  String get sahabaQuizNote;
+
+  /// shared key "sahaba.quizOf"
+  ///
+  /// In en, this message translates to:
+  /// **'Question {i} of {n}'**
+  String sahabaQuizOf(String i, String n);
+
+  /// shared key "sahaba.quizPending"
+  ///
+  /// In en, this message translates to:
+  /// **'These questions are under review, not published yet.'**
+  String get sahabaQuizPending;
+
+  /// shared key "sahaba.quizProof"
+  ///
+  /// In en, this message translates to:
+  /// **'From the story:'**
+  String get sahabaQuizProof;
+
+  /// shared key "sahaba.quizRetry"
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get sahabaQuizRetry;
+
+  /// shared key "sahaba.quizScore"
+  ///
+  /// In en, this message translates to:
+  /// **'You got {score} of {total}'**
+  String sahabaQuizScore(String score, String total);
+
+  /// shared key "sahaba.read"
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get sahabaRead;
+
+  /// shared key "sahaba.readCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} read'**
+  String sahabaReadCount(String n);
+
+  /// shared key "sahaba.save"
+  ///
+  /// In en, this message translates to:
+  /// **'Save story'**
+  String get sahabaSave;
+
+  /// shared key "sahaba.saved"
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get sahabaSaved;
+
+  /// shared key "sahaba.search"
+  ///
+  /// In en, this message translates to:
+  /// **'Search stories'**
+  String get sahabaSearch;
+
+  /// shared key "sahaba.searchHint"
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get sahabaSearchHint;
+
+  /// shared key "sahaba.share"
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get sahabaShare;
+
+  /// shared key "sahaba.shareFooter"
+  ///
+  /// In en, this message translates to:
+  /// **'From the Rattil wa Salli app — rattilwasalli.com'**
+  String get sahabaShareFooter;
+
+  /// shared key "sahaba.source"
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get sahabaSource;
+
+  /// shared key "sahaba.sourcesNote"
+  ///
+  /// In en, this message translates to:
+  /// **'Texts from al-Basha\'s «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi\'s «Sifat al-Safwa», Ibn Hazm\'s «Jawami al-Sira» and HadeethEnc. Full list on the sources page.'**
+  String get sahabaSourcesNote;
+
+  /// shared key "sahaba.storiesCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} stories'**
+  String sahabaStoriesCount(String n);
+
+  /// shared key "sahaba.sunnahSource"
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith text and explanation from HadeethEnc'**
+  String get sahabaSunnahSource;
+
+  /// shared key "sahaba.tabStory"
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get sahabaTabStory;
+
+  /// shared key "sahaba.textSize"
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get sahabaTextSize;
+
+  /// shared key "sahaba.title"
+  ///
+  /// In en, this message translates to:
+  /// **'Companions & stories'**
+  String get sahabaTitle;
+
+  /// shared key "sahaba.verses"
+  ///
+  /// In en, this message translates to:
+  /// **'Read the story in the Quran\'s verses'**
+  String get sahabaVerses;
+
+  /// shared key "sahaba.versesSub"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} ayahs in Mushaf script, recited by your reciter'**
+  String sahabaVersesSub(String n);
+
+  /// shared key "sahaba.vol"
+  ///
+  /// In en, this message translates to:
+  /// **'vol. {n}'**
+  String sahabaVol(String n);
+
+  /// shared key "sahaba.wordMeaning"
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning (from the book\'s footnotes)'**
+  String get sahabaWordMeaning;
+
   /// shared key "settings.about"
   ///
   /// In en, this message translates to:
@@ -8473,6 +8905,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome to Rattil wa Salli'**
   String get tourWelcomeTitle;
+
+  /// shared key "travel.noticeBody"
+  ///
+  /// In en, this message translates to:
+  /// **'You are about {km} km from {city}. Tap to read the traveller\'s concessions (shortening and combining prayers): the hadith and its explanation from Ibn Baz\'s fatwas.'**
+  String travelNoticeBody(String km, String city);
+
+  /// shared key "travel.noticeChannel"
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller notice'**
+  String get travelNoticeChannel;
+
+  /// shared key "travel.noticeTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'You are travelling now'**
+  String get travelNoticeTitle;
+
+  /// shared key "travelCar.always"
+  ///
+  /// In en, this message translates to:
+  /// **'For the notice to arrive while the app is closed, allow location «All the time».'**
+  String get travelCarAlways;
+
+  /// shared key "travelCar.bt"
+  ///
+  /// In en, this message translates to:
+  /// **'The car\'s Bluetooth'**
+  String get travelCarBt;
+
+  /// shared key "travelCar.btDenied"
+  ///
+  /// In en, this message translates to:
+  /// **'Allow «Nearby devices» to list the car\'s Bluetooth.'**
+  String get travelCarBtDenied;
+
+  /// shared key "travelCar.btDone"
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get travelCarBtDone;
+
+  /// shared key "travelCar.btEmpty"
+  ///
+  /// In en, this message translates to:
+  /// **'No paired Bluetooth devices.'**
+  String get travelCarBtEmpty;
+
+  /// shared key "travelCar.btHint"
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the car\'s Bluetooth so headphones do not start it. It also plays with Android Auto when the car screen opens the app.'**
+  String get travelCarBtHint;
+
+  /// shared key "travelCar.btNone"
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen'**
+  String get travelCarBtNone;
+
+  /// shared key "travelCar.btPick"
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from paired devices'**
+  String get travelCarBtPick;
+
+  /// shared key "travelCar.carDua"
+  ///
+  /// In en, this message translates to:
+  /// **'Riding dua when you get in the car'**
+  String get travelCarCarDua;
+
+  /// shared key "travelCar.carDuaHint"
+  ///
+  /// In en, this message translates to:
+  /// **'Plays by itself when the phone connects to the car, once per ride (not again if it reconnects within 30 minutes).'**
+  String get travelCarCarDuaHint;
+
+  /// shared key "travelCar.carHeader"
+  ///
+  /// In en, this message translates to:
+  /// **'In the car'**
+  String get travelCarCarHeader;
+
+  /// shared key "travelCar.clip"
+  ///
+  /// In en, this message translates to:
+  /// **'What plays'**
+  String get travelCarClip;
+
+  /// shared key "travelCar.denied"
+  ///
+  /// In en, this message translates to:
+  /// **'Location is not allowed, so there can be no notice.'**
+  String get travelCarDenied;
+
+  /// shared key "travelCar.home"
+  ///
+  /// In en, this message translates to:
+  /// **'My home city'**
+  String get travelCarHome;
+
+  /// shared key "travelCar.homeHere"
+  ///
+  /// In en, this message translates to:
+  /// **'Make where I am now my home city'**
+  String get travelCarHomeHere;
+
+  /// shared key "travelCar.homeHereFail"
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find your position now.'**
+  String get travelCarHomeHereFail;
+
+  /// shared key "travelCar.homeHint"
+  ///
+  /// In en, this message translates to:
+  /// **'The distance is measured from it'**
+  String get travelCarHomeHint;
+
+  /// shared key "travelCar.homeSet"
+  ///
+  /// In en, this message translates to:
+  /// **'Home city set: {city}'**
+  String travelCarHomeSet(String city);
+
+  /// shared key "travelCar.iosAuto"
+  ///
+  /// In en, this message translates to:
+  /// **'Set up automatic play'**
+  String get travelCarIosAuto;
+
+  /// shared key "travelCar.iosAutoHint"
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone does not let an app know the car connected while it is closed. The dua plays when CarPlay opens the app; for full automatic play, add one automation in the Shortcuts app:'**
+  String get travelCarIosAutoHint;
+
+  /// shared key "travelCar.iosSteps"
+  ///
+  /// In en, this message translates to:
+  /// **'1. Open Shortcuts → Automation → «+»\n2. Choose «CarPlay» → «Connects» (or «Bluetooth» and pick the car)\n3. Choose «Run Immediately», then add the «Riding dua» action of Rattil wa Salli'**
+  String get travelCarIosSteps;
+
+  /// shared key "travelCar.now"
+  ///
+  /// In en, this message translates to:
+  /// **'You are now about {km} km from {city}'**
+  String travelCarNow(String km, String city);
+
+  /// shared key "travelCar.openSettings"
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get travelCarOpenSettings;
+
+  /// shared key "travelCar.openShortcuts"
+  ///
+  /// In en, this message translates to:
+  /// **'Open Shortcuts'**
+  String get travelCarOpenShortcuts;
+
+  /// shared key "travelCar.privacy"
+  ///
+  /// In en, this message translates to:
+  /// **'Your position is worked out on the phone only and sent nowhere. Both settings stay off until you turn them on.'**
+  String get travelCarPrivacy;
+
+  /// shared key "travelCar.sub"
+  ///
+  /// In en, this message translates to:
+  /// **'Riding dua in the car, and the traveller\'s notice'**
+  String get travelCarSub;
+
+  /// shared key "travelCar.thenAdhkar"
+  ///
+  /// In en, this message translates to:
+  /// **'Then the adhkar of the time in driving mode'**
+  String get travelCarThenAdhkar;
+
+  /// shared key "travelCar.thenAdhkarHint"
+  ///
+  /// In en, this message translates to:
+  /// **'Morning from Fajr to Asr, evening after Asr'**
+  String get travelCarThenAdhkarHint;
+
+  /// shared key "travelCar.title"
+  ///
+  /// In en, this message translates to:
+  /// **'Travel and the car'**
+  String get travelCarTitle;
+
+  /// shared key "travelCar.travelAlert"
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller\'s notice'**
+  String get travelCarTravelAlert;
+
+  /// shared key "travelCar.travelAlertHint"
+  ///
+  /// In en, this message translates to:
+  /// **'One notice per trip when you are about {km} km from your city (Ibn Baz\'s fatwa).'**
+  String travelCarTravelAlertHint(String km);
+
+  /// shared key "travelCar.travelHeader"
+  ///
+  /// In en, this message translates to:
+  /// **'On the road'**
+  String get travelCarTravelHeader;
+
+  /// shared key "traveler.duas"
+  ///
+  /// In en, this message translates to:
+  /// **'Travel duas'**
+  String get travelerDuas;
+
+  /// shared key "traveler.entry"
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller\'s concessions and duas'**
+  String get travelerEntry;
+
+  /// shared key "traveler.entrySub"
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith with its explanation, and the riding, travel and return duas'**
+  String get travelerEntrySub;
+
+  /// shared key "traveler.explain"
+  ///
+  /// In en, this message translates to:
+  /// **'Simple explanation — Sheikh Ibn Baz'**
+  String get travelerExplain;
+
+  /// shared key "traveler.hadith"
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith'**
+  String get travelerHadith;
+
+  /// shared key "traveler.hero"
+  ///
+  /// In en, this message translates to:
+  /// **'You are travelling now'**
+  String get travelerHero;
+
+  /// shared key "traveler.heroAway"
+  ///
+  /// In en, this message translates to:
+  /// **'About {km} km from your city ({city})'**
+  String travelerHeroAway(String km, String city);
+
+  /// shared key "traveler.heroIntro"
+  ///
+  /// In en, this message translates to:
+  /// **'The hadith and its explanation from Ibn Baz\'s fatwas, then the travel concessions and duas.'**
+  String get travelerHeroIntro;
+
+  /// shared key "traveler.title"
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller\'s concessions'**
+  String get travelerTitle;
+
+  /// shared key "traveler.topics"
+  ///
+  /// In en, this message translates to:
+  /// **'Travel concessions'**
+  String get travelerTopics;
 
   /// shared key "videos.clearHistory"
   ///

@@ -33,6 +33,7 @@ import { Icon } from "./Icon";
 import { PlayerClose } from "./PlayerClose";
 import { NowPlaying, PlayerSlot, type Track } from "./RecitationLibrary";
 import { closeHashLayer, pushLayer, setRootBack } from "@/lib/back-nav";
+import { SahabaEntryCard } from "./SahabaView";
 
 const norm = (s: string): string => normalizeArabic(s.toLowerCase());
 
@@ -430,6 +431,8 @@ export function LessonsView({
   return (
     <>
       {player}
+      {/* Owner 2026-11-29: «الصحابة والقصص» lives inside «افهم دينك». */}
+      {fixedTopic ? null : <SahabaEntryCard locale={locale} />}
       <p className="muted" data-testid="lessons-note">
         {fixedTopic
           ? t(locale, "podcast.note", {

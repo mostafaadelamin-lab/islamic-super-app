@@ -13,11 +13,13 @@ import 'package:rattil/data/content.dart';
 import 'package:rattil/data/drive_mode.dart';
 import 'package:rattil/data/mp3quran.dart';
 import 'package:rattil/data/recitation.dart';
+import 'package:rattil/data/travel.dart';
 import 'package:rattil/data/settings.dart';
 import 'package:rattil/domain/adhkar.dart';
 import 'package:rattil/domain/drive_mode.dart';
 import 'package:rattil/domain/kids.dart';
 import 'package:rattil/domain/lessons.dart';
+import 'package:rattil/domain/sahaba.dart';
 import 'package:rattil/domain/teacher_timings.dart';
 import 'package:rattil/domain/nasheeds.dart' show Munshid;
 import 'package:rattil/domain/rukhas.dart';
@@ -131,6 +133,10 @@ void main() {
       teacher: (n) async => TeacherTimings.parse(File(TeacherTimings.assetFor(n)).readAsStringSync()),
       recitation: rec,
       rukhas: () async => Rukhas.parse(File('assets/content/rukhas.v1.json').readAsStringSync()),
+      sahaba: () async => SahabaCatalog.parse(File('assets/content/sahaba.v1.json').readAsStringSync()),
+      travelDuas: TravelDuas(bundle: FileBundle()),
+      // 9 in the morning: «أذكار الصباح» is the adhkar of the time.
+      clock: () => DateTime(2026, 11, 29, 9),
     );
   });
   tearDown(() => drive.dispose());
@@ -146,6 +152,7 @@ void main() {
       CarBrowser.afhamId,
       '${CarBrowser.afhamId}/podcast',
       CarBrowser.rukhasId,
+      CarBrowser.sahabaId,
       CarBrowser.kidsId,
       CarBrowser.nasheedsId,
     ]);
@@ -158,11 +165,23 @@ void main() {
       'افهم دينك',
       'بودكاست',
       'الرُّخَص الشرعية',
+      'الصحابة والقصص',
       'علّم طفلك',
       'الأناشيد',
     ]);
     expect(root.take(2).every((e) => e.playable == true), isTrue);
     expect(root.skip(2).every((e) => e.playable == false), isTrue);
+  });
+
+  test('«الصحابة والقصص»: audio only, its doors, a story plays its «استمع» lesson and goes on', () async {
+    final doors = await car.children(CarBrowser.sahabaId);
+    expect(doors.map((e) => e.id), contains('${CarBrowser.sahabaId}/ten'));
+    final ten = await car.children('${CarBrowser.sahabaId}/ten');
+    expect(ten, isNotEmpty);
+    expect(ten.every((e) => e.playable == true), isTrue);
+    await car.play(ten.first.id);
+    expect(narration.episode, isNotNull);
+    expect(narration.hasNext, ten.length > 1);
   });
 
   test('radio: the live stations, picking one plays it live', () async {
@@ -382,4 +401,46 @@ void main() {
     expect(narration.episode?.url, withAudio[1].audio);
     expect(narration.hasNext, withAudio.length > 2);
   });
+
+  test('car additions (owner 2026-11-29): the adhkar of the time, the story of the day, the travel duas', () async {
+    final root = await car.children(AudioService.browsableRootId);
+    expect(root.first.id, CarBrowser.nowId);
+    expect(root.first.title, 'أذكار الصباح الآن');
+    expect(root.first.playable, isTrue);
+    final duas = await car.children(CarBrowser.duasId);
+    expect(duas.map((e) => e.title), ['دعاء الركوب', 'دعاء السفر', 'دعاء الرجوع من السفر']);
+    await car.play(duas[1].id);
+    expect(narration.seriesId, TravelDuas.series);
+    expect(narration.episode?.id, 'travel-travel');
+    final adhkar = await car.children(CarBrowser.adhkarId);
+    expect(adhkar.map((e) => e.id), [DriveBrowser.morningId, DriveBrowser.eveningId]);
+  });
+
+  test('«دعاء الركوب» when the car connects: only when on, once per ride', () async {
+    var now = DateTime(2026, 11, 29, 9);
+    final dua = CarDuaController(
+      settings: settings,
+      narration: narration,
+      drive: drive,
+      duas: TravelDuas(bundle: FileBundle()),
+      clock: () => now,
+    );
+    addTearDown(dua.dispose);
+    expect(await dua.onCarConnected('carplay'), isFalse);
+    await settings.setCarDua(true);
+    expect(await dua.onCarConnected('carplay'), isTrue);
+    expect(narration.seriesId, TravelDuas.series);
+    expect(narration.episode?.id, 'travel-ride');
+    await narration.stop();
+    now = now.add(const Duration(minutes: 10));
+    expect(await dua.onCarConnected('auto'), isFalse, reason: 'same ride');
+    now = now.add(const Duration(minutes: 30));
+    expect(await dua.onCarConnected('auto'), isTrue, reason: 'a new ride');
+  });
+}
+
+/// The app's assets read from the files (unit tests have no asset bundle).
+class FileBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async => ByteData.sublistView(File(key).readAsBytesSync());
 }

@@ -1240,9 +1240,45 @@
   "@bookmarksEmpty": {
     "description": "shared key \"bookmarks.empty\""
   },
+  "carAdhkarNowEvening": "Evening adhkar now",
+  "@carAdhkarNowEvening": {
+    "description": "shared key \"car.adhkarNowEvening\""
+  },
+  "carAdhkarNowMorning": "Morning adhkar now",
+  "@carAdhkarNowMorning": {
+    "description": "shared key \"car.adhkarNowMorning\""
+  },
+  "carAdhkarNowSub": "By the time: morning from Fajr to Asr, evening after Asr",
+  "@carAdhkarNowSub": {
+    "description": "shared key \"car.adhkarNowSub\""
+  },
+  "carAdhkarSub": "Morning · evening adhkar",
+  "@carAdhkarSub": {
+    "description": "shared key \"car.adhkarSub\""
+  },
+  "carAdhkarTitle": "Adhkar",
+  "@carAdhkarTitle": {
+    "description": "shared key \"car.adhkarTitle\""
+  },
   "carAfhamSub": "Every topic and lesson series",
   "@carAfhamSub": {
     "description": "shared key \"car.afhamSub\""
+  },
+  "carDuaPlaying": "Playing because the phone connected to the car",
+  "@carDuaPlaying": {
+    "description": "shared key \"car.duaPlaying\""
+  },
+  "carDuaStop": "Stop",
+  "@carDuaStop": {
+    "description": "shared key \"car.duaStop\""
+  },
+  "carDuasSub": "Riding · travelling · returning",
+  "@carDuasSub": {
+    "description": "shared key \"car.duasSub\""
+  },
+  "carDuasTitle": "Riding and travel duas",
+  "@carDuasTitle": {
+    "description": "shared key \"car.duasTitle\""
   },
   "carEpisodes": "{n} episodes",
   "@carEpisodes": {
@@ -1297,6 +1333,10 @@
   "carRukhasSub": "Fatwas in Sheikh Ibn Baz's voice",
   "@carRukhasSub": {
     "description": "shared key \"car.rukhasSub\""
+  },
+  "carSahabaSub": "The Ten, famous Companions, seerah and prophets",
+  "@carSahabaSub": {
+    "description": "shared key \"car.sahabaSub\""
   },
   "carSeriesCount": "{n} series",
   "@carSeriesCount": {
@@ -1788,6 +1828,10 @@
   "driveTitle": "Driving mode",
   "@driveTitle": {
     "description": "shared key \"drive.title\""
+  },
+  "duaListen": "Listen",
+  "@duaListen": {
+    "description": "shared key \"dua.listen\""
   },
   "hadithAttribution": "Eight books are copied from sunnah.com with its numbers. Musnad Ahmad is numbered after al-Alamiyya, from {name} ({licence}).",
   "@hadithAttribution": {
@@ -2799,6 +2843,58 @@
   "khatmaTitle": "Quran khatma",
   "@khatmaTitle": {
     "description": "shared key \"khatma.title\""
+  },
+  "kidsHeroes": "Heroes' corner",
+  "@kidsHeroes": {
+    "description": "shared key \"kids.heroes\""
+  },
+  "kidsHeroesBooks": "Books",
+  "@kidsHeroesBooks": {
+    "description": "shared key \"kids.heroesBooks\""
+  },
+  "kidsHeroesCards": "Cards",
+  "@kidsHeroesCards": {
+    "description": "shared key \"kids.heroesCards\""
+  },
+  "kidsHeroesCardsNote": "You won {n} of {total} cards. Win a card by answering all three questions about that Companion.",
+  "@kidsHeroesCardsNote": {
+    "description": "shared key \"kids.heroesCardsNote\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsHeroesLocked": "Answer all three right to win the card",
+  "@kidsHeroesLocked": {
+    "description": "shared key \"kids.heroesLocked\""
+  },
+  "kidsHeroesQuiz": "Quiz",
+  "@kidsHeroesQuiz": {
+    "description": "shared key \"kids.heroesQuiz\""
+  },
+  "kidsHeroesSoon": "The questions are being reviewed and will appear soon.",
+  "@kidsHeroesSoon": {
+    "description": "shared key \"kids.heroesSoon\""
+  },
+  "kidsHeroesStars": "You have {n} of {total} stars",
+  "@kidsHeroesStars": {
+    "description": "shared key \"kids.heroesStars\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsHeroesSub": "Companions' picture books, a quiz with stars and cards to collect",
+  "@kidsHeroesSub": {
+    "description": "shared key \"kids.heroesSub\""
   },
   "kidsListen": "Listen",
   "@kidsListen": {
@@ -5663,6 +5759,283 @@
   "@ruqyahTitle": {
     "description": "shared key \"ruqyah.title\""
   },
+  "sahabaAudioCount": "{n} with audio",
+  "@sahabaAudioCount": {
+    "description": "shared key \"sahaba.audioCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaBadgeAudio": "Audio",
+  "@sahabaBadgeAudio": {
+    "description": "shared key \"sahaba.badgeAudio\""
+  },
+  "sahabaBadgeDone": "Done",
+  "@sahabaBadgeDone": {
+    "description": "shared key \"sahaba.badgeDone\""
+  },
+  "sahabaBadgeRead": "Read",
+  "@sahabaBadgeRead": {
+    "description": "shared key \"sahaba.badgeRead\""
+  },
+  "sahabaEntrySub": "The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen",
+  "@sahabaEntrySub": {
+    "description": "shared key \"sahaba.entrySub\""
+  },
+  "sahabaExplain": "Simplified explanation",
+  "@sahabaExplain": {
+    "description": "shared key \"sahaba.explain\""
+  },
+  "sahabaIntro": "Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.",
+  "@sahabaIntro": {
+    "description": "shared key \"sahaba.intro\""
+  },
+  "sahabaListen": "Listen",
+  "@sahabaListen": {
+    "description": "shared key \"sahaba.listen\""
+  },
+  "sahabaListenFrom": "From «{series}» · {title}",
+  "@sahabaListenFrom": {
+    "description": "shared key \"sahaba.listenFrom\"",
+    "placeholders": {
+      "series": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaLoadError": "Could not load the stories.",
+  "@sahabaLoadError": {
+    "description": "shared key \"sahaba.loadError\""
+  },
+  "sahabaMarkRead": "Mark as read",
+  "@sahabaMarkRead": {
+    "description": "shared key \"sahaba.markRead\""
+  },
+  "sahabaMarks": "Marks:",
+  "@sahabaMarks": {
+    "description": "shared key \"sahaba.marks\""
+  },
+  "sahabaMeaningsHint": "Dotted words: tap one to see its meaning from the book's footnotes.",
+  "@sahabaMeaningsHint": {
+    "description": "shared key \"sahaba.meaningsHint\""
+  },
+  "sahabaMinutes": "{n} min read",
+  "@sahabaMinutes": {
+    "description": "shared key \"sahaba.minutes\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaNew": "New",
+  "@sahabaNew": {
+    "description": "shared key \"sahaba.new\""
+  },
+  "sahabaNext": "Next: {title}",
+  "@sahabaNext": {
+    "description": "shared key \"sahaba.next\"",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaNoResults": "No story with that name.",
+  "@sahabaNoResults": {
+    "description": "shared key \"sahaba.noResults\""
+  },
+  "sahabaNoteProphets": "Each prophet's story in the Quran's verses, with Sheikh al-Sha'rawi's «Stories of the Prophets» episodes.",
+  "@sahabaNoteProphets": {
+    "description": "shared key \"sahaba.noteProphets\""
+  },
+  "sahabaNoteSeerah": "The Prophet's life in brief, in order, from Ibn Hazm's «Jawami al-Sira».",
+  "@sahabaNoteSeerah": {
+    "description": "shared key \"sahaba.noteSeerah\""
+  },
+  "sahabaNoteSunnah": "Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.",
+  "@sahabaNoteSunnah": {
+    "description": "shared key \"sahaba.noteSunnah\""
+  },
+  "sahabaNoteTabiin": "From Ibn al-Jawzi's «Sifat al-Safwa».",
+  "@sahabaNoteTabiin": {
+    "description": "shared key \"sahaba.noteTabiin\""
+  },
+  "sahabaOfDay": "Story of the day",
+  "@sahabaOfDay": {
+    "description": "shared key \"sahaba.ofDay\""
+  },
+  "sahabaPage": "p. {n}",
+  "@sahabaPage": {
+    "description": "shared key \"sahaba.page\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuiz": "Test yourself",
+  "@sahabaQuiz": {
+    "description": "shared key \"sahaba.quiz\""
+  },
+  "sahabaQuizCount": "{n} questions",
+  "@sahabaQuizCount": {
+    "description": "shared key \"sahaba.quizCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuizFinish": "See result",
+  "@sahabaQuizFinish": {
+    "description": "shared key \"sahaba.quizFinish\""
+  },
+  "sahabaQuizNext": "Next question",
+  "@sahabaQuizNext": {
+    "description": "shared key \"sahaba.quizNext\""
+  },
+  "sahabaQuizNote": "Every right answer comes with its sentence from the story itself.",
+  "@sahabaQuizNote": {
+    "description": "shared key \"sahaba.quizNote\""
+  },
+  "sahabaQuizOf": "Question {i} of {n}",
+  "@sahabaQuizOf": {
+    "description": "shared key \"sahaba.quizOf\"",
+    "placeholders": {
+      "i": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuizPending": "These questions are under review, not published yet.",
+  "@sahabaQuizPending": {
+    "description": "shared key \"sahaba.quizPending\""
+  },
+  "sahabaQuizProof": "From the story:",
+  "@sahabaQuizProof": {
+    "description": "shared key \"sahaba.quizProof\""
+  },
+  "sahabaQuizRetry": "Try again",
+  "@sahabaQuizRetry": {
+    "description": "shared key \"sahaba.quizRetry\""
+  },
+  "sahabaQuizScore": "You got {score} of {total}",
+  "@sahabaQuizScore": {
+    "description": "shared key \"sahaba.quizScore\"",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaRead": "Read",
+  "@sahabaRead": {
+    "description": "shared key \"sahaba.read\""
+  },
+  "sahabaReadCount": "{n} read",
+  "@sahabaReadCount": {
+    "description": "shared key \"sahaba.readCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSave": "Save story",
+  "@sahabaSave": {
+    "description": "shared key \"sahaba.save\""
+  },
+  "sahabaSaved": "Saved",
+  "@sahabaSaved": {
+    "description": "shared key \"sahaba.saved\""
+  },
+  "sahabaSearch": "Search stories",
+  "@sahabaSearch": {
+    "description": "shared key \"sahaba.search\""
+  },
+  "sahabaSearchHint": "Search by name",
+  "@sahabaSearchHint": {
+    "description": "shared key \"sahaba.searchHint\""
+  },
+  "sahabaShare": "Share",
+  "@sahabaShare": {
+    "description": "shared key \"sahaba.share\""
+  },
+  "sahabaShareFooter": "From the Rattil wa Salli app — rattilwasalli.com",
+  "@sahabaShareFooter": {
+    "description": "shared key \"sahaba.shareFooter\""
+  },
+  "sahabaSource": "Source",
+  "@sahabaSource": {
+    "description": "shared key \"sahaba.source\""
+  },
+  "sahabaSourcesNote": "Texts from al-Basha's «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi's «Sifat al-Safwa», Ibn Hazm's «Jawami al-Sira» and HadeethEnc. Full list on the sources page.",
+  "@sahabaSourcesNote": {
+    "description": "shared key \"sahaba.sourcesNote\""
+  },
+  "sahabaStoriesCount": "{n} stories",
+  "@sahabaStoriesCount": {
+    "description": "shared key \"sahaba.storiesCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSunnahSource": "Hadith text and explanation from HadeethEnc",
+  "@sahabaSunnahSource": {
+    "description": "shared key \"sahaba.sunnahSource\""
+  },
+  "sahabaTabStory": "Story",
+  "@sahabaTabStory": {
+    "description": "shared key \"sahaba.tabStory\""
+  },
+  "sahabaTextSize": "Text size",
+  "@sahabaTextSize": {
+    "description": "shared key \"sahaba.textSize\""
+  },
+  "sahabaTitle": "Companions & stories",
+  "@sahabaTitle": {
+    "description": "shared key \"sahaba.title\""
+  },
+  "sahabaVerses": "Read the story in the Quran's verses",
+  "@sahabaVerses": {
+    "description": "shared key \"sahaba.verses\""
+  },
+  "sahabaVersesSub": "{n} ayahs in Mushaf script, recited by your reciter",
+  "@sahabaVersesSub": {
+    "description": "shared key \"sahaba.versesSub\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaVol": "vol. {n}",
+  "@sahabaVol": {
+    "description": "shared key \"sahaba.vol\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWordMeaning": "Meaning (from the book's footnotes)",
+  "@sahabaWordMeaning": {
+    "description": "shared key \"sahaba.wordMeaning\""
+  },
   "settingsAbout": "About",
   "@settingsAbout": {
     "description": "shared key \"settings.about\""
@@ -6903,6 +7276,220 @@
   "tourWelcomeTitle": "Welcome to Rattil wa Salli",
   "@tourWelcomeTitle": {
     "description": "shared key \"tour.welcomeTitle\""
+  },
+  "travelNoticeBody": "You are about {km} km from {city}. Tap to read the traveller's concessions (shortening and combining prayers): the hadith and its explanation from Ibn Baz's fatwas.",
+  "@travelNoticeBody": {
+    "description": "shared key \"travel.noticeBody\"",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "travelNoticeChannel": "Traveller notice",
+  "@travelNoticeChannel": {
+    "description": "shared key \"travel.noticeChannel\""
+  },
+  "travelNoticeTitle": "You are travelling now",
+  "@travelNoticeTitle": {
+    "description": "shared key \"travel.noticeTitle\""
+  },
+  "travelCarAlways": "For the notice to arrive while the app is closed, allow location «All the time».",
+  "@travelCarAlways": {
+    "description": "shared key \"travelCar.always\""
+  },
+  "travelCarBt": "The car's Bluetooth",
+  "@travelCarBt": {
+    "description": "shared key \"travelCar.bt\""
+  },
+  "travelCarBtDenied": "Allow «Nearby devices» to list the car's Bluetooth.",
+  "@travelCarBtDenied": {
+    "description": "shared key \"travelCar.btDenied\""
+  },
+  "travelCarBtDone": "Done",
+  "@travelCarBtDone": {
+    "description": "shared key \"travelCar.btDone\""
+  },
+  "travelCarBtEmpty": "No paired Bluetooth devices.",
+  "@travelCarBtEmpty": {
+    "description": "shared key \"travelCar.btEmpty\""
+  },
+  "travelCarBtHint": "Choose the car's Bluetooth so headphones do not start it. It also plays with Android Auto when the car screen opens the app.",
+  "@travelCarBtHint": {
+    "description": "shared key \"travelCar.btHint\""
+  },
+  "travelCarBtNone": "None chosen",
+  "@travelCarBtNone": {
+    "description": "shared key \"travelCar.btNone\""
+  },
+  "travelCarBtPick": "Choose from paired devices",
+  "@travelCarBtPick": {
+    "description": "shared key \"travelCar.btPick\""
+  },
+  "travelCarCarDua": "Riding dua when you get in the car",
+  "@travelCarCarDua": {
+    "description": "shared key \"travelCar.carDua\""
+  },
+  "travelCarCarDuaHint": "Plays by itself when the phone connects to the car, once per ride (not again if it reconnects within 30 minutes).",
+  "@travelCarCarDuaHint": {
+    "description": "shared key \"travelCar.carDuaHint\""
+  },
+  "travelCarCarHeader": "In the car",
+  "@travelCarCarHeader": {
+    "description": "shared key \"travelCar.carHeader\""
+  },
+  "travelCarClip": "What plays",
+  "@travelCarClip": {
+    "description": "shared key \"travelCar.clip\""
+  },
+  "travelCarDenied": "Location is not allowed, so there can be no notice.",
+  "@travelCarDenied": {
+    "description": "shared key \"travelCar.denied\""
+  },
+  "travelCarHome": "My home city",
+  "@travelCarHome": {
+    "description": "shared key \"travelCar.home\""
+  },
+  "travelCarHomeHere": "Make where I am now my home city",
+  "@travelCarHomeHere": {
+    "description": "shared key \"travelCar.homeHere\""
+  },
+  "travelCarHomeHereFail": "Could not find your position now.",
+  "@travelCarHomeHereFail": {
+    "description": "shared key \"travelCar.homeHereFail\""
+  },
+  "travelCarHomeHint": "The distance is measured from it",
+  "@travelCarHomeHint": {
+    "description": "shared key \"travelCar.homeHint\""
+  },
+  "travelCarHomeSet": "Home city set: {city}",
+  "@travelCarHomeSet": {
+    "description": "shared key \"travelCar.homeSet\"",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "travelCarIosAuto": "Set up automatic play",
+  "@travelCarIosAuto": {
+    "description": "shared key \"travelCar.iosAuto\""
+  },
+  "travelCarIosAutoHint": "iPhone does not let an app know the car connected while it is closed. The dua plays when CarPlay opens the app; for full automatic play, add one automation in the Shortcuts app:",
+  "@travelCarIosAutoHint": {
+    "description": "shared key \"travelCar.iosAutoHint\""
+  },
+  "travelCarIosSteps": "1. Open Shortcuts → Automation → «+»\n2. Choose «CarPlay» → «Connects» (or «Bluetooth» and pick the car)\n3. Choose «Run Immediately», then add the «Riding dua» action of Rattil wa Salli",
+  "@travelCarIosSteps": {
+    "description": "shared key \"travelCar.iosSteps\""
+  },
+  "travelCarNow": "You are now about {km} km from {city}",
+  "@travelCarNow": {
+    "description": "shared key \"travelCar.now\"",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "travelCarOpenSettings": "Open settings",
+  "@travelCarOpenSettings": {
+    "description": "shared key \"travelCar.openSettings\""
+  },
+  "travelCarOpenShortcuts": "Open Shortcuts",
+  "@travelCarOpenShortcuts": {
+    "description": "shared key \"travelCar.openShortcuts\""
+  },
+  "travelCarPrivacy": "Your position is worked out on the phone only and sent nowhere. Both settings stay off until you turn them on.",
+  "@travelCarPrivacy": {
+    "description": "shared key \"travelCar.privacy\""
+  },
+  "travelCarSub": "Riding dua in the car, and the traveller's notice",
+  "@travelCarSub": {
+    "description": "shared key \"travelCar.sub\""
+  },
+  "travelCarThenAdhkar": "Then the adhkar of the time in driving mode",
+  "@travelCarThenAdhkar": {
+    "description": "shared key \"travelCar.thenAdhkar\""
+  },
+  "travelCarThenAdhkarHint": "Morning from Fajr to Asr, evening after Asr",
+  "@travelCarThenAdhkarHint": {
+    "description": "shared key \"travelCar.thenAdhkarHint\""
+  },
+  "travelCarTitle": "Travel and the car",
+  "@travelCarTitle": {
+    "description": "shared key \"travelCar.title\""
+  },
+  "travelCarTravelAlert": "Traveller's notice",
+  "@travelCarTravelAlert": {
+    "description": "shared key \"travelCar.travelAlert\""
+  },
+  "travelCarTravelAlertHint": "One notice per trip when you are about {km} km from your city (Ibn Baz's fatwa).",
+  "@travelCarTravelAlertHint": {
+    "description": "shared key \"travelCar.travelAlertHint\"",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "travelCarTravelHeader": "On the road",
+  "@travelCarTravelHeader": {
+    "description": "shared key \"travelCar.travelHeader\""
+  },
+  "travelerDuas": "Travel duas",
+  "@travelerDuas": {
+    "description": "shared key \"traveler.duas\""
+  },
+  "travelerEntry": "Traveller's concessions and duas",
+  "@travelerEntry": {
+    "description": "shared key \"traveler.entry\""
+  },
+  "travelerEntrySub": "The hadith with its explanation, and the riding, travel and return duas",
+  "@travelerEntrySub": {
+    "description": "shared key \"traveler.entrySub\""
+  },
+  "travelerExplain": "Simple explanation — Sheikh Ibn Baz",
+  "@travelerExplain": {
+    "description": "shared key \"traveler.explain\""
+  },
+  "travelerHadith": "The hadith",
+  "@travelerHadith": {
+    "description": "shared key \"traveler.hadith\""
+  },
+  "travelerHero": "You are travelling now",
+  "@travelerHero": {
+    "description": "shared key \"traveler.hero\""
+  },
+  "travelerHeroAway": "About {km} km from your city ({city})",
+  "@travelerHeroAway": {
+    "description": "shared key \"traveler.heroAway\"",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "travelerHeroIntro": "The hadith and its explanation from Ibn Baz's fatwas, then the travel concessions and duas.",
+  "@travelerHeroIntro": {
+    "description": "shared key \"traveler.heroIntro\""
+  },
+  "travelerTitle": "Traveller's concessions",
+  "@travelerTitle": {
+    "description": "shared key \"traveler.title\""
+  },
+  "travelerTopics": "Travel concessions",
+  "@travelerTopics": {
+    "description": "shared key \"traveler.topics\""
   },
   "videosClearHistory": "Clear history",
   "@videosClearHistory": {

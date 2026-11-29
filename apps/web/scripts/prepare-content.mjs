@@ -52,6 +52,7 @@ const copies = {
   "content/kids/dist/kids.v1.json": "kids.json",
   "content/kids/dist/kids-learn.v1.json": "kids-learn.json",
   "content/rukhas/dist/rukhas.v1.json": "rukhas.json",
+  "content/travel/travel.v1.json": "travel.json",
 };
 for (const [from, to] of Object.entries(copies)) copyFileSync(join(repo, from), join(gen, to));
 
@@ -122,6 +123,8 @@ copyFileSync(join(repo, "content/sharawi/dist/sharawi.v1.json"), join(pub, "data
 // and the Sha'rawi section. The name carries a number (see LESSONS_URL): browsers and older service workers keep
 // a file by its name, so a new list under the old name was not seen (owner 2026-11-23). Raise both together.
 copyFileSync(join(repo, "content/lessons/dist/lessons.v1.json"), join(pub, "data/lessons-7.json"));
+// «الصحابة والقصص» (owner 2026-11-29): stories copied from published books, fetched by the /sahaba page
+copyFileSync(join(repo, "content/sahaba/dist/sahaba.v1.json"), join(pub, "data/sahaba-1.json"));
 // Sheikh Mohamed Ahmed Shabib: track list (audio streamed per track), fetched by the /shabib page.
 copyFileSync(join(repo, "content/shabib/dist/shabib.v1.json"), join(pub, "data/shabib.json"));
 // Ayah timings of the reciters recorded one file per surah, fetched by the player when such a reciter plays.

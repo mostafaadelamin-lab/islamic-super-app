@@ -17,6 +17,7 @@ import { AdhanAlerts } from "@/components/AdhanAlerts";
 import { DhikrReminderAlerts } from "@/components/DhikrReminders";
 import { PlayerBar } from "@/components/PlayerBar";
 import { FirstRunTour } from "@/components/FirstRunTour";
+import { TravelBanner } from "@/components/TravelClient";
 import { withBase } from "@/lib/base-path";
 
 export const dynamicParams = false;
@@ -75,6 +76,7 @@ export default async function LocaleLayout({
         </a>
         <MaintenanceBanner locale={locale} />
         <Header locale={locale} />
+        <TravelBanner locale={locale} />
         <main id="main" tabIndex={-1}>
           <Breadcrumbs locale={locale} />
           <BackButton locale={locale} />

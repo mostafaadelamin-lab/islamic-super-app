@@ -6,14 +6,22 @@
 // Picking an item plays it through the same players as the phone screens (driving mode, or the
 // narration player with the same series and episode ids, so saved copies and the place where the
 // listener stopped are used), and the car switches to its Now Playing screen.
+//
+// 2026-11-29 (owner): at the top, the adhkar of the time (one row; morning / evening inside «الأذكار»),
+// «قصة اليوم», and the riding / travel / return duas; «دعاء الركوب» plays by itself when the car opens
+// the app, if the user turned it on (data/travel.dart).
+
+import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show Locale;
 
+import '../domain/adhkar.dart' show AdhkarSession;
 import '../domain/kids.dart';
 import '../domain/lessons.dart';
+import '../domain/sahaba.dart';
 import '../domain/mp3quran.dart';
 import '../domain/nasheeds.dart' show Munshid, Nasheed;
 import '../domain/radios.dart';
@@ -29,6 +37,7 @@ import 'media_session.dart';
 import 'mp3quran.dart';
 import 'recitation.dart';
 import 'settings.dart';
+import 'travel.dart';
 
 /// mp3quran riwaya id of Hafs from Asim: the car's library lists the Hafs recordings.
 const _hafs = 1;
@@ -47,16 +56,38 @@ class CarBrowser implements MediaBrowser {
     Future<KidsContent> Function()? kids,
     Future<TeacherTimings> Function(int surah)? teacher,
     Future<Rukhas> Function()? rukhas,
-  }) : _drive = DriveBrowser(drive, settings),
+    Future<SahabaCatalog> Function()? sahaba,
+    this.carDua,
+    this.adhkarNow,
+    this.travelDuas,
+    DateTime Function()? clock,
+    this.autoConnect = false,
+  }) : _clock = clock ?? DateTime.now,
+       _drive = DriveBrowser(drive, settings),
        _loadNasheeds = nasheeds ?? _assetNasheeds,
        _loadSharawi = sharawi ?? _assetSharawi,
        _loadLessons = lessons ?? _assetLessons,
        _loadKids = kids ?? _assetKids,
        _loadTeacher = teacher ?? _assetTeacher,
-       _loadRukhas = rukhas ?? _assetRukhas;
+       _loadRukhas = rukhas ?? _assetRukhas,
+       _loadSahaba = sahaba ?? _assetSahaba;
 
   final DriveModeController drive;
   final NarrationController narration;
+
+  /// «دعاء الركوب» when the car opens the app (null: off).
+  final CarDuaController? carDua;
+
+  /// The adhkar of the time (morning Fajr→Asr, evening after Asr); null: by the clock.
+  final AdhkarSession Function()? adhkarNow;
+
+  /// The riding / travel / return duas (null: [carDua]'s, else none).
+  final TravelDuas? travelDuas;
+  final DateTime Function() _clock;
+
+  /// Android Auto: the car asking for the first list means the phone is now in the car (CarPlay tells
+  /// its connection itself, see carplay.dart).
+  final bool autoConnect;
 
   /// Plays the Quran passages of the children's ruqyah. Null: that row is left out.
   final RecitationController? recitation;
@@ -77,6 +108,10 @@ class CarBrowser implements MediaBrowser {
   Future<SharawiTafsir>? _sharawi;
   Future<LessonCatalog>? _lessons;
   Future<KidsContent>? _kids;
+  final Future<SahabaCatalog> Function() _loadSahaba;
+  Future<SahabaCatalog>? _sahaba;
+  static Future<SahabaCatalog> _assetSahaba() async =>
+      SahabaCatalog.parse(await rootBundle.loadString('assets/content/sahaba.v1.json'));
 
   static Future<List<Munshid>> _assetNasheeds() async =>
       Munshid.parse(await rootBundle.loadString('assets/content/nasheeds.v2.json'));
@@ -91,11 +126,24 @@ class CarBrowser implements MediaBrowser {
   static Future<TeacherTimings> _assetTeacher(int surah) async =>
       TeacherTimings.parse(await rootBundle.loadString(TeacherTimings.assetFor(surah)));
 
+  /// The adhkar of the time, one row at the top (owner 2026-11-29); morning / evening are inside [adhkarId].
+  static const nowId = 'car/now';
+  static const adhkarId = 'car/adhkar';
+
+  /// «قصة اليوم» from «الصحابة والقصص», heard (owner 2026-11-29).
+  static const todayId = 'car/today';
+
+  /// The riding, travel and return duas (owner 2026-11-29).
+  static const duasId = 'car/duas';
+
   static const radioId = 'car/radio';
   static const libraryId = 'car/lib';
   static const sharawiId = 'car/sharawi';
   static const afhamId = 'car/afham';
   static const lessonsId = 'car/ls';
+
+  /// «الصحابة والقصص»: audio only in the car (owner 2026-11-29), the «استمع» episode of each story.
+  static const sahabaId = 'car/sahaba';
   static const kidsId = 'car/kids';
   static const teacherId = 'car/kids/teacher';
   static const kidsSeriesId = 'car/kids/s';
@@ -141,18 +189,39 @@ class CarBrowser implements MediaBrowser {
     final l = _l;
     if (parentId == AudioService.recentRootId) return _drive.children(parentId);
     if (parentId == AudioService.browsableRootId) {
+      if (autoConnect) unawaited(carDua?.onCarConnected('auto'));
+      final morning = _session() == AdhkarSession.morning;
+      final today = await _todayStory();
       return [
-        for (final m in await _drive.children(parentId))
-          m.copyWith(extras: _icon(m.id == DriveBrowser.eveningId ? 'moon.stars' : 'sun.max')),
+        _item(
+          nowId,
+          morning ? l.carAdhkarNowMorning : l.carAdhkarNowEvening,
+          l.carAdhkarNowSub,
+          morning ? 'sun.max' : 'moon.stars',
+        ),
+        if (today != null) _item(todayId, '${l.sahabaOfDay} · ${today.ar}', today.audio.first.sheikh, 'text.book.closed'),
+        if (_duas != null) _folder(duasId, l.carDuasTitle, l.carDuasSub, 'car'),
+        _folder(adhkarId, l.carAdhkarTitle, l.carAdhkarSub, 'sun.horizon'),
         _folder(radioId, l.radiosTitle, l.libraryLive, 'antenna.radiowaves.left.and.right'),
         if (library != null) _folder(libraryId, l.libraryTitle, l.carLibrarySub, 'person.wave.2'),
         _folder(sharawiId, l.sharawiSection, l.carSharawiSub, 'book.closed'),
         _folder(afhamId, l.lessonsTitle, l.carAfhamSub, 'building.columns'),
         _folder('$afhamId/$podcastTopicId', l.podcastTitle, l.carPodcastSub, 'mic'),
         _folder(rukhasId, l.rukhasTitle, l.carRukhasSub, 'airplane'),
+        _folder(sahabaId, l.sahabaTitle, l.carSahabaSub, 'person.3'),
         _folder(kidsId, l.kidsTitle, l.carKidsSub, 'figure.and.child.holdinghands'),
         _folder(nasheedsId, l.carNasheeds, l.carNasheedsSub, 'music.note'),
       ];
+    }
+    if (parentId == adhkarId) {
+      return [
+        for (final m in await _drive.children(AudioService.browsableRootId))
+          m.copyWith(extras: _icon(m.id == DriveBrowser.eveningId ? 'moon.stars' : 'sun.max')),
+      ];
+    }
+    if (parentId == duasId) {
+      final c = await _duas!.load();
+      return [for (final d in c.duas) _item('$duasId/${d.id}', d.title(_ar), d.source(_ar), 'hands.sparkles')];
     }
     if (parentId == radioId) {
       return [
@@ -206,6 +275,27 @@ class CarBrowser implements MediaBrowser {
       if (s == null) return const [];
       return [
         for (final x in s.lessons) _item('$sharawiId/$surah/${x.id}', _lessonTitle(x), _lessonDetail(x), 'play.circle'),
+      ];
+    }
+    if (parentId == sahabaId) {
+      final c = await (_sahaba ??= _loadSahaba());
+      return [
+        for (final g in c.groups)
+          if (c.inGroup(g.id).any((x) => x.audio.isNotEmpty))
+            _folder(
+              '$sahabaId/${g.id}',
+              _ar ? g.ar : g.en,
+              l.sahabaAudioCount(_n(c.inGroup(g.id).where((x) => x.audio.isNotEmpty).length)),
+              'person.3',
+            ),
+      ];
+    }
+    if (parentId.startsWith('$sahabaId/')) {
+      final c = await (_sahaba ??= _loadSahaba());
+      final g = parentId.substring(sahabaId.length + 1);
+      return [
+        for (final x in c.inGroup(g))
+          if (x.audio.isNotEmpty) _item('$sahabaId/$g/${x.id}', x.ar, x.audio.first.sheikh, 'headphones'),
       ];
     }
     if (parentId == afhamId) {
@@ -325,6 +415,13 @@ class CarBrowser implements MediaBrowser {
       if (!s.isSharawiTafsir && s.episodes.isNotEmpty) s,
   ];
 
+  /// The «استمع» episode of a story: the same lesson as in «افهم دينك» (same id, so a saved copy plays).
+  Future<Episode?> _sahabaEpisode(SahabaAudio a) async {
+    final s = await _series(a.series);
+    if (s == null || a.n < 1 || a.n > s.episodes.length) return null;
+    return _lessonEpisode(s, s.episodes[a.n - 1]);
+  }
+
   Future<LessonSeries?> _series(String id) async {
     final c = await (_lessons ??= _loadLessons());
     return [...c.series, ...c.sharawi].where((s) => s.id == id).firstOrNull;
@@ -379,9 +476,59 @@ class CarBrowser implements MediaBrowser {
     status: ReviewStatus.approved,
   );
 
+  // ---- The adhkar of the time, «قصة اليوم», the travel duas ----
+
+  TravelDuas? get _duas => travelDuas ?? carDua?.duas;
+
+  AdhkarSession _session() {
+    final f = adhkarNow;
+    if (f != null) return f();
+    final h = _clock().hour;
+    return h >= 4 && h < 15 ? AdhkarSession.morning : AdhkarSession.evening;
+  }
+
+  /// Today's story with a recording: the app's «قصة اليوم» when it can be heard, else the same day's pick
+  /// among the stories that can be heard (same rule: a step coprime with the list walks all of them).
+  Future<SahabaItem?> _todayStory() async {
+    final SahabaCatalog c;
+    try {
+      c = await (_sahaba ??= _loadSahaba());
+    } catch (_) {
+      return null;
+    }
+    final now = _clock();
+    final day = c.ofDay(now);
+    if (day != null && day.audio.isNotEmpty) return day;
+    final pool = c.listenable;
+    if (pool.isEmpty) return null;
+    final d = DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(2026)).inDays;
+    var step = 37;
+    while (_gcd(step, pool.length) != 1) {
+      step++;
+    }
+    return pool[(d * step) % pool.length];
+  }
+
+  static int _gcd(int a, int b) => b == 0 ? a : _gcd(b, a % b);
+
   @override
   Future<void> play(String id) async {
     if (id.startsWith('drive/')) return _drive.play(id);
+    if (id == nowId) return drive.start(_session());
+    if (id == todayId) {
+      final x = await _todayStory();
+      final e = x == null ? null : await _sahabaEpisode(x.audio.first);
+      if (x != null && e != null) await narration.playEpisode('lessons-${x.audio.first.series}', e, playlist: [e]);
+      return;
+    }
+    if (id.startsWith('$duasId/')) {
+      final c = await _duas?.load();
+      final d = c?.dua(id.substring(duasId.length + 1));
+      if (d == null) return;
+      final e = TravelDuas.episode(d);
+      await narration.playEpisode(TravelDuas.series, e, remember: false, playlist: [e]);
+      return;
+    }
     final parts = id.split('/');
     if (parts.length < 3 || parts.first != 'car') return;
     switch (parts[1]) {
@@ -406,6 +553,21 @@ class CarBrowser implements MediaBrowser {
         final list = [for (final x in s.lessons) _sharawiEpisode(x)];
         final e = list.where((x) => x.id == 'sharawi-${parts[3]}').firstOrNull;
         if (e != null) await narration.playEpisode(sharawiSeries, e, playlist: list);
+      case 'sahaba' when parts.length == 4:
+        final c = await (_sahaba ??= _loadSahaba());
+        final pairs = <(SahabaItem, Episode)>[];
+        for (final x in c.inGroup(parts[2])) {
+          if (x.audio.isEmpty) continue;
+          final e = await _sahabaEpisode(x.audio.first);
+          if (e != null) pairs.add((x, e));
+        }
+        final i = pairs.indexWhere((p) => p.$1.id == parts[3]);
+        if (i < 0) return;
+        await narration.playEpisode(
+          'lessons-${pairs[i].$1.audio.first.series}',
+          pairs[i].$2,
+          playlist: [for (final p in pairs) p.$2],
+        );
       case 'ls' when parts.length == 4:
         final s = await _series(parts[2]);
         if (s == null) return;
