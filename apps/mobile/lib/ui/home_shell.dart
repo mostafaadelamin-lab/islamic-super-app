@@ -28,6 +28,7 @@ import 'surah_list_screen.dart';
 import 'tasbih_screen.dart';
 import 'r_icon.dart';
 import 'shell_back.dart';
+import 'travel_screen.dart' show DuaScreen, TravelerScreen;
 
 /// Bottom navigation (a side rail on tablets): Home, Quran, Prayer, Adhkar, Videos, More.
 /// The recitation mini player sits above the bar while audio is active.
@@ -116,6 +117,13 @@ class HomeShellState extends State<HomeShell> {
         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TasbihScreen()));
       case 'khatma':
         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const KhatmaScreen()));
+      // The traveller's notice (owner 2026-11-29) and «دعاء الركوب» when it could not play by itself.
+      case 'traveler':
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TravelerScreen()));
+      case 'dua:ride' || 'dua:travel' || 'dua:return':
+        final id = type.substring(4);
+        unawaited(context.services.carDua?.play(id));
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DuaScreen(duaId: id)));
       case 'adhkar:morning' || 'adhkar:evening':
         select(3);
         final session = type == 'adhkar:evening' ? AdhkarSession.evening : AdhkarSession.morning;

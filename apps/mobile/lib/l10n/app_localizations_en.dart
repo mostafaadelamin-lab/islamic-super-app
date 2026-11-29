@@ -901,7 +901,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookmarksEmpty => 'No bookmarks yet';
 
   @override
+  String get carAdhkarNowEvening => 'Evening adhkar now';
+
+  @override
+  String get carAdhkarNowMorning => 'Morning adhkar now';
+
+  @override
+  String get carAdhkarNowSub => 'By the time: morning from Fajr to Asr, evening after Asr';
+
+  @override
+  String get carAdhkarSub => 'Morning · evening adhkar';
+
+  @override
+  String get carAdhkarTitle => 'Adhkar';
+
+  @override
   String get carAfhamSub => 'Every topic and lesson series';
+
+  @override
+  String get carDuaPlaying => 'Playing because the phone connected to the car';
+
+  @override
+  String get carDuaStop => 'Stop';
+
+  @override
+  String get carDuasSub => 'Riding · travelling · returning';
+
+  @override
+  String get carDuasTitle => 'Riding and travel duas';
 
   @override
   String carEpisodes(String n) {
@@ -942,6 +969,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carRuqyahSub => 'Short and full ruqyah and every kind';
+  String get carSahabaSub => 'The Ten, famous Companions, seerah and prophets';
 
   @override
   String carSeriesCount(String n) {
@@ -1276,6 +1304,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get driveTitle => 'Driving mode';
+
+  @override
+  String get duaListen => 'Listen';
 
   @override
   String hadithAttribution(String name, String licence) {
@@ -1934,6 +1965,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get khatmaTitle => 'Quran khatma';
+
+  @override
+  String get kidsHeroes => 'Heroes\' corner';
+
+  @override
+  String get kidsHeroesBooks => 'Books';
+
+  @override
+  String get kidsHeroesCards => 'Cards';
+
+  @override
+  String kidsHeroesCardsNote(String n, String total) {
+    return 'You won $n of $total cards. Win a card by answering all three questions about that Companion.';
+  }
+
+  @override
+  String get kidsHeroesLocked => 'Answer all three right to win the card';
+
+  @override
+  String get kidsHeroesQuiz => 'Quiz';
+
+  @override
+  String get kidsHeroesSoon => 'The questions are being reviewed and will appear soon.';
+
+  @override
+  String kidsHeroesStars(String n, String total) {
+    return 'You have $n of $total stars';
+  }
+
+  @override
+  String get kidsHeroesSub => 'Companions\' picture books, a quiz with stars and cards to collect';
 
   @override
   String get kidsListen => 'Listen';
@@ -3964,6 +4026,189 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruqyahTypes => 'Kinds of ruqyah';
+  String sahabaAudioCount(String n) {
+    return '$n with audio';
+  }
+
+  @override
+  String get sahabaBadgeAudio => 'Audio';
+
+  @override
+  String get sahabaBadgeDone => 'Done';
+
+  @override
+  String get sahabaBadgeRead => 'Read';
+
+  @override
+  String get sahabaEntrySub =>
+      'The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen';
+
+  @override
+  String get sahabaExplain => 'Simplified explanation';
+
+  @override
+  String get sahabaIntro =>
+      'Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.';
+
+  @override
+  String get sahabaListen => 'Listen';
+
+  @override
+  String sahabaListenFrom(String series, String title) {
+    return 'From «$series» · $title';
+  }
+
+  @override
+  String get sahabaLoadError => 'Could not load the stories.';
+
+  @override
+  String get sahabaMarkRead => 'Mark as read';
+
+  @override
+  String get sahabaMarks => 'Marks:';
+
+  @override
+  String get sahabaMeaningsHint => 'Dotted words: tap one to see its meaning from the book\'s footnotes.';
+
+  @override
+  String sahabaMinutes(String n) {
+    return '$n min read';
+  }
+
+  @override
+  String get sahabaNew => 'New';
+
+  @override
+  String sahabaNext(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get sahabaNoResults => 'No story with that name.';
+
+  @override
+  String get sahabaNoteProphets =>
+      'Each prophet\'s story in the Quran\'s verses, with Sheikh al-Sha\'rawi\'s «Stories of the Prophets» episodes.';
+
+  @override
+  String get sahabaNoteSeerah => 'The Prophet\'s life in brief, in order, from Ibn Hazm\'s «Jawami al-Sira».';
+
+  @override
+  String get sahabaNoteSunnah =>
+      'Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.';
+
+  @override
+  String get sahabaNoteTabiin => 'From Ibn al-Jawzi\'s «Sifat al-Safwa».';
+
+  @override
+  String get sahabaOfDay => 'Story of the day';
+
+  @override
+  String sahabaPage(String n) {
+    return 'p. $n';
+  }
+
+  @override
+  String get sahabaQuiz => 'Test yourself';
+
+  @override
+  String sahabaQuizCount(String n) {
+    return '$n questions';
+  }
+
+  @override
+  String get sahabaQuizFinish => 'See result';
+
+  @override
+  String get sahabaQuizNext => 'Next question';
+
+  @override
+  String get sahabaQuizNote => 'Every right answer comes with its sentence from the story itself.';
+
+  @override
+  String sahabaQuizOf(String i, String n) {
+    return 'Question $i of $n';
+  }
+
+  @override
+  String get sahabaQuizPending => 'These questions are under review, not published yet.';
+
+  @override
+  String get sahabaQuizProof => 'From the story:';
+
+  @override
+  String get sahabaQuizRetry => 'Try again';
+
+  @override
+  String sahabaQuizScore(String score, String total) {
+    return 'You got $score of $total';
+  }
+
+  @override
+  String get sahabaRead => 'Read';
+
+  @override
+  String sahabaReadCount(String n) {
+    return '$n read';
+  }
+
+  @override
+  String get sahabaSave => 'Save story';
+
+  @override
+  String get sahabaSaved => 'Saved';
+
+  @override
+  String get sahabaSearch => 'Search stories';
+
+  @override
+  String get sahabaSearchHint => 'Search by name';
+
+  @override
+  String get sahabaShare => 'Share';
+
+  @override
+  String get sahabaShareFooter => 'From the Rattil wa Salli app — rattilwasalli.com';
+
+  @override
+  String get sahabaSource => 'Source';
+
+  @override
+  String get sahabaSourcesNote =>
+      'Texts from al-Basha\'s «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi\'s «Sifat al-Safwa», Ibn Hazm\'s «Jawami al-Sira» and HadeethEnc. Full list on the sources page.';
+
+  @override
+  String sahabaStoriesCount(String n) {
+    return '$n stories';
+  }
+
+  @override
+  String get sahabaSunnahSource => 'Hadith text and explanation from HadeethEnc';
+
+  @override
+  String get sahabaTabStory => 'Story';
+
+  @override
+  String get sahabaTextSize => 'Text size';
+
+  @override
+  String get sahabaTitle => 'Companions & stories';
+
+  @override
+  String get sahabaVerses => 'Read the story in the Quran\'s verses';
+
+  @override
+  String sahabaVersesSub(String n) {
+    return '$n ayahs in Mushaf script, recited by your reciter';
+  }
+
+  @override
+  String sahabaVol(String n) {
+    return 'vol. $n';
+  }
+
+  @override
+  String get sahabaWordMeaning => 'Meaning (from the book\'s footnotes)';
 
   @override
   String get settingsAbout => 'About';
@@ -4841,6 +5086,157 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tourWelcomeTitle => 'Welcome to Rattil wa Salli';
 
   @override
+  String travelNoticeBody(String km, String city) {
+    return 'You are about $km km from $city. Tap to read the traveller\'s concessions (shortening and combining prayers): the hadith and its explanation from Ibn Baz\'s fatwas.';
+  }
+
+  @override
+  String get travelNoticeChannel => 'Traveller notice';
+
+  @override
+  String get travelNoticeTitle => 'You are travelling now';
+
+  @override
+  String get travelCarAlways => 'For the notice to arrive while the app is closed, allow location «All the time».';
+
+  @override
+  String get travelCarBt => 'The car\'s Bluetooth';
+
+  @override
+  String get travelCarBtDenied => 'Allow «Nearby devices» to list the car\'s Bluetooth.';
+
+  @override
+  String get travelCarBtDone => 'Done';
+
+  @override
+  String get travelCarBtEmpty => 'No paired Bluetooth devices.';
+
+  @override
+  String get travelCarBtHint =>
+      'Choose the car\'s Bluetooth so headphones do not start it. It also plays with Android Auto when the car screen opens the app.';
+
+  @override
+  String get travelCarBtNone => 'None chosen';
+
+  @override
+  String get travelCarBtPick => 'Choose from paired devices';
+
+  @override
+  String get travelCarCarDua => 'Riding dua when you get in the car';
+
+  @override
+  String get travelCarCarDuaHint =>
+      'Plays by itself when the phone connects to the car, once per ride (not again if it reconnects within 30 minutes).';
+
+  @override
+  String get travelCarCarHeader => 'In the car';
+
+  @override
+  String get travelCarClip => 'What plays';
+
+  @override
+  String get travelCarDenied => 'Location is not allowed, so there can be no notice.';
+
+  @override
+  String get travelCarHome => 'My home city';
+
+  @override
+  String get travelCarHomeHere => 'Make where I am now my home city';
+
+  @override
+  String get travelCarHomeHereFail => 'Could not find your position now.';
+
+  @override
+  String get travelCarHomeHint => 'The distance is measured from it';
+
+  @override
+  String travelCarHomeSet(String city) {
+    return 'Home city set: $city';
+  }
+
+  @override
+  String get travelCarIosAuto => 'Set up automatic play';
+
+  @override
+  String get travelCarIosAutoHint =>
+      'iPhone does not let an app know the car connected while it is closed. The dua plays when CarPlay opens the app; for full automatic play, add one automation in the Shortcuts app:';
+
+  @override
+  String get travelCarIosSteps =>
+      '1. Open Shortcuts → Automation → «+»\n2. Choose «CarPlay» → «Connects» (or «Bluetooth» and pick the car)\n3. Choose «Run Immediately», then add the «Riding dua» action of Rattil wa Salli';
+
+  @override
+  String travelCarNow(String km, String city) {
+    return 'You are now about $km km from $city';
+  }
+
+  @override
+  String get travelCarOpenSettings => 'Open settings';
+
+  @override
+  String get travelCarOpenShortcuts => 'Open Shortcuts';
+
+  @override
+  String get travelCarPrivacy =>
+      'Your position is worked out on the phone only and sent nowhere. Both settings stay off until you turn them on.';
+
+  @override
+  String get travelCarSub => 'Riding dua in the car, and the traveller\'s notice';
+
+  @override
+  String get travelCarThenAdhkar => 'Then the adhkar of the time in driving mode';
+
+  @override
+  String get travelCarThenAdhkarHint => 'Morning from Fajr to Asr, evening after Asr';
+
+  @override
+  String get travelCarTitle => 'Travel and the car';
+
+  @override
+  String get travelCarTravelAlert => 'Traveller\'s notice';
+
+  @override
+  String travelCarTravelAlertHint(String km) {
+    return 'One notice per trip when you are about $km km from your city (Ibn Baz\'s fatwa).';
+  }
+
+  @override
+  String get travelCarTravelHeader => 'On the road';
+
+  @override
+  String get travelerDuas => 'Travel duas';
+
+  @override
+  String get travelerEntry => 'Traveller\'s concessions and duas';
+
+  @override
+  String get travelerEntrySub => 'The hadith with its explanation, and the riding, travel and return duas';
+
+  @override
+  String get travelerExplain => 'Simple explanation — Sheikh Ibn Baz';
+
+  @override
+  String get travelerHadith => 'The hadith';
+
+  @override
+  String get travelerHero => 'You are travelling now';
+
+  @override
+  String travelerHeroAway(String km, String city) {
+    return 'About $km km from your city ($city)';
+  }
+
+  @override
+  String get travelerHeroIntro =>
+      'The hadith and its explanation from Ibn Baz\'s fatwas, then the travel concessions and duas.';
+
+  @override
+  String get travelerTitle => 'Traveller\'s concessions';
+
+  @override
+  String get travelerTopics => 'Travel concessions';
+
+  @override
   String get videosClearHistory => 'Clear history';
 
   @override
@@ -5242,221 +5638,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zakatYearPassed => 'A full Hijri year has passed since my wealth reached the nisab';
 
   @override
-  String get sahabaTitle => 'Companions & stories';
-
-  @override
-  String get sahabaNew => 'New';
-
-  @override
-  String get sahabaEntrySub =>
-      'The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen';
-
-  @override
-  String get sahabaIntro =>
-      'Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.';
-
-  @override
-  String get sahabaOfDay => 'Story of the day';
-
-  @override
-  String get sahabaRead => 'Read';
-
-  @override
-  String get sahabaListen => 'Listen';
-
-  @override
-  String get sahabaQuiz => 'Test yourself';
-
-  @override
-  String get sahabaTabStory => 'Story';
-
-  @override
-  String get sahabaBadgeRead => 'Read';
-
-  @override
-  String get sahabaBadgeAudio => 'Audio';
-
-  @override
-  String get sahabaBadgeDone => 'Done';
-
-  @override
-  String get sahabaMarks => 'Marks:';
-
-  @override
-  String get sahabaMarkRead => 'Mark as read';
-
-  @override
-  String get sahabaSearch => 'Search stories';
-
-  @override
-  String get sahabaSearchHint => 'Search by name';
-
-  @override
-  String get sahabaNoResults => 'No story with that name.';
-
-  @override
-  String get sahabaLoadError => 'Could not load the stories.';
-
-  @override
-  String get sahabaSaved => 'Saved';
-
-  @override
-  String get sahabaSave => 'Save story';
-
-  @override
-  String get sahabaShare => 'Share';
-
-  @override
-  String get sahabaTextSize => 'Text size';
-
-  @override
-  String get sahabaSource => 'Source';
-
-  @override
-  String get sahabaSourcesNote =>
-      'Texts from al-Basha\'s «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi\'s «Sifat al-Safwa», Ibn Hazm\'s «Jawami al-Sira» and HadeethEnc. Full list on the sources page.';
-
-  @override
-  String get sahabaWordMeaning => 'Meaning (from the book\'s footnotes)';
-
-  @override
-  String get sahabaMeaningsHint => 'Dotted words: tap one to see its meaning from the book\'s footnotes.';
-
-  @override
-  String get sahabaExplain => 'Simplified explanation';
-
-  @override
-  String get sahabaSunnahSource => 'Hadith text and explanation from HadeethEnc';
-
-  @override
-  String get sahabaVerses => 'Read the story in the Quran\'s verses';
-
-  @override
-  String get sahabaShareFooter => 'From the Rattil wa Salli app — rattilwasalli.com';
-
-  @override
-  String get sahabaQuizPending => 'These questions are under review, not published yet.';
-
-  @override
-  String get sahabaQuizProof => 'From the story:';
-
-  @override
-  String get sahabaQuizNext => 'Next question';
-
-  @override
-  String get sahabaQuizFinish => 'See result';
-
-  @override
-  String get sahabaQuizRetry => 'Try again';
-
-  @override
-  String get sahabaQuizNote => 'Every right answer comes with its sentence from the story itself.';
-
-  @override
-  String get sahabaNoteSunnah =>
-      'Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.';
-
-  @override
-  String get sahabaNoteProphets =>
-      'Each prophet\'s story in the Quran\'s verses, with Sheikh al-Sha\'rawi\'s «Stories of the Prophets» episodes.';
-
-  @override
-  String get sahabaNoteSeerah => 'The Prophet\'s life in brief, in order, from Ibn Hazm\'s «Jawami al-Sira».';
-
-  @override
-  String get sahabaNoteTabiin => 'From Ibn al-Jawzi\'s «Sifat al-Safwa».';
-
-  @override
-  String sahabaMinutes(String n) {
-    return '$n min read';
-  }
-
-  @override
-  String sahabaStoriesCount(String n) {
-    return '$n stories';
-  }
-
-  @override
   String sahabaAudioCount(String n) {
     return '$n with audio';
   }
 
   @override
-  String sahabaReadCount(String n) {
-    return '$n read';
-  }
-
-  @override
-  String sahabaQuizCount(String n) {
-    return '$n questions';
-  }
-
-  @override
-  String sahabaListenFrom(String series, String title) {
-    return 'From «$series» · $title';
-  }
-
-  @override
-  String sahabaNext(String title) {
-    return 'Next: $title';
-  }
-
-  @override
-  String sahabaVol(String n) {
-    return 'vol. $n';
-  }
-
-  @override
-  String sahabaPage(String n) {
-    return 'p. $n';
-  }
-
-  @override
-  String sahabaVersesSub(String n) {
-    return '$n ayahs in Mushaf script, recited by your reciter';
-  }
-
-  @override
-  String sahabaQuizScore(String score, String total) {
-    return 'You got $score of $total';
-  }
-
-  @override
-  String sahabaQuizOf(String i, String n) {
-    return 'Question $i of $n';
-  }
-
-  @override
   String get carSahabaSub => 'The Ten, famous Companions, seerah and prophets';
-
-  @override
-  String get kidsHeroes => 'Heroes\' corner';
-
-  @override
-  String get kidsHeroesSub => 'Companions\' picture books, a quiz with stars and cards to collect';
-
-  @override
-  String get kidsHeroesBooks => 'Books';
-
-  @override
-  String get kidsHeroesQuiz => 'Quiz';
-
-  @override
-  String get kidsHeroesCards => 'Cards';
-
-  @override
-  String get kidsHeroesSoon => 'The questions are being reviewed and will appear soon.';
-
-  @override
-  String get kidsHeroesLocked => 'Answer all three right to win the card';
-
-  @override
-  String kidsHeroesStars(String n, String total) {
-    return 'You have $n of $total stars';
-  }
-
-  @override
-  String kidsHeroesCardsNote(String n, String total) {
-    return 'You won $n of $total cards. Win a card by answering all three questions about that Companion.';
-  }
-}

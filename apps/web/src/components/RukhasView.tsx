@@ -19,6 +19,7 @@ import {
 import { Icon } from "./Icon";
 import { FatwaShare, RukhasRecent, RukhasVisit } from "./RukhasClient";
 import { RUKHAS_CSS, rs } from "./rukhas-page";
+import { ts } from "./travel-page";
 
 const L = (locale: Locale, ar: string, en: string): string => (locale === "ar" ? ar : en);
 
@@ -63,6 +64,16 @@ export function RukhasHub({ locale }: { locale: Locale }) {
           <span className="btn btn-sm">{rs(locale, "introOpen")}</span>
         </Link>
       ) : null}
+      <Link className="card rk-intro" href={href(locale, "rukhas/traveler")} data-testid="rukhas-traveler">
+        <span className="rk-badge">
+          <Icon name="plane" size={26} />
+        </span>
+        <span style={{ flex: 1 }}>
+          <strong>{ts(locale, "entry")}</strong>
+          <p className="muted small">{ts(locale, "entrySub")}</p>
+        </span>
+        <Icon name="chevron" />
+      </Link>
       <RukhasRecent locale={locale} />
       <div className="rk-sections">
         {CATEGORIES.map((s) => (

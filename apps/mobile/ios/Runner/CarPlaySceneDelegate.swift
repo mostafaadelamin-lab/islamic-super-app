@@ -30,6 +30,8 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate, CPN
     updateTextButton()
     render()
     CarPlayChannel.shared.ready()
+    // «دعاء الركوب» when the car opens the app, if the user turned it on (owner 2026-11-29; Dart decides).
+    CarPlayChannel.shared.connected()
   }
 
   func templateApplicationScene(
@@ -181,6 +183,9 @@ final class CarPlayChannel {
   var onTextButton: (() -> Void)?
   private var channel: FlutterMethodChannel?
 
+  /// CarPlay connected before Dart could hear it (cold start from the car): told again with the first list.
+  private var pendingConnect = false
+
   static func parse(_ list: Any?) -> [Item] {
     return (list as? [[String: Any]] ?? []).compactMap { e in
       guard let id = e["id"] as? String, let title = e["title"] as? String else { return nil }
@@ -202,6 +207,7 @@ final class CarPlayChannel {
         if let title = args["title"] as? String { self.title = title }
         self.items = CarPlayChannel.parse(args["items"])
         self.onChange?()
+        if self.pendingConnect { self.connected() }
       case "textButton":
         if let title = args["title"] as? String { self.textTitle = title }
         self.textOn = args["on"] as? Bool ?? false
@@ -213,6 +219,15 @@ final class CarPlayChannel {
       result(nil)
     }
     self.channel = channel
+  }
+
+  /// Tells Dart the car opened the app; kept until Dart answers (its handler may not be there yet).
+  func connected() {
+    pendingConnect = true
+    guard let channel else { return }
+    channel.invokeMethod("connected", arguments: nil) { [weak self] reply in
+      if reply == nil { self?.pendingConnect = false }
+    }
   }
 
   /// Asks Dart for the first list again (it may have been sent before the car connected).

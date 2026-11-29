@@ -53,7 +53,23 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
     final b = services.adhan.backend;
     if (b is LocalNotificationsBackend) {
       _tapSub = b.adhanTaps.listen((p) => unawaited(services.adhan.continueFrom(p, services.adhanPreview)));
+      // The traveller's notice and the riding dua's notice open their page (owner 2026-11-29).
+      _routeSub = b.routeTaps.listen((r) => shortcutRequests.value = r);
+      unawaited(
+        b.init().then(
+          (_) {
+            final r = b.takeLaunchRoute();
+            if (r != null) shortcutRequests.value = r;
+          },
+          // tests: no notifications plugin
+          onError: (Object e) => debugPrint('notification route: $e'),
+        ),
+      );
     }
+    // The phone's own code (Bluetooth / Shortcuts, background distance check) gets the settings, and the
+    // distance is checked once now and whenever the app comes back.
+    unawaited(services.carDua?.sync());
+    unawaited(services.travel?.sync().then((_) => services.travel?.check()));
     // Dhikr recordings also show on the lock screen and keep playing in the background.
     services.media?.attach(_dhikrSource);
   }
@@ -63,6 +79,7 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
   late final _widget = HomeWidgetSync(widget.services);
 
   StreamSubscription<String>? _tapSub;
+  StreamSubscription<String>? _routeSub;
   StreamSubscription<Uri?>? _widgetTapSub;
 
   void _syncWidget() => unawaited(_widget.sync());
@@ -93,6 +110,7 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _tapSub?.cancel();
+    _routeSub?.cancel();
     _widgetTapSub?.cancel();
     services.khatma.removeListener(_syncWidget);
     services.bookmarks.removeListener(_syncWidget);
@@ -110,6 +128,7 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
       unawaited(_widget.sync());
       unawaited(services.nextPrayer?.sync());
       unawaited(_continueAdhan());
+      unawaited(services.travel?.check());
     }
   }
 

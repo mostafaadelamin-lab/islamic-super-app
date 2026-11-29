@@ -50,6 +50,7 @@ export const SITE_GROUPS: readonly SiteGroup[] = [
       "adhkar-listen",
       "adhkar-daily",
       "adhkar-duas",
+      "adhkar-travel",
       "dhikr-reminders",
       "hisn",
       "tasbih",
@@ -274,6 +275,14 @@ const EXTRA: Readonly<Record<string, ExtraItem>> = {
     title: "adhkar.daily",
     sub: "menu.adhkarDailySub",
     icon: "moon",
+  },
+  "adhkar-travel": {
+    path: "adhkar-travel",
+    page: "adhkar",
+    hash: "travel",
+    title: "menu.adhkarTravel",
+    sub: "menu.adhkarTravelSub",
+    icon: "car",
   },
   "adhkar-duas": {
     path: "adhkar-duas",

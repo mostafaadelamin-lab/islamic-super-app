@@ -53,6 +53,7 @@ const copies = {
   "content/kids/dist/kids-learn.v1.json": "kids-learn.json",
   "content/rukhas/dist/rukhas.v1.json": "rukhas.json",
   "content/ruqyah/dist/ruqyah.v1.json": "ruqyah.json",
+  "content/travel/travel.v1.json": "travel.json",
 };
 for (const [from, to] of Object.entries(copies)) copyFileSync(join(repo, from), join(gen, to));
 

@@ -228,6 +228,20 @@ class LocalNotificationsBackend implements NotificationsBackend {
   /// iPhone: payloads ([AdhanRing.payload]) of the adhan notifications the user opens the app from.
   Stream<String> get adhanTaps => _taps.stream;
 
+  /// Notifications that open a page ('route|traveler', 'route|dua:ride'): posted by the phone's own code in
+  /// the background (TravelAlert.kt / CarDua.kt, AppDelegate.swift) in this plugin's format, so a tap
+  /// arrives here. Values are the part after 'route|' (a [shortcutRequests] value).
+  Stream<String> get routeTaps => _routes.stream;
+  final _routes = StreamController<String>.broadcast();
+  String? _launchRoute;
+
+  /// The page a notification opened the app on, once (or null).
+  String? takeLaunchRoute() {
+    final r = _launchRoute;
+    _launchRoute = null;
+    return r;
+  }
+
   /// The adhan notification that started the app, once (or null).
   String? takeLaunchTap() {
     final p = _launchTap;
@@ -305,8 +319,18 @@ class LocalNotificationsBackend implements NotificationsBackend {
       onDidReceiveNotificationResponse: (r) {
         final p = r.payload;
         if (p != null && p.startsWith('adhan|')) _taps.add(p);
+        if (p != null && p.startsWith('route|')) _routes.add(p.substring(6));
       },
     );
+    try {
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      final p = launch?.notificationResponse?.payload;
+      if ((launch?.didNotificationLaunchApp ?? false) && p != null && p.startsWith('route|')) {
+        _launchRoute = p.substring(6);
+      }
+    } catch (_) {
+      // no plugin (tests)
+    }
     if (_ios) {
       final launch = await _plugin.getNotificationAppLaunchDetails();
       final p = launch?.notificationResponse?.payload;

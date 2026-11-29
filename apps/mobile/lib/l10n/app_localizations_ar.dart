@@ -897,7 +897,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookmarksEmpty => 'لا توجد علامات بعد';
 
   @override
+  String get carAdhkarNowEvening => 'أذكار المساء الآن';
+
+  @override
+  String get carAdhkarNowMorning => 'أذكار الصباح الآن';
+
+  @override
+  String get carAdhkarNowSub => 'حسب الوقت: الصباح من الفجر للعصر، والمساء بعد العصر';
+
+  @override
+  String get carAdhkarSub => 'أذكار الصباح · أذكار المساء';
+
+  @override
+  String get carAdhkarTitle => 'الأذكار';
+
+  @override
   String get carAfhamSub => 'كل المواضيع وسلاسل الدروس';
+
+  @override
+  String get carDuaPlaying => 'يُشغَّل تلقائيًّا لأن الموبايل اتوصل بالعربية';
+
+  @override
+  String get carDuaStop => 'إيقاف';
+
+  @override
+  String get carDuasSub => 'دعاء الركوب · دعاء السفر · دعاء الرجوع';
+
+  @override
+  String get carDuasTitle => 'أدعية الركوب والسفر';
 
   @override
   String carEpisodes(String n) {
@@ -938,6 +965,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get carRuqyahSub => 'الرقية المختصرة والكاملة وكل الأنواع';
+  String get carSahabaSub => 'العشرة وأشهر الصحابة والسيرة وقصص الأنبياء';
 
   @override
   String carSeriesCount(String n) {
@@ -1270,6 +1298,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get driveTitle => 'وضع القيادة';
+
+  @override
+  String get duaListen => 'استمع';
 
   @override
   String hadithAttribution(String name, String licence) {
@@ -1926,6 +1957,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get khatmaTitle => 'ختمة القرآن';
+
+  @override
+  String get kidsHeroes => 'ركن الأبطال';
+
+  @override
+  String get kidsHeroesBooks => 'الكتب';
+
+  @override
+  String get kidsHeroesCards => 'البطاقات';
+
+  @override
+  String kidsHeroesCardsNote(String n, String total) {
+    return 'فزت بـ$n من $total بطاقات. كل بطاقة تفوز بها لما تجيب أسئلة الصحابي الثلاثة صح.';
+  }
+
+  @override
+  String get kidsHeroesLocked => 'أجب الأسئلة الثلاثة صح لتفوز بالبطاقة';
+
+  @override
+  String get kidsHeroesQuiz => 'الاختبار';
+
+  @override
+  String get kidsHeroesSoon => 'الأسئلة قيد المراجعة وتظهر قريبًا.';
+
+  @override
+  String kidsHeroesStars(String n, String total) {
+    return 'جمعت $n نجمة من $total';
+  }
+
+  @override
+  String get kidsHeroesSub => 'قصص الصحابة المصوّرة، واختبار بالنجوم، وبطاقات تجمعها';
 
   @override
   String get kidsListen => 'استمع';
@@ -3944,6 +4006,188 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ruqyahTypes => 'أنواع الرقية';
+  String sahabaAudioCount(String n) {
+    return '$n مسموعة';
+  }
+
+  @override
+  String get sahabaBadgeAudio => 'مسموعة';
+
+  @override
+  String get sahabaBadgeDone => 'قرأتها';
+
+  @override
+  String get sahabaBadgeRead => 'مقروءة';
+
+  @override
+  String get sahabaEntrySub =>
+      'العشرة المبشرون بالجنة · أشهر الصحابة · أمهات المؤمنين · التابعون · الأنبياء · السيرة · قصص من السنة — تُقرأ وتُسمع';
+
+  @override
+  String get sahabaExplain => 'الشرح الميسّر';
+
+  @override
+  String get sahabaIntro => 'قصص قصيرة منقولة حرفيًا من كتب منشورة، وفوق كثير منها حلقة صوتية من سلاسل «افهم دينك».';
+
+  @override
+  String get sahabaListen => 'استمع';
+
+  @override
+  String sahabaListenFrom(String series, String title) {
+    return 'من سلسلة «$series» · $title';
+  }
+
+  @override
+  String get sahabaLoadError => 'تعذّر تحميل القصص.';
+
+  @override
+  String get sahabaMarkRead => 'علّمها مقروءة';
+
+  @override
+  String get sahabaMarks => 'العلامات:';
+
+  @override
+  String get sahabaMeaningsHint => 'الكلمة التي تحتها نقاط: المسها لترى معناها من حواشي الكتاب.';
+
+  @override
+  String sahabaMinutes(String n) {
+    return 'قراءة $n دقائق';
+  }
+
+  @override
+  String get sahabaNew => 'جديد';
+
+  @override
+  String sahabaNext(String title) {
+    return 'التالي: $title';
+  }
+
+  @override
+  String get sahabaNoResults => 'لا توجد قصة بهذا الاسم.';
+
+  @override
+  String get sahabaNoteProphets =>
+      'قصة كل نبي من آيات القرآن الكريم، ومعها حلقات «قصص الأنبياء» للشيخ محمد متولي الشعراوي.';
+
+  @override
+  String get sahabaNoteSeerah => 'السيرة النبوية مختصرة بالترتيب، من كتاب «جوامع السيرة» لابن حزم الأندلسي.';
+
+  @override
+  String get sahabaNoteSunnah =>
+      'قصص صحيحة من السنة النبوية: نص الحديث كما في الصحيح، ثم شرحه الميسّر من موسوعة الأحاديث النبوية.';
+
+  @override
+  String get sahabaNoteTabiin => 'من كتاب «صفة الصفوة» لابن الجوزي.';
+
+  @override
+  String get sahabaOfDay => 'قصة اليوم';
+
+  @override
+  String sahabaPage(String n) {
+    return 'ص$n';
+  }
+
+  @override
+  String get sahabaQuiz => 'اختبر نفسك';
+
+  @override
+  String sahabaQuizCount(String n) {
+    return '$n أسئلة';
+  }
+
+  @override
+  String get sahabaQuizFinish => 'النتيجة';
+
+  @override
+  String get sahabaQuizNext => 'السؤال التالي';
+
+  @override
+  String get sahabaQuizNote => 'كل إجابة صحيحة تظهر معها الجملة من نص القصة نفسها.';
+
+  @override
+  String sahabaQuizOf(String i, String n) {
+    return 'السؤال $i من $n';
+  }
+
+  @override
+  String get sahabaQuizPending => 'هذه الأسئلة قيد المراجعة ولم تُنشر بعد.';
+
+  @override
+  String get sahabaQuizProof => 'من نص القصة:';
+
+  @override
+  String get sahabaQuizRetry => 'أعد المحاولة';
+
+  @override
+  String sahabaQuizScore(String score, String total) {
+    return 'درجتك $score من $total';
+  }
+
+  @override
+  String get sahabaRead => 'اقرأ';
+
+  @override
+  String sahabaReadCount(String n) {
+    return 'قرأت $n';
+  }
+
+  @override
+  String get sahabaSave => 'حفظ القصة';
+
+  @override
+  String get sahabaSaved => 'المحفوظة';
+
+  @override
+  String get sahabaSearch => 'ابحث في القصص';
+
+  @override
+  String get sahabaSearchHint => 'ابحث بالاسم';
+
+  @override
+  String get sahabaShare => 'مشاركة';
+
+  @override
+  String get sahabaShareFooter => 'من تطبيق «رتّل وصلِّ» — rattilwasalli.com';
+
+  @override
+  String get sahabaSource => 'المصدر';
+
+  @override
+  String get sahabaSourcesNote =>
+      'النصوص من: «صور من حياة الصحابة» و«صور من حياة الصحابيات» لعبد الرحمن رأفت الباشا، و«صفة الصفوة» لابن الجوزي، و«جوامع السيرة» لابن حزم، وموسوعة الأحاديث النبوية. القائمة كاملة في صفحة المصادر.';
+
+  @override
+  String sahabaStoriesCount(String n) {
+    return '$n قصة';
+  }
+
+  @override
+  String get sahabaSunnahSource => 'نص الحديث وشرحه من موسوعة الأحاديث النبوية (HadeethEnc)';
+
+  @override
+  String get sahabaTabStory => 'القصة';
+
+  @override
+  String get sahabaTextSize => 'حجم الخط';
+
+  @override
+  String get sahabaTitle => 'الصحابة والقصص';
+
+  @override
+  String get sahabaVerses => 'اقرأ القصة من آيات القرآن';
+
+  @override
+  String sahabaVersesSub(String n) {
+    return '$n آية بخط المصحف، تُتلى بالقارئ الذي تختاره';
+  }
+
+  @override
+  String sahabaVol(String n) {
+    return 'ج$n';
+  }
+
+  @override
+  String get sahabaWordMeaning => 'معنى الكلمة (من حواشي الكتاب)';
 
   @override
   String get settingsAbout => 'عن التطبيق';
@@ -4813,6 +5057,155 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourWelcomeTitle => 'أهلًا بك في «رتّل وصلِّ»';
 
   @override
+  String travelNoticeBody(String km, String city) {
+    return 'تبعد نحو $km كم عن $city. اضغط لتقرأ رخص المسافر في القصر والجمع: الحديث وشرحه من فتاوى ابن باز.';
+  }
+
+  @override
+  String get travelNoticeChannel => 'تنبيه المسافر';
+
+  @override
+  String get travelNoticeTitle => 'أنت الآن مسافر';
+
+  @override
+  String get travelCarAlways => 'لكي يصل التنبيه والتطبيق مغلق، اسمح بالموقع «طوال الوقت».';
+
+  @override
+  String get travelCarBt => 'بلوتوث العربية';
+
+  @override
+  String get travelCarBtDenied => 'اسمح بإذن «الأجهزة القريبة» ليظهر بلوتوث العربية.';
+
+  @override
+  String get travelCarBtDone => 'تم';
+
+  @override
+  String get travelCarBtEmpty => 'لا توجد أجهزة بلوتوث مقترنة.';
+
+  @override
+  String get travelCarBtHint =>
+      'اختر بلوتوث العربية حتى لا تشغّله السماعات. ويشتغل أيضًا مع Android Auto عند فتح التطبيق على شاشة العربية.';
+
+  @override
+  String get travelCarBtNone => 'لم تختر بعد';
+
+  @override
+  String get travelCarBtPick => 'اختر من الأجهزة المقترنة';
+
+  @override
+  String get travelCarCarDua => 'دعاء الركوب عند ركوب العربية';
+
+  @override
+  String get travelCarCarDuaHint =>
+      'يشتغل تلقائيًّا أول ما الموبايل يتوصل بالعربية، مرة واحدة لكل ركوب (لا يتكرر لو فصل ورجع خلال ٣٠ دقيقة).';
+
+  @override
+  String get travelCarCarHeader => 'في العربية';
+
+  @override
+  String get travelCarClip => 'ماذا يُشغَّل';
+
+  @override
+  String get travelCarDenied => 'لم يُسمح بالموقع، فلا يمكن التنبيه.';
+
+  @override
+  String get travelCarHome => 'مدينتي الأساسية';
+
+  @override
+  String get travelCarHomeHere => 'اجعل موقعي الحالي هو مدينتي';
+
+  @override
+  String get travelCarHomeHereFail => 'تعذّر معرفة موقعك الآن.';
+
+  @override
+  String get travelCarHomeHint => 'المسافة تُحسب منها';
+
+  @override
+  String travelCarHomeSet(String city) {
+    return 'صارت مدينتك الأساسية: $city';
+  }
+
+  @override
+  String get travelCarIosAuto => 'إعداد التشغيل التلقائي';
+
+  @override
+  String get travelCarIosAutoHint =>
+      'آيفون لا يسمح لأي تطبيق بمعرفة اتصال العربية وهو مغلق. الدعاء يشتغل تلقائيًّا عند فتح التطبيق على CarPlay، وللتشغيل الكامل أضف أمرًا في تطبيق «الاختصارات» مرة واحدة:';
+
+  @override
+  String get travelCarIosSteps =>
+      '١. افتح «الاختصارات» ← «التشغيل التلقائي» ← «+»\n٢. اختر «CarPlay» ← «يتصل» (أو «Bluetooth» واختر العربية)\n٣. اختر «تشغيل فورًا»، ثم أضف إجراء «دعاء الركوب» من «رتّل وصلِّ»';
+
+  @override
+  String travelCarNow(String km, String city) {
+    return 'أنت الآن على بُعد نحو $km كم من $city';
+  }
+
+  @override
+  String get travelCarOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get travelCarOpenShortcuts => 'افتح الاختصارات';
+
+  @override
+  String get travelCarPrivacy => 'الموقع يُحسب على الموبايل فقط ولا يُرسل لأي مكان. الإعدادان مقفولان حتى تفعّلهما.';
+
+  @override
+  String get travelCarSub => 'دعاء الركوب تلقائيًّا في العربية، وتنبيه رخص المسافر';
+
+  @override
+  String get travelCarThenAdhkar => 'بعده أذكار الوقت في وضع القيادة';
+
+  @override
+  String get travelCarThenAdhkarHint => 'الصباح من الفجر للعصر، والمساء بعد العصر';
+
+  @override
+  String get travelCarTitle => 'السفر والعربية';
+
+  @override
+  String get travelCarTravelAlert => 'تنبيه رخص المسافر';
+
+  @override
+  String travelCarTravelAlertHint(String km) {
+    return 'إشعار مرة واحدة في كل سفرة لما تبعد عن مدينتك نحو $km كم (فتوى الشيخ ابن باز).';
+  }
+
+  @override
+  String get travelCarTravelHeader => 'في السفر';
+
+  @override
+  String get travelerDuas => 'أدعية السفر';
+
+  @override
+  String get travelerEntry => 'رخص المسافر وأدعية السفر';
+
+  @override
+  String get travelerEntrySub => 'الحديث وشرحه، ودعاء الركوب والسفر والرجوع';
+
+  @override
+  String get travelerExplain => 'شرح مبسّط — الشيخ ابن باز';
+
+  @override
+  String get travelerHadith => 'نص الحديث';
+
+  @override
+  String get travelerHero => 'أنت مسافر الآن';
+
+  @override
+  String travelerHeroAway(String km, String city) {
+    return 'تبعد نحو $km كم عن مدينتك ($city)';
+  }
+
+  @override
+  String get travelerHeroIntro => 'الحديث وشرحه من فتاوى الشيخ ابن باز، ثم موضوعات رخص السفر وأدعيته.';
+
+  @override
+  String get travelerTitle => 'رخص المسافر';
+
+  @override
+  String get travelerTopics => 'رخص السفر';
+
+  @override
   String get videosClearHistory => 'مسح السجل';
 
   @override
@@ -5212,220 +5605,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get zakatYearPassed => 'مرّ عام هجري كامل منذ بلغ مالي النصاب';
 
   @override
-  String get sahabaTitle => 'الصحابة والقصص';
-
-  @override
-  String get sahabaNew => 'جديد';
-
-  @override
-  String get sahabaEntrySub =>
-      'العشرة المبشرون بالجنة · أشهر الصحابة · أمهات المؤمنين · التابعون · الأنبياء · السيرة · قصص من السنة — تُقرأ وتُسمع';
-
-  @override
-  String get sahabaIntro => 'قصص قصيرة منقولة حرفيًا من كتب منشورة، وفوق كثير منها حلقة صوتية من سلاسل «افهم دينك».';
-
-  @override
-  String get sahabaOfDay => 'قصة اليوم';
-
-  @override
-  String get sahabaRead => 'اقرأ';
-
-  @override
-  String get sahabaListen => 'استمع';
-
-  @override
-  String get sahabaQuiz => 'اختبر نفسك';
-
-  @override
-  String get sahabaTabStory => 'القصة';
-
-  @override
-  String get sahabaBadgeRead => 'مقروءة';
-
-  @override
-  String get sahabaBadgeAudio => 'مسموعة';
-
-  @override
-  String get sahabaBadgeDone => 'قرأتها';
-
-  @override
-  String get sahabaMarks => 'العلامات:';
-
-  @override
-  String get sahabaMarkRead => 'علّمها مقروءة';
-
-  @override
-  String get sahabaSearch => 'ابحث في القصص';
-
-  @override
-  String get sahabaSearchHint => 'ابحث بالاسم';
-
-  @override
-  String get sahabaNoResults => 'لا توجد قصة بهذا الاسم.';
-
-  @override
-  String get sahabaLoadError => 'تعذّر تحميل القصص.';
-
-  @override
-  String get sahabaSaved => 'المحفوظة';
-
-  @override
-  String get sahabaSave => 'حفظ القصة';
-
-  @override
-  String get sahabaShare => 'مشاركة';
-
-  @override
-  String get sahabaTextSize => 'حجم الخط';
-
-  @override
-  String get sahabaSource => 'المصدر';
-
-  @override
-  String get sahabaSourcesNote =>
-      'النصوص من: «صور من حياة الصحابة» و«صور من حياة الصحابيات» لعبد الرحمن رأفت الباشا، و«صفة الصفوة» لابن الجوزي، و«جوامع السيرة» لابن حزم، وموسوعة الأحاديث النبوية. القائمة كاملة في صفحة المصادر.';
-
-  @override
-  String get sahabaWordMeaning => 'معنى الكلمة (من حواشي الكتاب)';
-
-  @override
-  String get sahabaMeaningsHint => 'الكلمة التي تحتها نقاط: المسها لترى معناها من حواشي الكتاب.';
-
-  @override
-  String get sahabaExplain => 'الشرح الميسّر';
-
-  @override
-  String get sahabaSunnahSource => 'نص الحديث وشرحه من موسوعة الأحاديث النبوية (HadeethEnc)';
-
-  @override
-  String get sahabaVerses => 'اقرأ القصة من آيات القرآن';
-
-  @override
-  String get sahabaShareFooter => 'من تطبيق «رتّل وصلِّ» — rattilwasalli.com';
-
-  @override
-  String get sahabaQuizPending => 'هذه الأسئلة قيد المراجعة ولم تُنشر بعد.';
-
-  @override
-  String get sahabaQuizProof => 'من نص القصة:';
-
-  @override
-  String get sahabaQuizNext => 'السؤال التالي';
-
-  @override
-  String get sahabaQuizFinish => 'النتيجة';
-
-  @override
-  String get sahabaQuizRetry => 'أعد المحاولة';
-
-  @override
-  String get sahabaQuizNote => 'كل إجابة صحيحة تظهر معها الجملة من نص القصة نفسها.';
-
-  @override
-  String get sahabaNoteSunnah =>
-      'قصص صحيحة من السنة النبوية: نص الحديث كما في الصحيح، ثم شرحه الميسّر من موسوعة الأحاديث النبوية.';
-
-  @override
-  String get sahabaNoteProphets =>
-      'قصة كل نبي من آيات القرآن الكريم، ومعها حلقات «قصص الأنبياء» للشيخ محمد متولي الشعراوي.';
-
-  @override
-  String get sahabaNoteSeerah => 'السيرة النبوية مختصرة بالترتيب، من كتاب «جوامع السيرة» لابن حزم الأندلسي.';
-
-  @override
-  String get sahabaNoteTabiin => 'من كتاب «صفة الصفوة» لابن الجوزي.';
-
-  @override
-  String sahabaMinutes(String n) {
-    return 'قراءة $n دقائق';
-  }
-
-  @override
-  String sahabaStoriesCount(String n) {
-    return '$n قصة';
-  }
-
-  @override
   String sahabaAudioCount(String n) {
     return '$n مسموعة';
   }
 
   @override
-  String sahabaReadCount(String n) {
-    return 'قرأت $n';
-  }
-
-  @override
-  String sahabaQuizCount(String n) {
-    return '$n أسئلة';
-  }
-
-  @override
-  String sahabaListenFrom(String series, String title) {
-    return 'من سلسلة «$series» · $title';
-  }
-
-  @override
-  String sahabaNext(String title) {
-    return 'التالي: $title';
-  }
-
-  @override
-  String sahabaVol(String n) {
-    return 'ج$n';
-  }
-
-  @override
-  String sahabaPage(String n) {
-    return 'ص$n';
-  }
-
-  @override
-  String sahabaVersesSub(String n) {
-    return '$n آية بخط المصحف، تُتلى بالقارئ الذي تختاره';
-  }
-
-  @override
-  String sahabaQuizScore(String score, String total) {
-    return 'درجتك $score من $total';
-  }
-
-  @override
-  String sahabaQuizOf(String i, String n) {
-    return 'السؤال $i من $n';
-  }
-
-  @override
   String get carSahabaSub => 'العشرة وأشهر الصحابة والسيرة وقصص الأنبياء';
-
-  @override
-  String get kidsHeroes => 'ركن الأبطال';
-
-  @override
-  String get kidsHeroesSub => 'قصص الصحابة المصوّرة، واختبار بالنجوم، وبطاقات تجمعها';
-
-  @override
-  String get kidsHeroesBooks => 'الكتب';
-
-  @override
-  String get kidsHeroesQuiz => 'الاختبار';
-
-  @override
-  String get kidsHeroesCards => 'البطاقات';
-
-  @override
-  String get kidsHeroesSoon => 'الأسئلة قيد المراجعة وتظهر قريبًا.';
-
-  @override
-  String get kidsHeroesLocked => 'أجب الأسئلة الثلاثة صح لتفوز بالبطاقة';
-
-  @override
-  String kidsHeroesStars(String n, String total) {
-    return 'جمعت $n نجمة من $total';
-  }
-
-  @override
-  String kidsHeroesCardsNote(String n, String total) {
-    return 'فزت بـ$n من $total بطاقات. كل بطاقة تفوز بها لما تجيب أسئلة الصحابي الثلاثة صح.';
-  }
-}

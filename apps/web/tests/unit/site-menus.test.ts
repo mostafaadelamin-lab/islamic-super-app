@@ -46,6 +46,7 @@ describe("site menus match their section pages", () => {
       "adhkar-daily": "components/HisnIndex.tsx",
       "adhkar-duas": "components/HisnIndex.tsx",
       "adhkar-listen": "components/AdhkarHub.tsx",
+      travel: "app/[locale]/adhkar/page.tsx",
       month: "components/PrayerMonth.tsx",
       "prayer-settings": "components/PrayerView.tsx",
       adhan: "components/AdhanAlerts.tsx",

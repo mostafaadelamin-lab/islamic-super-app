@@ -13,6 +13,7 @@ import 'l10n_ext.dart';
 import 'library_screen.dart' show PlayTile;
 import 'r_icon.dart';
 import 'stories_screen.dart' show NarrationBar;
+import 'travel_screen.dart' show TravelerScreen;
 
 /// The player series of the fatwas' recordings (saved copies and places are kept under it).
 const rukhasSeries = CarBrowser.rukhasSeries;
@@ -153,6 +154,20 @@ class RukhasScreen extends StatelessWidget {
                         ),
                       ),
                   ],
+                ),
+                // Owner 2026-11-29: the page the traveller's notice opens, and the travel duas.
+                Card(
+                  margin: const EdgeInsets.only(top: DesignTokens.spaceSm),
+                  child: ListTile(
+                    key: const Key('rukhas.traveler'),
+                    leading: RIconBadge(rukhasIcon('plane')),
+                    title: Text(l.travelerEntry),
+                    subtitle: Text(l.travelerEntrySub),
+                    trailing: const RIcon(RIcons.chevronForward),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => TravelerScreen(rukhasLoader: () async => r)),
+                    ),
+                  ),
                 ),
                 ListenableBuilder(
                   listenable: settings,

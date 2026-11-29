@@ -62,6 +62,71 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // --- In the car and on the road (owner 2026-11-29; both off until the user turns them on) ---------
+  /// Play «دعاء الركوب» when the phone connects to the car.
+  bool get carDua => _prefs.getBool('car.dua') ?? false;
+  Future<void> setCarDua(bool v) async {
+    await _prefs.setBool('car.dua', v);
+    notifyListeners();
+  }
+
+  /// Which dua plays: 'ride' (default) or 'travel'.
+  String get carDuaClip => _prefs.getString('car.duaClip') == 'travel' ? 'travel' : 'ride';
+  Future<void> setCarDuaClip(String v) async {
+    await _prefs.setString('car.duaClip', v);
+    notifyListeners();
+  }
+
+  /// After the dua, go on with the adhkar of the time in driving mode.
+  bool get carDuaThenAdhkar => _prefs.getBool('car.thenAdhkar') ?? false;
+  Future<void> setCarDuaThenAdhkar(bool v) async {
+    await _prefs.setBool('car.thenAdhkar', v);
+    notifyListeners();
+  }
+
+  /// Android: the Bluetooth devices that are the car («name|address»), so headphones do not start the dua.
+  List<String> get carBluetooth => _prefs.getStringList('car.bt') ?? const [];
+  Future<void> setCarBluetooth(List<String> v) async {
+    await _prefs.setStringList('car.bt', v);
+    notifyListeners();
+  }
+
+  /// When the dua last played (once per ride).
+  DateTime? get carDuaLast {
+    final ms = _prefs.getInt('car.last');
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  Future<void> setCarDuaLast(DateTime t) => _prefs.setInt('car.last', t.millisecondsSinceEpoch);
+
+  /// Notify once per trip when the phone is about the travel distance from home.
+  bool get travelAlert => _prefs.getBool('travel.alert') ?? false;
+  Future<void> setTravelAlert(bool v) async {
+    await _prefs.setBool('travel.alert', v);
+    notifyListeners();
+  }
+
+  /// The home city the distance is measured from (set when the notice is turned on, changeable).
+  ({double lat, double lng, String nameAr, String nameEn})? get travelHome {
+    final lat = _prefs.getDouble('travel.lat');
+    final lng = _prefs.getDouble('travel.lng');
+    if (lat == null || lng == null) return null;
+    return (
+      lat: lat,
+      lng: lng,
+      nameAr: _prefs.getString('travel.nameAr') ?? '',
+      nameEn: _prefs.getString('travel.nameEn') ?? '',
+    );
+  }
+
+  Future<void> setTravelHome(double lat, double lng, String nameAr, String nameEn) async {
+    await _prefs.setDouble('travel.lat', (lat * 1000).roundToDouble() / 1000);
+    await _prefs.setDouble('travel.lng', (lng * 1000).roundToDouble() / 1000);
+    await _prefs.setString('travel.nameAr', nameAr);
+    await _prefs.setString('travel.nameEn', nameEn);
+    notifyListeners();
+  }
+
   bool get reelsReviewer => _prefs.getBool('reelsReviewer') ?? false;
   Future<void> setReelsReviewer(bool v) async {
     await _prefs.setBool('reelsReviewer', v);
