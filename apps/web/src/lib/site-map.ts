@@ -174,7 +174,8 @@ const EXTRA: Readonly<Record<string, ExtraItem>> = {
   },
   "adhkar-daily": {
     path: "adhkar-daily",
-    page: "adhkar",
+    // Inside Hisn al-Muslim since 2026-11-29 (owner: no duplicate cards on the adhkar hub).
+    page: "hisn",
     hash: "adhkar-daily",
     title: "adhkar.daily",
     sub: "menu.adhkarDailySub",
@@ -182,7 +183,8 @@ const EXTRA: Readonly<Record<string, ExtraItem>> = {
   },
   "adhkar-duas": {
     path: "adhkar-duas",
-    page: "adhkar",
+    // Inside Hisn al-Muslim since 2026-11-29 (owner: no duplicate cards on the adhkar hub).
+    page: "hisn",
     hash: "adhkar-duas",
     title: "adhkar.duas",
     sub: "menu.adhkarDuasSub",

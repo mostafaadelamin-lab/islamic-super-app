@@ -7,9 +7,7 @@ import { localizeDigits } from "@/lib/digits";
 import {
   adhkarStore,
   countOne,
-  defaultSession,
   progressFor,
-  sessionByPrayer,
   resetSession,
   sessionItems,
   sessionSummary,
@@ -30,23 +28,9 @@ import { DhikrOfflineCard } from "./DhikrOffline";
 import { withBase } from "@/lib/base-path";
 import { ADHKAR_AUDIO } from "./AdhkarHub";
 import { useRouter } from "next/navigation";
-import { prayerStore } from "@/lib/settings";
-import { resolveLocation } from "@/lib/cities";
-import { todayTimes } from "@/lib/next-prayer";
+import { sessionNow } from "@/lib/adhkar-now";
 
 const SESSIONS: readonly Session[] = ["morning", "evening"];
-
-/** صباح from Fajr to Asr, مساء after Asr, by the visitor's own prayer times (the hour rule if they fail). */
-function sessionNow(): Session {
-  const now = new Date();
-  try {
-    const prefs = prayerStore.get();
-    const day = todayTimes(now, { ...resolveLocation(prefs), asr: prefs.asr, adjustments: prefs.adjustments });
-    return sessionByPrayer(now, day.times.fajr, day.times.asr);
-  } catch {
-    return defaultSession(now.getHours());
-  }
-}
 
 function localToday(): string {
   const d = new Date();

@@ -43,8 +43,8 @@ describe("site menus match their section pages", () => {
 
   it("every menu entry has a title and every anchor exists on its page", () => {
     const anchors: Record<string, string> = {
-      "adhkar-daily": "components/AdhkarHub.tsx",
-      "adhkar-duas": "components/AdhkarHub.tsx",
+      "adhkar-daily": "components/HisnIndex.tsx",
+      "adhkar-duas": "components/HisnIndex.tsx",
       "adhkar-listen": "components/AdhkarHub.tsx",
       month: "components/PrayerMonth.tsx",
       "prayer-settings": "components/PrayerView.tsx",
@@ -63,7 +63,9 @@ describe("site menus match their section pages", () => {
         const hash = itemHref("ar", p).split("#")[1];
         if (!hash || isFileItem(p) || p.startsWith("kids-")) continue;
         expect(anchors[hash], `${p} → #${hash}`).toBeDefined();
-        expect(read(anchors[hash]!)).toContain(`id="${hash}"`);
+        // A literal id, or a heading id given as `anchor` in a list (HisnIndex's two groups).
+        const src = read(anchors[hash]!);
+        expect(src.includes(`id="${hash}"`) || src.includes(`anchor: "${hash}"`), `${p} → #${hash}`).toBe(true);
       }
     }
   });
