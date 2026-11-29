@@ -10,9 +10,11 @@ describe("AdhkarHub (the app's adhkar page)", () => {
     expect(screen.getByText("الأدعية")).toBeInTheDocument();
     expect(screen.getByTestId("adhkar-hub-sleep").getAttribute("href")).toBe("/ar/hisn/#sleep");
     expect(screen.getByTestId("adhkar-hub-travel").getAttribute("href")).toBe("/ar/hisn/#travel");
-    // Owner 2026-11-27: the recording plays inside the morning / evening adhkar below.
+    // Owner 2026-11-27: the recording plays inside the morning / evening adhkar; since 2026-11-29 those have
+    // a page of their own, and the hub opens it first.
     for (const s of ["morning", "evening"]) {
-      expect(screen.getByTestId(`adhkar-audio-${s}`).getAttribute("href")).toBe(`#${s}-listen`);
+      expect(screen.getByTestId(`adhkar-audio-${s}`).getAttribute("href")).toBe(`/ar/adhkar/sessions/#${s}-listen`);
+      expect(screen.getByTestId(`adhkar-open-${s}`).getAttribute("href")).toBe(`/ar/adhkar/sessions/#${s}`);
     }
     expect(screen.getAllByText(/مشاري راشد العفاسي/)).toHaveLength(2);
   });

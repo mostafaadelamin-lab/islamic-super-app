@@ -127,7 +127,7 @@ test("service worker precaches the app; it works offline after first load", asyn
   await goto("/ar/search/?q=الرحمن");
   await expect(page.getByTestId("search-results").locator("li").first()).toBeVisible();
   // adhkar work offline
-  await goto("/ar/adhkar/");
+  await goto("/ar/adhkar/sessions/");
   await expect(page.getByTestId("dhikr").first()).toBeVisible();
   // prayer times are computed on-device
   await goto("/ar/prayer/");

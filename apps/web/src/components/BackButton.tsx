@@ -10,6 +10,7 @@ const HAS_PAGE: ReadonlySet<string> = new Set([
   "about",
   "adhkar",
   "adhkar/reminders",
+  "adhkar/sessions",
   "asma",
   "bookmarks",
   "hadith",

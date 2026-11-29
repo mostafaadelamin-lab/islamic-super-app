@@ -45,6 +45,15 @@ export function defaultSession(hour: number): Session {
   return hour >= EVENING_FROM_HOUR || hour < MORNING_FROM_HOUR ? "evening" : "morning";
 }
 
+/**
+ * Owner 2026-11-29: the morning adhkar from Fajr until Asr, the evening adhkar from Asr (by the visitor's
+ * prayer times when known; the hour rule above otherwise).
+ */
+export function sessionByPrayer(now: Date, fajr: Date, asr: Date): Session {
+  const t = now.getTime();
+  return t >= fajr.getTime() && t < asr.getTime() ? "morning" : "evening";
+}
+
 /** Progress of one day: `${session}:${id}` → times said. Reset automatically on a new local date. */
 export interface AdhkarProgress {
   date: string;

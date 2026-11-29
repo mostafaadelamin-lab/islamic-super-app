@@ -454,7 +454,7 @@ test.describe("adhkar", () => {
     page,
   }) => {
     const w = watchErrors(page);
-    await page.goto("/ar/adhkar/#morning");
+    await page.goto("/ar/adhkar/sessions/#morning");
     await expect(page.getByTestId("session-morning")).toHaveAttribute("aria-pressed", "true");
     const items = page.getByTestId("dhikr");
     await expect(items).toHaveCount(26);

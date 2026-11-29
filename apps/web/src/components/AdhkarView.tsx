@@ -9,6 +9,7 @@ import {
   countOne,
   defaultSession,
   progressFor,
+  sessionByPrayer,
   resetSession,
   sessionItems,
   sessionSummary,
@@ -28,8 +29,24 @@ import { AdhkarLookFrame, AdhkarSettingsButton, Celebration, DhikrText } from ".
 import { DhikrOfflineCard } from "./DhikrOffline";
 import { withBase } from "@/lib/base-path";
 import { ADHKAR_AUDIO } from "./AdhkarHub";
+import { useRouter } from "next/navigation";
+import { prayerStore } from "@/lib/settings";
+import { resolveLocation } from "@/lib/cities";
+import { todayTimes } from "@/lib/next-prayer";
 
 const SESSIONS: readonly Session[] = ["morning", "evening"];
+
+/** صباح from Fajr to Asr, مساء after Asr, by the visitor's own prayer times (the hour rule if they fail). */
+function sessionNow(): Session {
+  const now = new Date();
+  try {
+    const prefs = prayerStore.get();
+    const day = todayTimes(now, { ...resolveLocation(prefs), asr: prefs.asr, adjustments: prefs.adjustments });
+    return sessionByPrayer(now, day.times.fajr, day.times.asr);
+  } catch {
+    return defaultSession(now.getHours());
+  }
+}
 
 function localToday(): string {
   const d = new Date();
@@ -59,7 +76,7 @@ export function AdhkarView({
     const read = (): void => {
       const hash = window.location.hash.slice(1);
       const [s, how] = hash.split("-");
-      setSession(s === "morning" || s === "evening" ? s : defaultSession(new Date().getHours()));
+      setSession(s === "morning" || s === "evening" ? s : sessionNow());
       if (how === "listen") {
         setListen(true);
         document.getElementById("adhkar-sessions")?.scrollIntoView?.({ block: "start" });
@@ -81,10 +98,11 @@ export function AdhkarView({
     // Owner 2026-11-27: first a celebration (stars, strong vibration, no sound).
     () => setCelebrate(true),
   );
+  const router = useRouter();
+  // The morning / evening adhkar have a page of their own: «رجوع» goes back to the adhkar hub.
   const leave = (): void => {
     setCelebrate(false);
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    router.push(href(locale, "adhkar"));
   };
   const choose = (s: Session): void => {
     setSession(s);

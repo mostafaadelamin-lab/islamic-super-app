@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import adhkar from "@/generated/adhkar.json";
 import { isLocale, t } from "@/lib/i18n";
 import { href } from "@/lib/locale-path";
 import { resolveLocale, type LocaleParams } from "@/lib/page-locale";
-import { AdhkarView } from "@/components/AdhkarView";
 import { AdhkarHub } from "@/components/AdhkarHub";
-import { adhkarExtras } from "@/lib/dhikr-extras";
 
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const { locale } = await params;
@@ -33,13 +30,8 @@ export default async function AdhkarPage({ params }: { params: LocaleParams }) {
           {t(locale, "dhikrRem.title")}
         </Link>
       </p>
+      {/* Owner 2026-11-29: the morning / evening adhkar have a page of their own (adhkar/sessions). */}
       <AdhkarHub locale={locale} />
-      <h2 id="adhkar-sessions">{t(locale, "adhkar.morningEvening")}</h2>
-      <AdhkarView
-        locale={locale}
-        items={(adhkar as { items: string[] }).items}
-        extras={adhkarExtras((adhkar as { items: string[] }).items.length)}
-      />
     </>
   );
 }

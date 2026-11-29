@@ -11,6 +11,7 @@ import { adhkarStore, countOne, sessionItems } from "@/lib/adhkar";
 import { adhkarViewStore } from "@/lib/dhikr-share";
 import { isoDate } from "@/lib/time";
 import { countStatedIn } from "@/lib/hisn-count";
+import { routerPush } from "../setup";
 
 const ITEMS = (adhkar as { items: string[] }).items;
 const TRAVEL_CHAPTER = 98;
@@ -79,7 +80,7 @@ describe("finishing a list goes back by itself", () => {
     return isoDate({ year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() });
   };
 
-  it("morning: the last tap shows the tick, then scrolls back up to the adhkar list", async () => {
+  it("morning: the last tap shows the tick, then «رجوع» goes back to the adhkar hub", async () => {
     const scrollTo = vi.fn();
     vi.stubGlobal("scrollTo", scrollTo);
     const list = sessionItems(ITEMS, "morning");
@@ -105,7 +106,7 @@ describe("finishing a list goes back by itself", () => {
       expect(scrollTo).not.toHaveBeenCalled();
       act(() => screen.getByTestId("celebration-back").click());
       expect(screen.queryByTestId("adhkar-celebration")).toBeNull();
-      expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
+      expect(routerPush).toHaveBeenCalledWith("/en/adhkar/");
     } finally {
       vi.useRealTimers();
     }
