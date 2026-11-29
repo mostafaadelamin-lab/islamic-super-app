@@ -1,0 +1,470 @@
+{
+ "source": {
+  "nameAr": "الموقع الرسمي لسماحة الشيخ عبد العزيز بن باز رحمه الله",
+  "nameEn": "Official website of Sheikh Abdulaziz Ibn Baz",
+  "url": "https://binbaz.org.sa"
+ },
+ "note": "All question/answer/footnote text is copied verbatim from binbaz.org.sa by tools/rukhas_build.py. Only grouping and topic titles are ours.",
+ "sections": [
+  {
+   "id": "travel",
+   "icon": "plane",
+   "titleAr": "رخص السفر",
+   "titleEn": "Travel concessions",
+   "subAr": "القصر والجمع والمسح والفطر",
+   "subEn": "Shortening, joining, wiping, fasting",
+   "topics": [
+    {
+     "id": "qasr",
+     "icon": "half",
+     "titleAr": "قصر الصلاة الرباعية",
+     "titleEn": "Shortening the four-unit prayers",
+     "subAr": "الظهر والعصر والعشاء ركعتين",
+     "subEn": "Dhuhr, Asr and Isha as two units",
+     "fatwas": [
+      {
+       "id": 5982,
+       "url": "https://binbaz.org.sa/fatwas/5982/%D9%85%D8%A7-%D8%AD%D9%83%D9%85-%D9%88%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D9%88%D8%A7%D9%84%D9%82%D8%B5%D8%B1-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1"
+      },
+      {
+       "id": 10143,
+       "url": "https://binbaz.org.sa/fatwas/10143/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A-%D9%8A%D9%82%D8%B5%D8%B1-%D9%81%D9%8A%D9%87%D8%A7-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D9%88%D8%B5%D9%81%D8%A9-%D8%A7%D9%84%D9%82%D8%B5%D8%B1"
+      },
+      {
+       "id": 12329,
+       "url": "https://binbaz.org.sa/fatwas/12329/%D8%A7%D8%AD%D9%83%D8%A7%D9%85-%D8%A7%D9%84%D9%82%D8%B5%D8%B1-%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1"
+      },
+      {
+       "id": 13658,
+       "url": "https://binbaz.org.sa/fatwas/13658/%D9%85%D8%B9%D9%86%D9%89-%D8%A7%D9%84%D9%82%D8%B5%D8%B1-%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%88%D8%B3%D8%A8%D8%A8%D9%87%D9%85%D8%A7"
+      }
+     ]
+    },
+    {
+     "id": "jam",
+     "icon": "join",
+     "titleAr": "الجمع بين الصلاتين",
+     "titleEn": "Joining two prayers",
+     "subAr": "جمع تقديم وجمع تأخير",
+     "subEn": "Early and late joining",
+     "fatwas": [
+      {
+       "id": 8153,
+       "url": "https://binbaz.org.sa/fatwas/8153/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D9%82%D8%B5%D8%B1-%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA-%D9%88%D8%AC%D9%85%D8%B9%D9%87%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%81%D8%B1"
+      },
+      {
+       "id": 5028,
+       "url": "https://binbaz.org.sa/fatwas/5028/%D9%87%D9%84-%D8%A7%D9%84%D8%A7%D9%81%D8%B6%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%AA%D9%8A%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%A7%D9%88-%D8%A7%D9%84%D8%AA%D8%A7%D8%AE%D9%8A%D8%B1"
+      },
+      {
+       "id": 5044,
+       "url": "https://binbaz.org.sa/fatwas/5044/%D9%87%D9%84-%D8%A7%D9%84%D8%A7%D9%81%D8%B6%D9%84-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%A7%D9%84%D9%82%D8%B5%D8%B1-%D8%A8%D9%84%D8%A7-%D8%AC%D9%85%D8%B9-%D8%A7%D9%88-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D9%88%D8%A7%D9%84%D9%82%D8%B5%D8%B1"
+      },
+      {
+       "id": 21301,
+       "url": "https://binbaz.org.sa/fatwas/21301/%D9%87%D9%84-%D8%A7%D9%84%D8%A7%D9%81%D8%B6%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D9%85%D8%B9-%D8%A7%D9%84%D9%82%D8%B5%D8%B1"
+      }
+     ]
+    },
+    {
+     "id": "distance",
+     "icon": "road",
+     "titleAr": "مسافة السفر ومدة الإقامة",
+     "titleEn": "Travel distance and length of stay",
+     "subAr": "متى يقصر المسافر ومتى يُتم",
+     "subEn": "When the traveller shortens and when he completes",
+     "fatwas": [
+      {
+       "id": 15019,
+       "url": "https://binbaz.org.sa/fatwas/15019/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D9%88%D8%A7%D9%84%D9%82%D8%B5%D8%B1-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D9%88%D8%AD%D8%AF-%D9%85%D8%B3%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D8%B3%D9%81%D8%B1"
+      },
+      {
+       "id": 13612,
+       "url": "https://binbaz.org.sa/fatwas/13612/%D9%85%D9%82%D8%AF%D8%A7%D8%B1-%D9%85%D8%B3%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%88%D9%85%D8%AA%D9%89-%D9%8A%D8%A8%D8%AF%D8%A7-%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D8%B5-%D8%A8%D8%B1%D8%AE%D8%B5%D9%87"
+      },
+      {
+       "id": 16192,
+       "url": "https://binbaz.org.sa/fatwas/16192/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%A7%D9%84%D8%B0%D9%8A-%D9%86%D9%88%D9%89-%D8%A7%D9%84%D8%A7%D9%82%D8%A7%D9%85%D8%A9-%D8%A7%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D8%A7%D8%B1%D8%A8%D8%B9%D8%A9-%D8%A7%D9%8A%D8%A7%D9%85"
+      },
+      {
+       "id": 12611,
+       "url": "https://binbaz.org.sa/fatwas/12611/%D9%85%D8%AF%D8%A9-%D8%A7%D9%84%D8%A7%D9%82%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA%D9%82%D8%B5%D8%B1-%D9%81%D9%8A%D9%87%D8%A7-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9"
+      }
+     ]
+    },
+    {
+     "id": "khuff",
+     "icon": "sock",
+     "titleAr": "المسح على الخفين",
+     "titleEn": "Wiping over leather socks",
+     "subAr": "ثلاثة أيام بلياليهن للمسافر",
+     "subEn": "Three days and nights for the traveller",
+     "fatwas": [
+      {
+       "id": 17372,
+       "url": "https://binbaz.org.sa/fatwas/17372/%D9%85%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AD-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AE%D9%81%D9%8A%D9%86"
+      },
+      {
+       "id": 12430,
+       "url": "https://binbaz.org.sa/fatwas/12430/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D9%85%D8%B3%D8%AD-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AE%D9%81%D9%8A%D9%86-%D8%A7%D9%88-%D8%A7%D9%84%D8%AC%D9%88%D8%B1%D8%A8%D9%8A%D9%86"
+      },
+      {
+       "id": 9232,
+       "url": "https://binbaz.org.sa/fatwas/9232/%D9%85%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AD-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AE%D9%81%D9%8A%D9%86-%D8%A7%D9%88-%D8%A7%D9%84%D8%AC%D9%88%D8%B1%D8%A8%D9%8A%D9%86"
+      },
+      {
+       "id": 21426,
+       "url": "https://binbaz.org.sa/fatwas/21426/%D9%87%D9%84-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%A7%D9%86-%D9%8A%D9%85%D8%B3%D8%AD-%D8%A7%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D8%AB%D9%84%D8%A7%D8%AB%D8%A9-%D8%A7%D9%8A%D8%A7%D9%85"
+      }
+     ]
+    },
+    {
+     "id": "travel-fast",
+     "icon": "cup",
+     "titleAr": "الفطر في السفر",
+     "titleEn": "Breaking the fast while travelling",
+     "subAr": "الفطر في رمضان والقضاء بعده",
+     "subEn": "Breaking the fast in Ramadan and making it up",
+     "fatwas": [
+      {
+       "id": 4427,
+       "url": "https://binbaz.org.sa/fatwas/4427/%D8%AD%D9%83%D9%85-%D8%B5%D9%88%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D9%88%D8%A7%D9%84%D8%B1%D8%AE%D8%B5%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D8%B7%D8%B1"
+      },
+      {
+       "id": 11707,
+       "url": "https://binbaz.org.sa/fatwas/11707/%D8%B1%D8%AE%D8%B5%D8%A9-%D8%A7%D9%84%D8%A7%D9%81%D8%B7%D8%A7%D8%B1-%D9%81%D9%8A-%D9%86%D9%87%D8%A7%D8%B1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A7%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%B3%D9%81%D8%B1"
+      }
+     ]
+    },
+    {
+     "id": "vehicle",
+     "icon": "car",
+     "titleAr": "الصلاة في السيارة والطائرة",
+     "titleEn": "Prayer in a car or plane",
+     "subAr": "النافلة على الراحلة والفريضة في الطائرة",
+     "subEn": "Voluntary prayer on the move, obligatory prayer on a plane",
+     "fatwas": [
+      {
+       "id": 31699,
+       "url": "https://binbaz.org.sa/fatwas/31699/%D9%85%D8%A7-%D8%B5%D9%81%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%86%D8%A7%D9%81%D9%84%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D8%A7%D8%AD%D9%84%D8%A9"
+      },
+      {
+       "id": 20706,
+       "url": "https://binbaz.org.sa/fatwas/20706/%C2%A0%D8%AD%D9%83%D9%85-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D8%B6%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B7%D8%A7%D9%89%D8%B1%D8%A9-%D9%88%D9%87%D9%88-%D8%AC%D8%A7%D9%84%D8%B3"
+      },
+      {
+       "id": 4298,
+       "url": "https://binbaz.org.sa/fatwas/4298/%D9%85%D8%A7-%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B7%D8%A7%D9%89%D8%B1%D8%A9"
+      },
+      {
+       "id": 4396,
+       "url": "https://binbaz.org.sa/fatwas/4396/%D9%81%D8%B9%D9%84-%D8%A7%D9%84%D8%B3%D9%86%D9%86-%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8-%D9%85%D8%B9-%D8%A7%D9%84%D9%82%D8%B5%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%81%D8%B1"
+      }
+     ]
+    },
+    {
+     "id": "jumuah",
+     "icon": "jum",
+     "titleAr": "صلاة الجمعة للمسافر",
+     "titleEn": "Friday prayer for the traveller",
+     "subAr": "حكم الجمعة في السفر",
+     "subEn": "Friday prayer on a journey",
+     "fatwas": [
+      {
+       "id": 6897,
+       "url": "https://binbaz.org.sa/fatwas/6897/%D8%AD%D9%83%D9%85-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D8%B7%D9%88%D9%8A%D9%84"
+      },
+      {
+       "id": 13147,
+       "url": "https://binbaz.org.sa/fatwas/13147/%D9%83%D9%8A%D9%81-%D9%8A%D8%B5%D9%84%D9%8A-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D9%88%D9%83%D9%85-%D8%B1%D9%83%D8%B9%D8%A9"
+      },
+      {
+       "id": 12964,
+       "url": "https://binbaz.org.sa/fatwas/12964/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%82%D8%A8%D9%84-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prayer",
+   "icon": "mosque",
+   "titleAr": "رخص الصلاة والطهارة",
+   "titleEn": "Prayer and purification concessions",
+   "subAr": "المريض والتيمم والجمع والأعذار",
+   "subEn": "The sick, tayammum, joining, ongoing excuses",
+   "topics": [
+    {
+     "id": "sick",
+     "icon": "bed",
+     "titleAr": "صلاة المريض",
+     "titleEn": "Prayer of the sick",
+     "subAr": "قاعدًا أو على جنب أو بالإيماء",
+     "subEn": "Sitting, lying on the side, or by gesture",
+     "fatwas": [
+      {
+       "id": 16822,
+       "url": "https://binbaz.org.sa/fatwas/16822/%D9%83%D9%8A%D9%81-%D9%8A%D8%B5%D9%84%D9%8A-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6"
+      },
+      {
+       "id": 7429,
+       "url": "https://binbaz.org.sa/fatwas/7429/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D8%AC%D8%B2-%D8%B9%D9%86-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D9%82%D8%B9%D9%88%D8%AF"
+      },
+      {
+       "id": 8961,
+       "url": "https://binbaz.org.sa/fatwas/8961/%D8%B5%D9%81%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6-%D8%A7%D9%84%D8%B0%D9%8A-%D9%84%D8%A7-%D9%8A%D8%B3%D8%AA%D8%B7%D9%8A%D8%B9-%D8%A7%D9%84%D8%B3%D8%AC%D9%88%D8%AF"
+      },
+      {
+       "id": 17758,
+       "url": "https://binbaz.org.sa/fatwas/17758/%D8%A7%D8%AC%D8%B1-%D9%85%D9%86-%D8%B5%D9%84%D9%89-%D8%AC%D8%A7%D9%84%D8%B3%D8%A7-%D9%84%D8%B9%D8%B0%D8%B1"
+      }
+     ]
+    },
+    {
+     "id": "tayammum",
+     "icon": "hand",
+     "titleAr": "التيمم",
+     "titleEn": "Tayammum (dry ablution)",
+     "subAr": "عند فقد الماء أو العجز عن استعماله",
+     "subEn": "When there is no water or it cannot be used",
+     "fatwas": [
+      {
+       "id": 15967,
+       "url": "https://binbaz.org.sa/fatwas/15967/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A%D9%85%D9%85"
+      },
+      {
+       "id": 6062,
+       "url": "https://binbaz.org.sa/fatwas/6062/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A%D9%85%D9%85-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D8%B9%D8%AC%D8%B2-%D9%81%D9%8A-%D8%A7%D8%B3%D8%AA%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%A7%D8%A1-%D9%84%D9%84%D9%88%D8%B6%D9%88%D8%A1"
+      },
+      {
+       "id": 12840,
+       "url": "https://binbaz.org.sa/fatwas/12840/%D9%83%D9%8A%D9%81-%D9%8A%D8%B5%D9%84%D9%8A-%D9%81%D8%A7%D9%82%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%A1"
+      },
+      {
+       "id": 2958,
+       "url": "https://binbaz.org.sa/fatwas/2958/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%AA%D9%8A%D9%85%D9%85-%D9%84%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%84%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%A1-%D8%A7%D9%88-%D9%82%D9%84%D8%AA%D9%87"
+      }
+     ]
+    },
+    {
+     "id": "rain",
+     "icon": "rain",
+     "titleAr": "الجمع للمطر والمرض",
+     "titleEn": "Joining for rain and illness",
+     "subAr": "والجمع للحاجة",
+     "subEn": "And joining for need",
+     "fatwas": [
+      {
+       "id": 13134,
+       "url": "https://binbaz.org.sa/fatwas/13134/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%AA%D9%8A%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B7%D8%B1"
+      },
+      {
+       "id": 11585,
+       "url": "https://binbaz.org.sa/fatwas/11585/%D8%B6%D8%A7%D8%A8%D8%B7-%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B7%D8%B1"
+      },
+      {
+       "id": 3523,
+       "url": "https://binbaz.org.sa/fatwas/3523/%D8%A7%D8%AF%D9%84%D8%A9-%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6-%D9%84%D9%84%D8%B5%D9%84%D8%A7%D8%A9"
+      },
+      {
+       "id": 10979,
+       "url": "https://binbaz.org.sa/fatwas/10979/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%AA%D9%8A%D9%86-%D9%84%D8%B9%D8%B0%D8%B1"
+      }
+     ]
+    },
+    {
+     "id": "jabira",
+     "icon": "band",
+     "titleAr": "المسح على الجبيرة",
+     "titleEn": "Wiping over a splint",
+     "subAr": "الجبس واللصقات",
+     "subEn": "Casts and dressings",
+     "fatwas": [
+      {
+       "id": 1192,
+       "url": "https://binbaz.org.sa/fatwas/1192/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A7%D9%84%D8%B7%D9%87%D8%A7%D8%B1%D8%A9-%D9%84%D8%A7%D8%B5%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D9%89%D8%B1"
+      },
+      {
+       "id": 10259,
+       "url": "https://binbaz.org.sa/fatwas/10259/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%AD-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AC%D8%A8%D8%B3-%D9%88%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7-%D8%A7%D9%84%D8%B7%D9%87%D8%A7%D8%B1%D8%A9-%D9%81%D9%8A-%D8%B0%D9%84%D9%83"
+      },
+      {
+       "id": 8441,
+       "url": "https://binbaz.org.sa/fatwas/8441/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D9%88%D8%B6%D9%88%D8%A1-%D8%A7%D9%84%D9%85%D9%85%D9%86%D9%88%D8%B9-%D9%85%D9%86-%D8%A7%D8%B3%D8%AA%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%A7%D8%A1-%D9%88%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%AC%D8%A8%D9%8A%D8%B1%D8%A9"
+      }
+     ]
+    },
+    {
+     "id": "khawf",
+     "icon": "shield",
+     "titleAr": "صلاة الخوف",
+     "titleEn": "The fear prayer",
+     "subAr": "صفتها وأحكامها",
+     "subEn": "How it is prayed",
+     "fatwas": [
+      {
+       "id": 20801,
+       "url": "https://binbaz.org.sa/fatwas/20801/%D8%A8%D9%8A%D8%A7%D9%86-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D8%AE%D9%88%D9%81"
+      },
+      {
+       "id": 5446,
+       "url": "https://binbaz.org.sa/fatwas/5446/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8"
+      }
+     ]
+    },
+    {
+     "id": "excuses",
+     "icon": "drop",
+     "titleAr": "أصحاب الأعذار الدائمة",
+     "titleEn": "People with ongoing excuses",
+     "subAr": "السلس ونحوه",
+     "subEn": "Incontinence and similar",
+     "fatwas": [
+      {
+       "id": 10921,
+       "url": "https://binbaz.org.sa/fatwas/10921/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A8-%D8%A8%D8%B3%D9%84%D8%B3-%D8%A7%D9%84%D8%A8%D9%88%D9%84"
+      },
+      {
+       "id": 29999,
+       "url": "https://binbaz.org.sa/fatwas/29999/%D9%85%D8%A7-%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%B5%D9%84%D8%A7%D8%A9-%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%AF%D8%A7%D9%89%D9%85"
+      },
+      {
+       "id": 24757,
+       "url": "https://binbaz.org.sa/fatwas/24757/%D9%87%D9%84-%D9%8A%D8%AA%D8%B7%D9%87%D8%B1-%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B3%D9%84%D8%B3-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AD%D8%A7%D8%B6%D8%A9-%D9%84%D9%83%D9%84-%D9%88%D9%82%D8%AA"
+      },
+      {
+       "id": 2455,
+       "url": "https://binbaz.org.sa/fatwas/2455/%D9%85%D8%A7-%D9%8A%D8%B9%D9%85%D9%84-%D9%85%D9%86-%D8%A7%D8%A8%D8%AA%D9%84%D9%8A-%D8%A8%D8%B3%D9%84%D8%B3-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D9%8A%D8%AD"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fasting",
+   "icon": "moon",
+   "titleAr": "رخص الصيام",
+   "titleEn": "Fasting concessions",
+   "subAr": "من يباح لهم الفطر",
+   "subEn": "Who may break the fast",
+   "topics": [
+    {
+     "id": "fast-sick",
+     "icon": "bed",
+     "titleAr": "المريض",
+     "titleEn": "The sick",
+     "subAr": "الفطر والقضاء أو الإطعام",
+     "subEn": "Breaking the fast, making it up or feeding",
+     "fatwas": [
+      {
+       "id": 11459,
+       "url": "https://binbaz.org.sa/fatwas/11459/%D8%A7%D9%84%D9%85%D8%B1%D8%B6-%D8%B9%D8%B0%D8%B1-%D8%B4%D8%B1%D8%B9%D9%8A-%D9%84%D9%84%D8%A7%D9%81%D8%B7%D8%A7%D8%B1"
+      },
+      {
+       "id": 11470,
+       "url": "https://binbaz.org.sa/fatwas/11470/%D8%A7%D9%84%D9%81%D8%B1%D9%82-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D8%B1%D8%B6-%D8%A7%D9%84%D8%B0%D9%8A-%D9%8A%D8%B1%D8%AC%D9%89-%D8%A8%D8%B1%D9%88%D9%87-%D9%88%D8%A7%D9%84%D8%B0%D9%8A-%D9%84%D8%A7-%D9%8A%D8%B1%D8%AC%D9%89-%D8%A8%D8%B1%D9%88%D9%87"
+      },
+      {
+       "id": 4457,
+       "url": "https://binbaz.org.sa/fatwas/4457/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6-%D8%A7%D9%84%D8%B0%D9%8A-%D9%84%D8%A7-%D9%8A%D8%B1%D8%AC%D9%89-%D8%A8%D8%B1%D9%88%D9%87-%D9%88%D9%84%D8%A7-%D9%8A%D8%B3%D8%AA%D8%B7%D9%8A%D8%B9-%D8%A7%D9%84%D8%B5%D9%88%D9%85"
+      }
+     ]
+    },
+    {
+     "id": "fast-travel",
+     "icon": "plane",
+     "titleAr": "المسافر",
+     "titleEn": "The traveller",
+     "subAr": "الفطر في السفر والقضاء",
+     "subEn": "Breaking the fast on a journey",
+     "fatwas": [
+      {
+       "id": 11647,
+       "url": "https://binbaz.org.sa/fatwas/11647/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%81%D8%B7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%85%D8%B9-%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D9%85%D8%B4%D9%82%D8%A9"
+      },
+      {
+       "id": 11657,
+       "url": "https://binbaz.org.sa/fatwas/11657/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%81%D8%B7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D8%A8%D9%88%D8%B3%D8%A7%D9%89%D9%84-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%AD%D8%A9"
+      },
+      {
+       "id": 22828,
+       "url": "https://binbaz.org.sa/fatwas/22828/%D9%87%D9%84-%D8%A7%D9%84%D8%A7%D9%81%D8%B6%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D9%81%D8%B7%D8%B1-%D8%A7%D9%85-%D8%A7%D9%84%D8%B5%D9%88%D9%85"
+      }
+     ]
+    },
+    {
+     "id": "pregnant",
+     "icon": "drop",
+     "titleAr": "الحامل والمرضع",
+     "titleEn": "Pregnant and nursing women",
+     "subAr": "الفطر والقضاء",
+     "subEn": "Breaking the fast and making it up",
+     "fatwas": [
+      {
+       "id": 18389,
+       "url": "https://binbaz.org.sa/fatwas/18389/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%AD%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D8%B9-%D8%A7%D8%B0%D8%A7-%D8%A7%D9%81%D8%B7%D8%B1%D8%AA%D8%A7-%D9%81%D9%8A-%D8%B1%D9%85%D8%B6%D8%A7%D9%86"
+      },
+      {
+       "id": 11494,
+       "url": "https://binbaz.org.sa/fatwas/11494/%D8%A7%D9%84%D8%AD%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D8%B9-%D9%84%D9%87%D9%85%D8%A7-%D8%A7%D9%84%D9%81%D8%B7%D8%B1-%D8%A7%D8%B0%D8%A7-%D8%B4%D9%82-%D8%B9%D9%84%D9%8A%D9%87%D9%85%D8%A7-%D8%A7%D9%84%D8%B5%D9%88%D9%85-%D9%88%D8%AA%D9%82%D8%B6%D9%8A%D8%A7%D9%86"
+      },
+      {
+       "id": 11498,
+       "url": "https://binbaz.org.sa/fatwas/11498/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%81%D8%B7%D8%B1-%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%A9-%D8%A7%D9%84%D8%AD%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D8%B9"
+      }
+     ]
+    },
+    {
+     "id": "elderly",
+     "icon": "hand",
+     "titleAr": "الكبير العاجز",
+     "titleEn": "The elderly who cannot fast",
+     "subAr": "الإطعام بدل الصيام",
+     "subEn": "Feeding instead of fasting",
+     "fatwas": [
+      {
+       "id": 16962,
+       "url": "https://binbaz.org.sa/fatwas/16962/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6"
+      },
+      {
+       "id": 18380,
+       "url": "https://binbaz.org.sa/fatwas/18380/%D8%AD%D9%83%D9%85-%D9%85%D9%86-%D8%B9%D8%AC%D8%B2-%D8%B9%D9%86-%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%85-%D9%84%D9%83%D8%A8%D8%B1-%D8%B3%D9%86%D9%87-%D9%88%D9%84%D8%A7-%D9%8A%D8%B3%D8%AA%D8%B7%D9%8A%D8%B9-%D8%A7%D9%84%D8%A7%D8%B7%D8%B9%D8%A7%D9%85-%D9%84%D9%81%D9%82%D8%B1%D9%87"
+      },
+      {
+       "id": 11389,
+       "url": "https://binbaz.org.sa/fatwas/11389/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2-%D8%A7%D8%B0%D8%A7-%D9%83%D8%A7%D9%86%D8%A7-%D9%84%D8%A7-%D9%8A%D8%B3%D8%AA%D8%B7%D9%8A%D8%B9%D8%A7%D9%86-%D8%A7%D9%84%D8%B5%D9%88%D9%85"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "icon": "book",
+   "titleAr": "الرخصة وقواعدها",
+   "titleEn": "Concessions and their basis",
+   "subAr": "الأخذ بالرخص وأدلته",
+   "subEn": "Taking concessions and their evidence",
+   "topics": [
+    {
+     "id": "taking",
+     "icon": "star",
+     "titleAr": "الأخذ برخص الله",
+     "titleEn": "Taking Allah's concessions",
+     "subAr": "«إن الله يحب أن تؤتى رخصه»",
+     "subEn": "\"Allah loves that His concessions be taken\"",
+     "fatwas": [
+      {
+       "id": 13133,
+       "url": "https://binbaz.org.sa/fatwas/13133/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D8%B5-%D8%A8%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%85%D8%B9-%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D9%85%D8%B4%D9%82%D8%A9"
+      },
+      {
+       "id": 11677,
+       "url": "https://binbaz.org.sa/fatwas/11677/%D8%A7%D9%8A%D9%87%D9%85%D8%A7-%D8%A7%D9%81%D8%B6%D9%84-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D9%81%D8%B1-%D8%A7%D9%84%D9%81%D8%B7%D8%B1-%D8%A7%D9%85-%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%85"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

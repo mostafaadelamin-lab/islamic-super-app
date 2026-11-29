@@ -1285,6 +1285,19 @@
   "@carRadio": {
     "description": "shared key \"car.radio\""
   },
+  "carRukhasFatwas": "{count} audio fatwas",
+  "@carRukhasFatwas": {
+    "description": "shared key \"car.rukhasFatwas\"",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "carRukhasSub": "Fatwas in Sheikh Ibn Baz's voice",
+  "@carRukhasSub": {
+    "description": "shared key \"car.rukhasSub\""
+  },
   "carSeriesCount": "{n} series",
   "@carSeriesCount": {
     "description": "shared key \"car.seriesCount\"",
@@ -3606,6 +3619,10 @@
   "@morePodcastSub": {
     "description": "shared key \"more.podcastSub\""
   },
+  "moreRukhasSub": "Travel, prayer and fasting",
+  "@moreRukhasSub": {
+    "description": "shared key \"more.rukhasSub\""
+  },
   "moreSharawiSub": "Quran tafsir, the Prophet's biography, prophets' stories",
   "@moreSharawiSub": {
     "description": "shared key \"more.sharawiSub\""
@@ -5503,6 +5520,72 @@
       }
     }
   },
+  "rukhasAnswer": "Answer",
+  "@rukhasAnswer": {
+    "description": "shared key \"rukhas.answer\""
+  },
+  "rukhasIntroBody": "Fatwas of Sheikh Ibn Baz on taking concessions, quoted word for word from his official website.",
+  "@rukhasIntroBody": {
+    "description": "shared key \"rukhas.introBody\""
+  },
+  "rukhasIntroOpen": "Read the introduction",
+  "@rukhasIntroOpen": {
+    "description": "shared key \"rukhas.introOpen\""
+  },
+  "rukhasIntroTitle": "What is a concession?",
+  "@rukhasIntroTitle": {
+    "description": "shared key \"rukhas.introTitle\""
+  },
+  "rukhasListen": "Listen to the fatwa in the sheikh's voice",
+  "@rukhasListen": {
+    "description": "shared key \"rukhas.listen\""
+  },
+  "rukhasNext": "Next: {title}",
+  "@rukhasNext": {
+    "description": "shared key \"rukhas.next\"",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "rukhasQuestion": "Question",
+  "@rukhasQuestion": {
+    "description": "shared key \"rukhas.question\""
+  },
+  "rukhasRecent": "Read last",
+  "@rukhasRecent": {
+    "description": "shared key \"rukhas.recent\""
+  },
+  "rukhasShare": "Share",
+  "@rukhasShare": {
+    "description": "shared key \"rukhas.share\""
+  },
+  "rukhasSource": "Source",
+  "@rukhasSource": {
+    "description": "shared key \"rukhas.source\""
+  },
+  "rukhasSourceName": "Ibn Baz fatwas",
+  "@rukhasSourceName": {
+    "description": "shared key \"rukhas.sourceName\""
+  },
+  "rukhasTitle": "Religious concessions",
+  "@rukhasTitle": {
+    "description": "shared key \"rukhas.title\""
+  },
+  "rukhasTopicsCount": "{count} topics",
+  "@rukhasTopicsCount": {
+    "description": "shared key \"rukhas.topicsCount\"",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "rukhasVerbatim": "The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).",
+  "@rukhasVerbatim": {
+    "description": "shared key \"rukhas.verbatim\""
+  },
   "ruqyahAyah": "{surah}: ayah {n}",
   "@ruqyahAyah": {
     "description": "shared key \"ruqyah.ayah\"",
@@ -6866,6 +6949,50 @@
   "@videosSearchNote": {
     "description": "shared key \"videos.searchNote\""
   },
+  "widgetAllTimes": "All times",
+  "@widgetAllTimes": {
+    "description": "shared key \"widget.allTimes\""
+  },
+  "widgetAyah": "Ayah",
+  "@widgetAyah": {
+    "description": "shared key \"widget.ayah\""
+  },
+  "widgetAyahBookmarks": "Ayah widget: my bookmarks",
+  "@widgetAyahBookmarks": {
+    "description": "shared key \"widget.ayahBookmarks\""
+  },
+  "widgetAyahBookmarksHint": "Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.",
+  "@widgetAyahBookmarksHint": {
+    "description": "shared key \"widget.ayahBookmarksHint\""
+  },
+  "widgetDhikr": "Dhikr",
+  "@widgetDhikr": {
+    "description": "shared key \"widget.dhikr\""
+  },
+  "widgetHijri": "Hijri date",
+  "@widgetHijri": {
+    "description": "shared key \"widget.hijri\""
+  },
+  "widgetMushaf": "Mushaf & khatma",
+  "@widgetMushaf": {
+    "description": "shared key \"widget.mushaf\""
+  },
+  "widgetSeasons": "Ramadan & Eid",
+  "@widgetSeasons": {
+    "description": "shared key \"widget.seasons\""
+  },
+  "widgetTimeDhikr": "Dhikr of the time",
+  "@widgetTimeDhikr": {
+    "description": "shared key \"widget.timeDhikr\""
+  },
+  "widgetsMoreBody": "Add them from the home screen's widget list, or with these buttons.",
+  "@widgetsMoreBody": {
+    "description": "shared key \"widgets.moreBody\""
+  },
+  "widgetsMoreTitle": "More widgets",
+  "@widgetsMoreTitle": {
+    "description": "shared key \"widgets.moreTitle\""
+  },
   "worshipFasted": "Fasting days: {n}",
   "@worshipFasted": {
     "description": "shared key \"worship.fasted\"",
@@ -7368,49 +7495,5 @@
   "zakatYearPassed": "A full Hijri year has passed since my wealth reached the nisab",
   "@zakatYearPassed": {
     "description": "shared key \"zakat.yearPassed\""
-  },
-  "widgetsMoreTitle": "More widgets",
-  "@widgetsMoreTitle": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetsMoreBody": "Add them from the home screen's widget list, or with these buttons.",
-  "@widgetsMoreBody": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetHijri": "Hijri date",
-  "@widgetHijri": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAyah": "Ayah",
-  "@widgetAyah": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetDhikr": "Dhikr",
-  "@widgetDhikr": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetMushaf": "Mushaf & khatma",
-  "@widgetMushaf": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetSeasons": "Ramadan & Eid",
-  "@widgetSeasons": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetTimeDhikr": "Dhikr of the time",
-  "@widgetTimeDhikr": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAllTimes": "All times",
-  "@widgetAllTimes": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAyahBookmarks": "Ayah widget: my bookmarks",
-  "@widgetAyahBookmarks": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAyahBookmarksHint": "Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.",
-  "@widgetAyahBookmarksHint": {
-    "description": "home-screen widgets 2026-11-29"
   }
 }

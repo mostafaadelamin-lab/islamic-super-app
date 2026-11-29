@@ -31,6 +31,7 @@ PAIRS=(
   "content/pilgrimage/dist/hajj-scenes.v1.json:assets/content/hajj-scenes.v1.json"
   "content/pilgrimage/scene-roles.v1.json:assets/content/scene-roles.v1.json"
   "content/zakat/dar-alifta.v1.json:assets/content/zakat.v1.json"
+  "content/rukhas/dist/rukhas.v1.json:assets/content/rukhas.v1.json"
   "packages/shared-schemas/app-links.json:assets/schemas/app-links.json"
   "content/tafsir/dist/muyassar.v1.json:assets/content/tafsir-muyassar.v1.json"
   "content/word-meanings/dist/siraj.v1.json:assets/content/word-meanings-siraj.v1.json"

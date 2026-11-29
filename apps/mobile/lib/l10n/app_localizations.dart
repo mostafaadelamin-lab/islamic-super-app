@@ -1706,6 +1706,18 @@ abstract class AppLocalizations {
   /// **'Radio'**
   String get carRadio;
 
+  /// shared key "car.rukhasFatwas"
+  ///
+  /// In en, this message translates to:
+  /// **'{count} audio fatwas'**
+  String carRukhasFatwas(String count);
+
+  /// shared key "car.rukhasSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Fatwas in Sheikh Ibn Baz\'s voice'**
+  String get carRukhasSub;
+
   /// shared key "car.seriesCount"
   ///
   /// In en, this message translates to:
@@ -4388,6 +4400,12 @@ abstract class AppLocalizations {
   /// **'Selected Islamic audio shows'**
   String get morePodcastSub;
 
+  /// shared key "more.rukhasSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Travel, prayer and fasting'**
+  String get moreRukhasSub;
+
   /// shared key "more.sharawiSub"
   ///
   /// In en, this message translates to:
@@ -6728,6 +6746,90 @@ abstract class AppLocalizations {
   /// **'Mistake in: {page}'**
   String reportTitle(String page);
 
+  /// shared key "rukhas.answer"
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get rukhasAnswer;
+
+  /// shared key "rukhas.introBody"
+  ///
+  /// In en, this message translates to:
+  /// **'Fatwas of Sheikh Ibn Baz on taking concessions, quoted word for word from his official website.'**
+  String get rukhasIntroBody;
+
+  /// shared key "rukhas.introOpen"
+  ///
+  /// In en, this message translates to:
+  /// **'Read the introduction'**
+  String get rukhasIntroOpen;
+
+  /// shared key "rukhas.introTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'What is a concession?'**
+  String get rukhasIntroTitle;
+
+  /// shared key "rukhas.listen"
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the fatwa in the sheikh\'s voice'**
+  String get rukhasListen;
+
+  /// shared key "rukhas.next"
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String rukhasNext(String title);
+
+  /// shared key "rukhas.question"
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get rukhasQuestion;
+
+  /// shared key "rukhas.recent"
+  ///
+  /// In en, this message translates to:
+  /// **'Read last'**
+  String get rukhasRecent;
+
+  /// shared key "rukhas.share"
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get rukhasShare;
+
+  /// shared key "rukhas.source"
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get rukhasSource;
+
+  /// shared key "rukhas.sourceName"
+  ///
+  /// In en, this message translates to:
+  /// **'Ibn Baz fatwas'**
+  String get rukhasSourceName;
+
+  /// shared key "rukhas.title"
+  ///
+  /// In en, this message translates to:
+  /// **'Religious concessions'**
+  String get rukhasTitle;
+
+  /// shared key "rukhas.topicsCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{count} topics'**
+  String rukhasTopicsCount(String count);
+
+  /// shared key "rukhas.verbatim"
+  ///
+  /// In en, this message translates to:
+  /// **'The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).'**
+  String get rukhasVerbatim;
+
   /// shared key "ruqyah.ayah"
   ///
   /// In en, this message translates to:
@@ -8432,6 +8534,72 @@ abstract class AppLocalizations {
   /// **'Search shows Islamic videos only (recitations, lessons, admonitions), trusted channels first. Tap a video to play it, or long-press to open it in YouTube.'**
   String get videosSearchNote;
 
+  /// shared key "widget.allTimes"
+  ///
+  /// In en, this message translates to:
+  /// **'All times'**
+  String get widgetAllTimes;
+
+  /// shared key "widget.ayah"
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah'**
+  String get widgetAyah;
+
+  /// shared key "widget.ayahBookmarks"
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah widget: my bookmarks'**
+  String get widgetAyahBookmarks;
+
+  /// shared key "widget.ayahBookmarksHint"
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.'**
+  String get widgetAyahBookmarksHint;
+
+  /// shared key "widget.dhikr"
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr'**
+  String get widgetDhikr;
+
+  /// shared key "widget.hijri"
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri date'**
+  String get widgetHijri;
+
+  /// shared key "widget.mushaf"
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf & khatma'**
+  String get widgetMushaf;
+
+  /// shared key "widget.seasons"
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan & Eid'**
+  String get widgetSeasons;
+
+  /// shared key "widget.timeDhikr"
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr of the time'**
+  String get widgetTimeDhikr;
+
+  /// shared key "widgets.moreBody"
+  ///
+  /// In en, this message translates to:
+  /// **'Add them from the home screen\'s widget list, or with these buttons.'**
+  String get widgetsMoreBody;
+
+  /// shared key "widgets.moreTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'More widgets'**
+  String get widgetsMoreTitle;
+
   /// shared key "worship.fasted"
   ///
   /// In en, this message translates to:
@@ -9013,72 +9181,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A full Hijri year has passed since my wealth reached the nisab'**
   String get zakatYearPassed;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'More widgets'**
-  String get widgetsMoreTitle;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Add them from the home screen\'s widget list, or with these buttons.'**
-  String get widgetsMoreBody;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Hijri date'**
-  String get widgetHijri;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Ayah'**
-  String get widgetAyah;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Dhikr'**
-  String get widgetDhikr;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Mushaf & khatma'**
-  String get widgetMushaf;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Ramadan & Eid'**
-  String get widgetSeasons;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Dhikr of the time'**
-  String get widgetTimeDhikr;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'All times'**
-  String get widgetAllTimes;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Ayah widget: my bookmarks'**
-  String get widgetAyahBookmarks;
-
-  /// home-screen widgets 2026-11-29
-  ///
-  /// In en, this message translates to:
-  /// **'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.'**
-  String get widgetAyahBookmarksHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

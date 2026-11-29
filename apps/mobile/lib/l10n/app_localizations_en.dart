@@ -909,6 +909,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get carRadio => 'Radio';
 
   @override
+  String carRukhasFatwas(String count) {
+    return '$count audio fatwas';
+  }
+
+  @override
+  String get carRukhasSub => 'Fatwas in Sheikh Ibn Baz\'s voice';
+
+  @override
   String carSeriesCount(String n) {
     return '$n series';
   }
@@ -2442,6 +2450,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get morePodcastSub => 'Selected Islamic audio shows';
 
   @override
+  String get moreRukhasSub => 'Travel, prayer and fasting';
+
+  @override
   String get moreSharawiSub => 'Quran tafsir, the Prophet\'s biography, prophets\' stories';
 
   @override
@@ -3743,6 +3754,54 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rukhasAnswer => 'Answer';
+
+  @override
+  String get rukhasIntroBody =>
+      'Fatwas of Sheikh Ibn Baz on taking concessions, quoted word for word from his official website.';
+
+  @override
+  String get rukhasIntroOpen => 'Read the introduction';
+
+  @override
+  String get rukhasIntroTitle => 'What is a concession?';
+
+  @override
+  String get rukhasListen => 'Listen to the fatwa in the sheikh\'s voice';
+
+  @override
+  String rukhasNext(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get rukhasQuestion => 'Question';
+
+  @override
+  String get rukhasRecent => 'Read last';
+
+  @override
+  String get rukhasShare => 'Share';
+
+  @override
+  String get rukhasSource => 'Source';
+
+  @override
+  String get rukhasSourceName => 'Ibn Baz fatwas';
+
+  @override
+  String get rukhasTitle => 'Religious concessions';
+
+  @override
+  String rukhasTopicsCount(String count) {
+    return '$count topics';
+  }
+
+  @override
+  String get rukhasVerbatim =>
+      'The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).';
+
+  @override
   String ruqyahAyah(String surah, String n) {
     return '$surah: ayah $n';
   }
@@ -4697,6 +4756,40 @@ class AppLocalizationsEn extends AppLocalizations {
       'Search shows Islamic videos only (recitations, lessons, admonitions), trusted channels first. Tap a video to play it, or long-press to open it in YouTube.';
 
   @override
+  String get widgetAllTimes => 'All times';
+
+  @override
+  String get widgetAyah => 'Ayah';
+
+  @override
+  String get widgetAyahBookmarks => 'Ayah widget: my bookmarks';
+
+  @override
+  String get widgetAyahBookmarksHint =>
+      'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.';
+
+  @override
+  String get widgetDhikr => 'Dhikr';
+
+  @override
+  String get widgetHijri => 'Hijri date';
+
+  @override
+  String get widgetMushaf => 'Mushaf & khatma';
+
+  @override
+  String get widgetSeasons => 'Ramadan & Eid';
+
+  @override
+  String get widgetTimeDhikr => 'Dhikr of the time';
+
+  @override
+  String get widgetsMoreBody => 'Add them from the home screen\'s widget list, or with these buttons.';
+
+  @override
+  String get widgetsMoreTitle => 'More widgets';
+
+  @override
   String worshipFasted(String n) {
     return 'Fasting days: $n';
   }
@@ -5029,38 +5122,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatYearPassed => 'A full Hijri year has passed since my wealth reached the nisab';
-
-  @override
-  String get widgetsMoreTitle => 'More widgets';
-
-  @override
-  String get widgetsMoreBody => 'Add them from the home screen\'s widget list, or with these buttons.';
-
-  @override
-  String get widgetHijri => 'Hijri date';
-
-  @override
-  String get widgetAyah => 'Ayah';
-
-  @override
-  String get widgetDhikr => 'Dhikr';
-
-  @override
-  String get widgetMushaf => 'Mushaf & khatma';
-
-  @override
-  String get widgetSeasons => 'Ramadan & Eid';
-
-  @override
-  String get widgetTimeDhikr => 'Dhikr of the time';
-
-  @override
-  String get widgetAllTimes => 'All times';
-
-  @override
-  String get widgetAyahBookmarks => 'Ayah widget: my bookmarks';
-
-  @override
-  String get widgetAyahBookmarksHint =>
-      'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.';
 }

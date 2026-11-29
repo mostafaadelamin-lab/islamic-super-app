@@ -17,6 +17,7 @@ import 'hajj_hub_screen.dart';
 import 'kids_screen.dart';
 import 'library_screen.dart';
 import 'nasheeds_screen.dart';
+import 'rukhas_screen.dart';
 import 'prayer_calendar_screen.dart';
 import 'prayer_model.dart';
 import 'qibla_screen.dart';
@@ -161,6 +162,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   a: _WideTile('library', RIcons.reciter, l.homeBigLibrary, () => _push(const LibraryScreen())),
                   b: _WideTile('nasheeds', RIcons.playlist, l.homeBigNasheeds, () => _push(const NasheedsScreen())),
                 ),
+                const SizedBox(height: DesignTokens.spaceSm),
+                // Owner 2026-11-29: «الرخص الشرعية» as its own tile on the home screen too.
+                _WideRow(a: _WideTile('rukhas', RIcons.plane, l.rukhasTitle, () => _push(const RukhasScreen()))),
                 const SizedBox(height: DesignTokens.spaceMd),
                 const QuranRadioCard(),
                 const SizedBox(height: DesignTokens.spaceMd),

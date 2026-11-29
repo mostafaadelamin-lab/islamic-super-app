@@ -905,6 +905,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get carRadio => 'الإذاعة';
 
   @override
+  String carRukhasFatwas(String count) {
+    return '$count فتاوى صوتية';
+  }
+
+  @override
+  String get carRukhasSub => 'فتاوى بصوت الشيخ ابن باز';
+
+  @override
   String carSeriesCount(String n) {
     return '$n سلسلة';
   }
@@ -2428,6 +2436,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get morePodcastSub => 'برامج صوتية دينية مختارة';
 
   @override
+  String get moreRukhasSub => 'رخص السفر والصلاة والصيام';
+
+  @override
   String get moreSharawiSub => 'تفسير القرآن، السيرة النبوية، قصص الأنبياء';
 
   @override
@@ -3724,6 +3735,53 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get rukhasAnswer => 'الجواب';
+
+  @override
+  String get rukhasIntroBody => 'فتاوى سماحة الشيخ ابن باز رحمه الله في الأخذ بالرخص، منقولة بنصها من موقعه الرسمي.';
+
+  @override
+  String get rukhasIntroOpen => 'اقرأ المقدمة';
+
+  @override
+  String get rukhasIntroTitle => 'ما هي الرخصة؟';
+
+  @override
+  String get rukhasListen => 'استمع للفتوى بصوت الشيخ';
+
+  @override
+  String rukhasNext(String title) {
+    return 'التالي: $title';
+  }
+
+  @override
+  String get rukhasQuestion => 'السؤال';
+
+  @override
+  String get rukhasRecent => 'آخر ما قرأت';
+
+  @override
+  String get rukhasShare => 'مشاركة';
+
+  @override
+  String get rukhasSource => 'المصدر';
+
+  @override
+  String get rukhasSourceName => 'فتاوى ابن باز';
+
+  @override
+  String get rukhasTitle => 'الرُّخَص الشرعية';
+
+  @override
+  String rukhasTopicsCount(String count) {
+    return '$count موضوعات';
+  }
+
+  @override
+  String get rukhasVerbatim =>
+      'نصوص الفتاوى منقولة حرفيًّا من الموقع الرسمي لسماحة الشيخ عبد العزيز بن باز رحمه الله (binbaz.org.sa).';
+
+  @override
   String ruqyahAyah(String surah, String n) {
     return '$surah: الآية $n';
   }
@@ -4670,6 +4728,39 @@ class AppLocalizationsAr extends AppLocalizations {
       'نتائج البحث فيديوهات إسلامية فقط (تلاوات ودروس ومواعظ)، والقنوات الموثوقة أولًا. اضغط على الفيديو لتشغيله، أو اضغط مطولًا لفتحه في يوتيوب.';
 
   @override
+  String get widgetAllTimes => 'المواقيت كاملة';
+
+  @override
+  String get widgetAyah => 'آية';
+
+  @override
+  String get widgetAyahBookmarks => 'آية الويدجت من علاماتي';
+
+  @override
+  String get widgetAyahBookmarksHint => 'بدل الآيات المختارة، تتغير كل ساعة بين الآيات اللي عليها علامة في المصحف.';
+
+  @override
+  String get widgetDhikr => 'ذِكر';
+
+  @override
+  String get widgetHijri => 'التاريخ الهجري';
+
+  @override
+  String get widgetMushaf => 'المصحف والختمة';
+
+  @override
+  String get widgetSeasons => 'رمضان والعيد';
+
+  @override
+  String get widgetTimeDhikr => 'ذِكر الوقت';
+
+  @override
+  String get widgetsMoreBody => 'ضيفها من قائمة الويدجت في الشاشة الرئيسية، أو من الأزرار دي.';
+
+  @override
+  String get widgetsMoreTitle => 'ويدجت أخرى';
+
+  @override
   String worshipFasted(String n) {
     return 'أيام صيام: $n';
   }
@@ -5001,37 +5092,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatYearPassed => 'مرّ عام هجري كامل منذ بلغ مالي النصاب';
-
-  @override
-  String get widgetsMoreTitle => 'ويدجت أخرى';
-
-  @override
-  String get widgetsMoreBody => 'ضيفها من قائمة الويدجت في الشاشة الرئيسية، أو من الأزرار دي.';
-
-  @override
-  String get widgetHijri => 'التاريخ الهجري';
-
-  @override
-  String get widgetAyah => 'آية';
-
-  @override
-  String get widgetDhikr => 'ذِكر';
-
-  @override
-  String get widgetMushaf => 'المصحف والختمة';
-
-  @override
-  String get widgetSeasons => 'رمضان والعيد';
-
-  @override
-  String get widgetTimeDhikr => 'ذِكر الوقت';
-
-  @override
-  String get widgetAllTimes => 'المواقيت كاملة';
-
-  @override
-  String get widgetAyahBookmarks => 'آية الويدجت من علاماتي';
-
-  @override
-  String get widgetAyahBookmarksHint => 'بدل الآيات المختارة، تتغير كل ساعة بين الآيات اللي عليها علامة في المصحف.';
 }

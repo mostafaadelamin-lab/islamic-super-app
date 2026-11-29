@@ -1,5 +1,14 @@
 # Changelog
 
+## «الرُّخَص الشرعية»: travel, prayer and fasting concessions from Sheikh Ibn Baz — 2026-11-29
+Owner 2026-11-29: «محتاج جزء خاص بالرخص السفر و رخص الصلاه…», approved the outline and the mockups (_sync/rukhas-mockup), «و اعمله فى العربيه ايضا», then «ممتاز نفذه».
+### Phone apps (Android + iPhone), website and car
+- New section «الرُّخَص الشرعية»: an intro card («ما هي الرخصة؟» = Ibn Baz's fatwas on taking concessions), then السفر (القصر، الجمع، المسافة ومدة الإقامة، المسح على الخفين، الفطر في السفر، النافلة على الراحلة، الجمعة للمسافر)، الصلاة (صلاة المريض، التيمم، الجمع للمطر والمرض، الجبيرة، صلاة الخوف، أصحاب الأعذار) and الصيام (المريض، المسافر، الحامل والمرضع، الكبير والفدية), and «آخر ما قرأت».
+- 60 fatwas of Sheikh Abdulaziz Ibn Baz copied word for word from binbaz.org.sa (question, answer, footnotes; Quran in the primary colour, hadith in the secondary colour); 42 with the sheikh's own recording (files.zadapps.info, play or download). Each fatwa: share, and «المصدر» opens its page on the site. Only the grouping and topic titles are ours. Built by `tools/rukhas_build.py` from `content/rukhas/rukhas.src.json` (`--fetch` re-reads the site, `--check` fails on a stale copy).
+- App: in «المزيد» and a full-width card on the home screen. Website: /rukhas (in the library menu) and one page per topic with the section's topics on the side.
+- Car (Android Auto + CarPlay): «الرُّخَص الشرعية» → section → topic → the fatwas in the sheikh's voice, played one after another. Topics with no recording are not shown in the car. No moving text in the car: the recordings have no timings.
+- Sources page and privacy policy list binbaz.org.sa and files.zadapps.info.
+
 ## [1.2.28] — «فيديوهات»: new page layout, readable player tabs, Makkah live plays — 2026-11-28
 Owner 2026-11-28 (phone screenshots): in the video player the unselected tabs were blank white pills (white text on white), and the Makkah live stream said "This video is unavailable".
 ### Phone apps (Android + iPhone) and website

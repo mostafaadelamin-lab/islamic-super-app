@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'asma_screen.dart';
 import 'radio_screen.dart';
+import 'rukhas_screen.dart';
 import 'hadith_screen.dart';
 import 'hajj_hub_screen.dart';
 import 'khatma_screen.dart';
@@ -48,6 +49,8 @@ class MoreScreen extends StatelessWidget {
               children: [
                 tile('tafsir', RIcons.quran, l.tafsirLibTitle, () => const TafsirLibraryScreen()),
                 tile('hadith', RIcons.openBook, l.hadithTitle, () => const HadithScreen()),
+                // Owner 2026-11-29: «الرخص الشرعية» (travel, prayer and fasting concessions) after the hadith.
+                tile('rukhas', RIcons.plane, l.rukhasTitle, () => const RukhasScreen(), sub: l.moreRukhasSub),
                 tile('sharawi', RIcons.book, l.sharawiSection, () => const SharawiScreen(), sub: l.moreSharawiSub),
                 // Owner (2026-11-27): «بودكاست» between al-Sha'rawi's library and the nearby mosques.
                 tile(

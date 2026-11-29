@@ -53,6 +53,15 @@ class SettingsController extends ChangeNotifier {
   }
 
   /// Reels reviewer mode: also show reels that have not been religiously reviewed yet.
+  /// «الرخص الشرعية»: the topics read last, newest first (at most [rukhasRecentMax]).
+  static const rukhasRecentMax = 3;
+  List<String> get rukhasRecent => _prefs.getStringList('rukhas.recent') ?? const [];
+  Future<void> addRukhasRecent(String topicId) async {
+    final list = [topicId, ...rukhasRecent.where((x) => x != topicId)].take(rukhasRecentMax).toList();
+    await _prefs.setStringList('rukhas.recent', list);
+    notifyListeners();
+  }
+
   bool get reelsReviewer => _prefs.getBool('reelsReviewer') ?? false;
   Future<void> setReelsReviewer(bool v) async {
     await _prefs.setBool('reelsReviewer', v);

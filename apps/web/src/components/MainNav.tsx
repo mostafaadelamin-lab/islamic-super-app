@@ -25,6 +25,7 @@ export const NAV_ITEMS: readonly { path: string; key: string; icon: IconName; al
       "stories",
       "sharawi",
       "podcast",
+      "rukhas",
       "lessons",
       "tafsir",
       "kids",
