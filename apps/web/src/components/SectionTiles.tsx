@@ -25,6 +25,7 @@ export const SECTIONS: readonly Section[] = [
   { path: "mosques", title: "mosques.title", sub: "home.tile.mosquesSub", icon: "location" },
   { path: "tafsir", title: "tafsirLib.title", sub: "tafsirLib.tileSub", icon: "book" },
   { path: "hadith", title: "hadith.title", sub: "hadith.tileSub", icon: "book" },
+  { path: "rukhas", title: "rukhas.title", sub: "rukhas.tileSub", icon: "plane" },
   { path: "zakat", title: "zakat.title", sub: "zakat.tileSub", icon: "zakat" },
   { path: "hajj", title: "hajj.title", sub: "home.tile.hajjSub", icon: "kaaba" },
   { path: "kids", title: "kids.title", sub: "kids.tileSub", icon: "kids" },

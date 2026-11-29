@@ -20,6 +20,7 @@ import 'package:rattil/domain/kids.dart';
 import 'package:rattil/domain/lessons.dart';
 import 'package:rattil/domain/teacher_timings.dart';
 import 'package:rattil/domain/nasheeds.dart' show Munshid;
+import 'package:rattil/domain/rukhas.dart';
 import 'package:rattil/domain/radios.dart';
 import 'package:rattil/domain/sharawi.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -129,6 +130,7 @@ void main() {
       kids: () async => KidsContent.parse(File('assets/content/kids.v1.json').readAsStringSync()),
       teacher: (n) async => TeacherTimings.parse(File(TeacherTimings.assetFor(n)).readAsStringSync()),
       recitation: rec,
+      rukhas: () async => Rukhas.parse(File('assets/content/rukhas.v1.json').readAsStringSync()),
     );
   });
   tearDown(() => drive.dispose());
@@ -143,6 +145,7 @@ void main() {
       CarBrowser.sharawiId,
       CarBrowser.afhamId,
       '${CarBrowser.afhamId}/podcast',
+      CarBrowser.rukhasId,
       CarBrowser.kidsId,
       CarBrowser.nasheedsId,
     ]);
@@ -154,6 +157,7 @@ void main() {
       'مكتبة دروس الشيخ الشعراوي',
       'افهم دينك',
       'بودكاست',
+      'الرُّخَص الشرعية',
       'علّم طفلك',
       'الأناشيد',
     ]);
@@ -319,8 +323,8 @@ void main() {
     addTearDown(bridge.dispose);
     await pump();
     final root = (sent['items']!.single['items']! as List).cast<Map<Object?, Object?>>();
-    expect(root, hasLength(9));
-    expect(root.map((e) => e['browsable']), [false, false, true, true, true, true, true, true, true]);
+    expect(root, hasLength(10));
+    expect(root.map((e) => e['browsable']), [false, false, true, true, true, true, true, true, true, true]);
     expect(sent['textButton']!.last, {'title': 'نص الذكر', 'on': false});
 
     final radio = (await fromCar('children', CarBrowser.radioId))! as Map;
@@ -356,5 +360,26 @@ void main() {
     expect(drivePartTitle(parts, 0), endsWith(' …'));
     expect(drivePartTitle(parts, parts.length - 1), parts.last);
     expect(AdhkarSession.values, isNotEmpty);
+  });
+
+  test('«الرخص الشرعية»: sections → topics → only fatwas with the sheikh\'s recording; a pick plays the topic in order', () async {
+    final secs = await car.children(CarBrowser.rukhasId);
+    expect(secs.map((e) => e.title), containsAll(['رخص السفر', 'رخص الصلاة والطهارة', 'رخص الصيام']));
+    expect(secs.every((e) => e.playable == false), isTrue);
+    final travel = await car.children('${CarBrowser.rukhasId}/s/travel');
+    expect(travel.map((e) => e.title), contains('قصر الصلاة الرباعية'));
+    final qasr = await car.children('${CarBrowser.rukhasId}/t/qasr');
+    final r = Rukhas.parse(File('assets/content/rukhas.v1.json').readAsStringSync());
+    final withAudio = r.topic('qasr')!.withAudio;
+    expect(qasr.length, withAudio.length);
+    expect(qasr.every((e) => e.playable == true), isTrue);
+    // A topic whose fatwas have no recording is not listed in the car.
+    for (final t in travel) {
+      expect(await car.children(t.id), isNotEmpty, reason: t.id);
+    }
+    await car.play(qasr[1].id);
+    expect(narration.seriesId, CarBrowser.rukhasSeries);
+    expect(narration.episode?.url, withAudio[1].audio);
+    expect(narration.hasNext, withAudio.length > 2);
   });
 }

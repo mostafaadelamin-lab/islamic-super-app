@@ -1706,6 +1706,18 @@ abstract class AppLocalizations {
   /// **'Radio'**
   String get carRadio;
 
+  /// shared key "car.rukhasFatwas"
+  ///
+  /// In en, this message translates to:
+  /// **'{count} audio fatwas'**
+  String carRukhasFatwas(String count);
+
+  /// shared key "car.rukhasSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Fatwas in Sheikh Ibn Baz\'s voice'**
+  String get carRukhasSub;
+
   /// shared key "car.seriesCount"
   ///
   /// In en, this message translates to:
@@ -4388,6 +4400,12 @@ abstract class AppLocalizations {
   /// **'Selected Islamic audio shows'**
   String get morePodcastSub;
 
+  /// shared key "more.rukhasSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Travel, prayer and fasting'**
+  String get moreRukhasSub;
+
   /// shared key "more.sharawiSub"
   ///
   /// In en, this message translates to:
@@ -6727,6 +6745,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mistake in: {page}'**
   String reportTitle(String page);
+
+  /// shared key "rukhas.answer"
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get rukhasAnswer;
+
+  /// shared key "rukhas.introBody"
+  ///
+  /// In en, this message translates to:
+  /// **'Fatwas of Sheikh Ibn Baz on taking concessions, quoted word for word from his official website.'**
+  String get rukhasIntroBody;
+
+  /// shared key "rukhas.introOpen"
+  ///
+  /// In en, this message translates to:
+  /// **'Read the introduction'**
+  String get rukhasIntroOpen;
+
+  /// shared key "rukhas.introTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'What is a concession?'**
+  String get rukhasIntroTitle;
+
+  /// shared key "rukhas.listen"
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the fatwa in the sheikh\'s voice'**
+  String get rukhasListen;
+
+  /// shared key "rukhas.next"
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String rukhasNext(String title);
+
+  /// shared key "rukhas.question"
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get rukhasQuestion;
+
+  /// shared key "rukhas.recent"
+  ///
+  /// In en, this message translates to:
+  /// **'Read last'**
+  String get rukhasRecent;
+
+  /// shared key "rukhas.share"
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get rukhasShare;
+
+  /// shared key "rukhas.source"
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get rukhasSource;
+
+  /// shared key "rukhas.sourceName"
+  ///
+  /// In en, this message translates to:
+  /// **'Ibn Baz fatwas'**
+  String get rukhasSourceName;
+
+  /// shared key "rukhas.title"
+  ///
+  /// In en, this message translates to:
+  /// **'Religious concessions'**
+  String get rukhasTitle;
+
+  /// shared key "rukhas.topicsCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{count} topics'**
+  String rukhasTopicsCount(String count);
+
+  /// shared key "rukhas.verbatim"
+  ///
+  /// In en, this message translates to:
+  /// **'The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).'**
+  String get rukhasVerbatim;
 
   /// shared key "ruqyah.ayah"
   ///

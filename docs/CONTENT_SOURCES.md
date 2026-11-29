@@ -209,4 +209,10 @@ Shelf books (saaid id, title, author):
 | Kids «تعلّم التجويد» | YouTube playlist `PLvyGBbvV4C2vT1qzDTzj6IEigq9IQRcKr` («حكاية التجويد» cartoon, 30 episodes, FEDDA animation, way2allah watermark; re-uploaded by «حدائق الرحمن»; frames checked from YouTube thumbnails: a sheikh and a boy, letters as characters; the owner must listen-check for music); archive.org `Tou7fatAl-AtfalSaadAl-GhamediSaaidChabou` (Tuhfat al-Atfal read by Sheikh Saad al-Ghamdi, chapter files, `audio: true` = listen/download, no watch) | public uploads; rights with their publishers |
 | Left out | Dr Ayman Rushdi Suwaid (political controversy over his stance on the Syrian regime, Arabi21 / Step News 2019); Sheikh Othman al-Khamees (sectarian controversy); Badr al-Mishari (jailed; videos rule) | owner rule 2026-11-27 |
 
+## «الرُّخَص الشرعية» (2026-11-29, owner)
+
+| Content | Source | Licence / note |
+|---|---|---|
+| 60 fatwas of Sheikh Abdulaziz Ibn Baz on travel, prayer and fasting concessions (ids per topic in `content/rukhas/rukhas.src.json`) | https://binbaz.org.sa/fatwas/<id>/<slug> pages read on 2026-11-29 (`tools/rukhas_build.py --fetch`, raw copies in `content/rukhas/upstream/`). Fetch with the slug URL: the id-only URL can redirect to another fatwa, so the builder checks the canonical URL. Honorific glyphs of the site's Arabesque font turned into words (F049 سبحانه وتعالى, F055 عز وجل, F074 رضي الله عنه, F079 رضي الله عنهم) | public fatwas, quoted unchanged with the page link under each; recordings (42) streamed / downloaded from files.zadapps.info (owner rule 2026-11-12). Only the topic grouping and titles are ours |
+
 A full Arabic list for the owner is kept in `E:\Quaran-App-Project\reports\قائمة-مصادر-رتل-وصل-<date>.md/.docx`; update it with every new source.

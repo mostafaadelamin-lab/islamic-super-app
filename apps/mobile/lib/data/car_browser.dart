@@ -17,6 +17,7 @@ import '../domain/lessons.dart';
 import '../domain/mp3quran.dart';
 import '../domain/nasheeds.dart' show Munshid, Nasheed;
 import '../domain/radios.dart';
+import '../domain/rukhas.dart';
 import '../domain/sharawi.dart';
 import '../domain/stories.dart';
 import '../domain/teacher_timings.dart';
@@ -45,12 +46,14 @@ class CarBrowser implements MediaBrowser {
     Future<LessonCatalog> Function()? lessons,
     Future<KidsContent> Function()? kids,
     Future<TeacherTimings> Function(int surah)? teacher,
+    Future<Rukhas> Function()? rukhas,
   }) : _drive = DriveBrowser(drive, settings),
        _loadNasheeds = nasheeds ?? _assetNasheeds,
        _loadSharawi = sharawi ?? _assetSharawi,
        _loadLessons = lessons ?? _assetLessons,
        _loadKids = kids ?? _assetKids,
-       _loadTeacher = teacher ?? _assetTeacher;
+       _loadTeacher = teacher ?? _assetTeacher,
+       _loadRukhas = rukhas ?? _assetRukhas;
 
   final DriveModeController drive;
   final NarrationController narration;
@@ -68,6 +71,8 @@ class CarBrowser implements MediaBrowser {
   final Future<LessonCatalog> Function() _loadLessons;
   final Future<KidsContent> Function() _loadKids;
   final Future<TeacherTimings> Function(int surah) _loadTeacher;
+  final Future<Rukhas> Function() _loadRukhas;
+  Future<Rukhas>? _rukhas;
   Future<List<Munshid>>? _nasheeds;
   Future<SharawiTafsir>? _sharawi;
   Future<LessonCatalog>? _lessons;
@@ -80,6 +85,7 @@ class CarBrowser implements MediaBrowser {
 
   static Future<LessonCatalog> _assetLessons() async =>
       LessonCatalog.parse(await rootBundle.loadString('assets/content/lessons.v1.json'));
+  static Future<Rukhas> _assetRukhas() async => Rukhas.parse(await rootBundle.loadString(Rukhas.asset));
   static Future<KidsContent> _assetKids() async =>
       KidsContent.parse(await rootBundle.loadString('assets/content/kids.v1.json'));
   static Future<TeacherTimings> _assetTeacher(int surah) async =>
@@ -98,6 +104,10 @@ class CarBrowser implements MediaBrowser {
   /// The kids' series the car lists (audio; the YouTube-only series are left out), in the app's order.
   static const kidsSeries = ['kids-prophets', 'kids-rasoul', 'kids-ramadan', 'kids-tuhfa'];
   static const nasheedsId = 'car/nasheeds';
+
+  /// «الرخص الشرعية» (owner 2026-11-29): the fatwas that have Ibn Baz's own recording.
+  static const rukhasId = 'car/rk';
+  static const rukhasSeries = 'rukhas';
 
   /// Series ids the phone screens use (offline copies and saved places are kept per series).
   static const sharawiSeries = 'sharawi';
@@ -139,6 +149,7 @@ class CarBrowser implements MediaBrowser {
         _folder(sharawiId, l.sharawiSection, l.carSharawiSub, 'book.closed'),
         _folder(afhamId, l.lessonsTitle, l.carAfhamSub, 'building.columns'),
         _folder('$afhamId/$podcastTopicId', l.podcastTitle, l.carPodcastSub, 'mic'),
+        _folder(rukhasId, l.rukhasTitle, l.carRukhasSub, 'airplane'),
         _folder(kidsId, l.kidsTitle, l.carKidsSub, 'figure.and.child.holdinghands'),
         _folder(nasheedsId, l.carNasheeds, l.carNasheedsSub, 'music.note'),
       ];
@@ -267,6 +278,27 @@ class CarBrowser implements MediaBrowser {
           ),
       ];
     }
+    if (parentId == rukhasId) {
+      final r = await (_rukhas ??= _loadRukhas());
+      return [
+        for (final sec in r.sections)
+          if (_audioTopics(sec).isNotEmpty)
+            _folder('$rukhasId/s/${sec.id}', sec.title(_ar), sec.sub(_ar), 'book.closed'),
+      ];
+    }
+    if (parentId.startsWith('$rukhasId/s/')) {
+      final sec = (await (_rukhas ??= _loadRukhas())).section(parentId.substring('$rukhasId/s/'.length));
+      if (sec == null) return const [];
+      return [
+        for (final t in _audioTopics(sec))
+          _folder('$rukhasId/t/${t.id}', t.title(_ar), l.carRukhasFatwas(_n(t.withAudio.length)), 'text.bubble'),
+      ];
+    }
+    if (parentId.startsWith('$rukhasId/t/')) {
+      final t = (await (_rukhas ??= _loadRukhas())).topic(parentId.substring('$rukhasId/t/'.length));
+      if (t == null) return const [];
+      return [for (final f in t.withAudio) _item('$rukhasId/${t.id}/${f.id}', f.title, t.title(_ar), 'play.circle')];
+    }
     if (parentId == nasheedsId) {
       final all = await (_nasheeds ??= _loadNasheeds());
       return [
@@ -314,6 +346,13 @@ class CarBrowser implements MediaBrowser {
       clarity: s.clarity,
     );
   }
+
+  // ---- «الرخص الشرعية» ----
+
+  static List<RukhsaTopic> _audioTopics(RukhsaSection s) => [
+    for (final t in s.topics)
+      if (t.withAudio.isNotEmpty) t,
+  ];
 
   // ---- «علّم طفلك» ----
 
@@ -384,6 +423,12 @@ class CarBrowser implements MediaBrowser {
         final list = [for (final e in _kidsAudio(k, parts[3])) _kidsEpisode(e)];
         final e = list.where((x) => x.id == parts[4]).firstOrNull;
         if (e != null) await narration.playEpisode(parts[3], e, playlist: list);
+      case 'rk' when parts.length == 4:
+        final t = (await (_rukhas ??= _loadRukhas())).topic(parts[2]);
+        if (t == null) return;
+        final list = [for (final f in t.withAudio) rukhasEpisode(t, f)];
+        final e = list.where((x) => x.id == 'rukhas-${parts[3]}').firstOrNull;
+        if (e != null) await narration.playEpisode(rukhasSeries, e, playlist: list);
       case 'nasheeds' when parts.length == 4:
         final m = (await (_nasheeds ??= _loadNasheeds())).where((x) => x.id == int.parse(parts[2])).firstOrNull;
         if (m == null) return;
@@ -495,3 +540,12 @@ class CarBrowser implements MediaBrowser {
 /// A nasheed as the shared audio player plays it (same id as the nasheeds screen).
 Episode nasheedEpisode(Nasheed n) =>
     Episode(id: 'nasheed-${n.id}', titleAr: n.title, titleEn: n.title, url: n.url, status: ReviewStatus.approved);
+
+/// A fatwa's recording as the shared audio player plays it (same id on the phone and in the car).
+Episode rukhasEpisode(RukhsaTopic t, Fatwa f) => Episode(
+  id: 'rukhas-${f.id}',
+  titleAr: '${t.titleAr} · ${f.title}',
+  titleEn: '${t.titleEn} · ${f.title}',
+  url: f.audio!,
+  status: ReviewStatus.approved,
+);

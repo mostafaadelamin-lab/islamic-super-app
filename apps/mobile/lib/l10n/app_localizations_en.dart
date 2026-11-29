@@ -909,6 +909,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get carRadio => 'Radio';
 
   @override
+  String carRukhasFatwas(String count) {
+    return '$count audio fatwas';
+  }
+
+  @override
+  String get carRukhasSub => 'Fatwas in Sheikh Ibn Baz\'s voice';
+
+  @override
   String carSeriesCount(String n) {
     return '$n series';
   }
@@ -2442,6 +2450,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get morePodcastSub => 'Selected Islamic audio shows';
 
   @override
+  String get moreRukhasSub => 'Travel, prayer and fasting';
+
+  @override
   String get moreSharawiSub => 'Quran tafsir, the Prophet\'s biography, prophets\' stories';
 
   @override
@@ -3741,6 +3752,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportTitle(String page) {
     return 'Mistake in: $page';
   }
+
+  @override
+  String get rukhasAnswer => 'Answer';
+
+  @override
+  String get rukhasIntroBody =>
+      'Fatwas of Sheikh Ibn Baz on taking concessions, quoted word for word from his official website.';
+
+  @override
+  String get rukhasIntroOpen => 'Read the introduction';
+
+  @override
+  String get rukhasIntroTitle => 'What is a concession?';
+
+  @override
+  String get rukhasListen => 'Listen to the fatwa in the sheikh\'s voice';
+
+  @override
+  String rukhasNext(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get rukhasQuestion => 'Question';
+
+  @override
+  String get rukhasRecent => 'Read last';
+
+  @override
+  String get rukhasShare => 'Share';
+
+  @override
+  String get rukhasSource => 'Source';
+
+  @override
+  String get rukhasSourceName => 'Ibn Baz fatwas';
+
+  @override
+  String get rukhasTitle => 'Religious concessions';
+
+  @override
+  String rukhasTopicsCount(String count) {
+    return '$count topics';
+  }
+
+  @override
+  String get rukhasVerbatim =>
+      'The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).';
 
   @override
   String ruqyahAyah(String surah, String n) {

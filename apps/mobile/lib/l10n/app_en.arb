@@ -1285,6 +1285,19 @@
   "@carRadio": {
     "description": "shared key \"car.radio\""
   },
+  "carRukhasFatwas": "{count} audio fatwas",
+  "@carRukhasFatwas": {
+    "description": "shared key \"car.rukhasFatwas\"",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "carRukhasSub": "Fatwas in Sheikh Ibn Baz's voice",
+  "@carRukhasSub": {
+    "description": "shared key \"car.rukhasSub\""
+  },
   "carSeriesCount": "{n} series",
   "@carSeriesCount": {
     "description": "shared key \"car.seriesCount\"",
@@ -3606,6 +3619,10 @@
   "@morePodcastSub": {
     "description": "shared key \"more.podcastSub\""
   },
+  "moreRukhasSub": "Travel, prayer and fasting",
+  "@moreRukhasSub": {
+    "description": "shared key \"more.rukhasSub\""
+  },
   "moreSharawiSub": "Quran tafsir, the Prophet's biography, prophets' stories",
   "@moreSharawiSub": {
     "description": "shared key \"more.sharawiSub\""
@@ -5502,6 +5519,72 @@
         "type": "String"
       }
     }
+  },
+  "rukhasAnswer": "Answer",
+  "@rukhasAnswer": {
+    "description": "shared key \"rukhas.answer\""
+  },
+  "rukhasIntroBody": "Fatwas of Sheikh Ibn Baz on taking concessions, quoted word for word from his official website.",
+  "@rukhasIntroBody": {
+    "description": "shared key \"rukhas.introBody\""
+  },
+  "rukhasIntroOpen": "Read the introduction",
+  "@rukhasIntroOpen": {
+    "description": "shared key \"rukhas.introOpen\""
+  },
+  "rukhasIntroTitle": "What is a concession?",
+  "@rukhasIntroTitle": {
+    "description": "shared key \"rukhas.introTitle\""
+  },
+  "rukhasListen": "Listen to the fatwa in the sheikh's voice",
+  "@rukhasListen": {
+    "description": "shared key \"rukhas.listen\""
+  },
+  "rukhasNext": "Next: {title}",
+  "@rukhasNext": {
+    "description": "shared key \"rukhas.next\"",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "rukhasQuestion": "Question",
+  "@rukhasQuestion": {
+    "description": "shared key \"rukhas.question\""
+  },
+  "rukhasRecent": "Read last",
+  "@rukhasRecent": {
+    "description": "shared key \"rukhas.recent\""
+  },
+  "rukhasShare": "Share",
+  "@rukhasShare": {
+    "description": "shared key \"rukhas.share\""
+  },
+  "rukhasSource": "Source",
+  "@rukhasSource": {
+    "description": "shared key \"rukhas.source\""
+  },
+  "rukhasSourceName": "Ibn Baz fatwas",
+  "@rukhasSourceName": {
+    "description": "shared key \"rukhas.sourceName\""
+  },
+  "rukhasTitle": "Religious concessions",
+  "@rukhasTitle": {
+    "description": "shared key \"rukhas.title\""
+  },
+  "rukhasTopicsCount": "{count} topics",
+  "@rukhasTopicsCount": {
+    "description": "shared key \"rukhas.topicsCount\"",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "rukhasVerbatim": "The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).",
+  "@rukhasVerbatim": {
+    "description": "shared key \"rukhas.verbatim\""
   },
   "ruqyahAyah": "{surah}: ayah {n}",
   "@ruqyahAyah": {

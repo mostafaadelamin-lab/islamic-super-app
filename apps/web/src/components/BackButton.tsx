@@ -36,6 +36,7 @@ const HAS_PAGE: ReadonlySet<string> = new Set([
   "qibla",
   "quran",
   "reels",
+  "rukhas",
   "ruqyah",
   "search",
   "settings",
