@@ -82,6 +82,10 @@ void main() {
     // Under 13: only the kids section videos, and a button for the parent.
     expect(find.byKey(const Key('parentGate.kids')), findsOneWidget);
     expect(find.byKey(const Key('parentGate.kids.kids-prophets')), findsOneWidget);
+    // The kids' tajweed lessons too (owner 2026-11-29).
+    await tester.scrollUntilVisible(find.byKey(const Key('parentGate.kids.kids-tuhfa')), 200);
+    expect(find.byKey(const Key('parentGate.kids.kids-tajweed-cartoon')), findsOneWidget);
+    expect(find.byKey(const Key('parentGate.kids.kids-tuhfa')), findsOneWidget);
     expect(find.byKey(const Key('reels.search')), findsNothing);
     await tester.tap(find.byKey(const Key('parentGate.parent')));
     await tester.pumpAndSettle();
