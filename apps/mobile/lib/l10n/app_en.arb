@@ -1330,6 +1330,10 @@
   "@carRukhasSub": {
     "description": "shared key \"car.rukhasSub\""
   },
+  "carSahabaSub": "The Ten, famous Companions, seerah and prophets",
+  "@carSahabaSub": {
+    "description": "shared key \"car.sahabaSub\""
+  },
   "carSeriesCount": "{n} series",
   "@carSeriesCount": {
     "description": "shared key \"car.seriesCount\"",
@@ -2831,6 +2835,58 @@
   "khatmaTitle": "Quran khatma",
   "@khatmaTitle": {
     "description": "shared key \"khatma.title\""
+  },
+  "kidsHeroes": "Heroes' corner",
+  "@kidsHeroes": {
+    "description": "shared key \"kids.heroes\""
+  },
+  "kidsHeroesBooks": "Books",
+  "@kidsHeroesBooks": {
+    "description": "shared key \"kids.heroesBooks\""
+  },
+  "kidsHeroesCards": "Cards",
+  "@kidsHeroesCards": {
+    "description": "shared key \"kids.heroesCards\""
+  },
+  "kidsHeroesCardsNote": "You won {n} of {total} cards. Win a card by answering all three questions about that Companion.",
+  "@kidsHeroesCardsNote": {
+    "description": "shared key \"kids.heroesCardsNote\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsHeroesLocked": "Answer all three right to win the card",
+  "@kidsHeroesLocked": {
+    "description": "shared key \"kids.heroesLocked\""
+  },
+  "kidsHeroesQuiz": "Quiz",
+  "@kidsHeroesQuiz": {
+    "description": "shared key \"kids.heroesQuiz\""
+  },
+  "kidsHeroesSoon": "The questions are being reviewed and will appear soon.",
+  "@kidsHeroesSoon": {
+    "description": "shared key \"kids.heroesSoon\""
+  },
+  "kidsHeroesStars": "You have {n} of {total} stars",
+  "@kidsHeroesStars": {
+    "description": "shared key \"kids.heroesStars\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsHeroesSub": "Companions' picture books, a quiz with stars and cards to collect",
+  "@kidsHeroesSub": {
+    "description": "shared key \"kids.heroesSub\""
   },
   "kidsListen": "Listen",
   "@kidsListen": {
@@ -5695,6 +5751,283 @@
   "@ruqyahTitle": {
     "description": "shared key \"ruqyah.title\""
   },
+  "sahabaAudioCount": "{n} with audio",
+  "@sahabaAudioCount": {
+    "description": "shared key \"sahaba.audioCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaBadgeAudio": "Audio",
+  "@sahabaBadgeAudio": {
+    "description": "shared key \"sahaba.badgeAudio\""
+  },
+  "sahabaBadgeDone": "Done",
+  "@sahabaBadgeDone": {
+    "description": "shared key \"sahaba.badgeDone\""
+  },
+  "sahabaBadgeRead": "Read",
+  "@sahabaBadgeRead": {
+    "description": "shared key \"sahaba.badgeRead\""
+  },
+  "sahabaEntrySub": "The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen",
+  "@sahabaEntrySub": {
+    "description": "shared key \"sahaba.entrySub\""
+  },
+  "sahabaExplain": "Simplified explanation",
+  "@sahabaExplain": {
+    "description": "shared key \"sahaba.explain\""
+  },
+  "sahabaIntro": "Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.",
+  "@sahabaIntro": {
+    "description": "shared key \"sahaba.intro\""
+  },
+  "sahabaListen": "Listen",
+  "@sahabaListen": {
+    "description": "shared key \"sahaba.listen\""
+  },
+  "sahabaListenFrom": "From «{series}» · {title}",
+  "@sahabaListenFrom": {
+    "description": "shared key \"sahaba.listenFrom\"",
+    "placeholders": {
+      "series": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaLoadError": "Could not load the stories.",
+  "@sahabaLoadError": {
+    "description": "shared key \"sahaba.loadError\""
+  },
+  "sahabaMarkRead": "Mark as read",
+  "@sahabaMarkRead": {
+    "description": "shared key \"sahaba.markRead\""
+  },
+  "sahabaMarks": "Marks:",
+  "@sahabaMarks": {
+    "description": "shared key \"sahaba.marks\""
+  },
+  "sahabaMeaningsHint": "Dotted words: tap one to see its meaning from the book's footnotes.",
+  "@sahabaMeaningsHint": {
+    "description": "shared key \"sahaba.meaningsHint\""
+  },
+  "sahabaMinutes": "{n} min read",
+  "@sahabaMinutes": {
+    "description": "shared key \"sahaba.minutes\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaNew": "New",
+  "@sahabaNew": {
+    "description": "shared key \"sahaba.new\""
+  },
+  "sahabaNext": "Next: {title}",
+  "@sahabaNext": {
+    "description": "shared key \"sahaba.next\"",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaNoResults": "No story with that name.",
+  "@sahabaNoResults": {
+    "description": "shared key \"sahaba.noResults\""
+  },
+  "sahabaNoteProphets": "Each prophet's story in the Quran's verses, with Sheikh al-Sha'rawi's «Stories of the Prophets» episodes.",
+  "@sahabaNoteProphets": {
+    "description": "shared key \"sahaba.noteProphets\""
+  },
+  "sahabaNoteSeerah": "The Prophet's life in brief, in order, from Ibn Hazm's «Jawami al-Sira».",
+  "@sahabaNoteSeerah": {
+    "description": "shared key \"sahaba.noteSeerah\""
+  },
+  "sahabaNoteSunnah": "Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.",
+  "@sahabaNoteSunnah": {
+    "description": "shared key \"sahaba.noteSunnah\""
+  },
+  "sahabaNoteTabiin": "From Ibn al-Jawzi's «Sifat al-Safwa».",
+  "@sahabaNoteTabiin": {
+    "description": "shared key \"sahaba.noteTabiin\""
+  },
+  "sahabaOfDay": "Story of the day",
+  "@sahabaOfDay": {
+    "description": "shared key \"sahaba.ofDay\""
+  },
+  "sahabaPage": "p. {n}",
+  "@sahabaPage": {
+    "description": "shared key \"sahaba.page\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuiz": "Test yourself",
+  "@sahabaQuiz": {
+    "description": "shared key \"sahaba.quiz\""
+  },
+  "sahabaQuizCount": "{n} questions",
+  "@sahabaQuizCount": {
+    "description": "shared key \"sahaba.quizCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuizFinish": "See result",
+  "@sahabaQuizFinish": {
+    "description": "shared key \"sahaba.quizFinish\""
+  },
+  "sahabaQuizNext": "Next question",
+  "@sahabaQuizNext": {
+    "description": "shared key \"sahaba.quizNext\""
+  },
+  "sahabaQuizNote": "Every right answer comes with its sentence from the story itself.",
+  "@sahabaQuizNote": {
+    "description": "shared key \"sahaba.quizNote\""
+  },
+  "sahabaQuizOf": "Question {i} of {n}",
+  "@sahabaQuizOf": {
+    "description": "shared key \"sahaba.quizOf\"",
+    "placeholders": {
+      "i": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuizPending": "These questions are under review, not published yet.",
+  "@sahabaQuizPending": {
+    "description": "shared key \"sahaba.quizPending\""
+  },
+  "sahabaQuizProof": "From the story:",
+  "@sahabaQuizProof": {
+    "description": "shared key \"sahaba.quizProof\""
+  },
+  "sahabaQuizRetry": "Try again",
+  "@sahabaQuizRetry": {
+    "description": "shared key \"sahaba.quizRetry\""
+  },
+  "sahabaQuizScore": "You got {score} of {total}",
+  "@sahabaQuizScore": {
+    "description": "shared key \"sahaba.quizScore\"",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaRead": "Read",
+  "@sahabaRead": {
+    "description": "shared key \"sahaba.read\""
+  },
+  "sahabaReadCount": "{n} read",
+  "@sahabaReadCount": {
+    "description": "shared key \"sahaba.readCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSave": "Save story",
+  "@sahabaSave": {
+    "description": "shared key \"sahaba.save\""
+  },
+  "sahabaSaved": "Saved",
+  "@sahabaSaved": {
+    "description": "shared key \"sahaba.saved\""
+  },
+  "sahabaSearch": "Search stories",
+  "@sahabaSearch": {
+    "description": "shared key \"sahaba.search\""
+  },
+  "sahabaSearchHint": "Search by name",
+  "@sahabaSearchHint": {
+    "description": "shared key \"sahaba.searchHint\""
+  },
+  "sahabaShare": "Share",
+  "@sahabaShare": {
+    "description": "shared key \"sahaba.share\""
+  },
+  "sahabaShareFooter": "From the Rattil wa Salli app — rattilwasalli.com",
+  "@sahabaShareFooter": {
+    "description": "shared key \"sahaba.shareFooter\""
+  },
+  "sahabaSource": "Source",
+  "@sahabaSource": {
+    "description": "shared key \"sahaba.source\""
+  },
+  "sahabaSourcesNote": "Texts from al-Basha's «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi's «Sifat al-Safwa», Ibn Hazm's «Jawami al-Sira» and HadeethEnc. Full list on the sources page.",
+  "@sahabaSourcesNote": {
+    "description": "shared key \"sahaba.sourcesNote\""
+  },
+  "sahabaStoriesCount": "{n} stories",
+  "@sahabaStoriesCount": {
+    "description": "shared key \"sahaba.storiesCount\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSunnahSource": "Hadith text and explanation from HadeethEnc",
+  "@sahabaSunnahSource": {
+    "description": "shared key \"sahaba.sunnahSource\""
+  },
+  "sahabaTabStory": "Story",
+  "@sahabaTabStory": {
+    "description": "shared key \"sahaba.tabStory\""
+  },
+  "sahabaTextSize": "Text size",
+  "@sahabaTextSize": {
+    "description": "shared key \"sahaba.textSize\""
+  },
+  "sahabaTitle": "Companions & stories",
+  "@sahabaTitle": {
+    "description": "shared key \"sahaba.title\""
+  },
+  "sahabaVerses": "Read the story in the Quran's verses",
+  "@sahabaVerses": {
+    "description": "shared key \"sahaba.verses\""
+  },
+  "sahabaVersesSub": "{n} ayahs in Mushaf script, recited by your reciter",
+  "@sahabaVersesSub": {
+    "description": "shared key \"sahaba.versesSub\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaVol": "vol. {n}",
+  "@sahabaVol": {
+    "description": "shared key \"sahaba.vol\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWordMeaning": "Meaning (from the book's footnotes)",
+  "@sahabaWordMeaning": {
+    "description": "shared key \"sahaba.wordMeaning\""
+  },
   "settingsAbout": "About",
   "@settingsAbout": {
     "description": "shared key \"settings.about\""
@@ -7527,338 +7860,5 @@
   "zakatYearPassed": "A full Hijri year has passed since my wealth reached the nisab",
   "@zakatYearPassed": {
     "description": "shared key \"zakat.yearPassed\""
-  },
-  "sahabaTitle": "Companions & stories",
-  "@sahabaTitle": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaNew": "New",
-  "@sahabaNew": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaEntrySub": "The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen",
-  "@sahabaEntrySub": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaIntro": "Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.",
-  "@sahabaIntro": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaOfDay": "Story of the day",
-  "@sahabaOfDay": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaRead": "Read",
-  "@sahabaRead": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaListen": "Listen",
-  "@sahabaListen": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaQuiz": "Test yourself",
-  "@sahabaQuiz": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaTabStory": "Story",
-  "@sahabaTabStory": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaBadgeRead": "Read",
-  "@sahabaBadgeRead": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaBadgeAudio": "Audio",
-  "@sahabaBadgeAudio": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaBadgeDone": "Done",
-  "@sahabaBadgeDone": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaMarks": "Marks:",
-  "@sahabaMarks": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaMarkRead": "Mark as read",
-  "@sahabaMarkRead": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaSearch": "Search stories",
-  "@sahabaSearch": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaSearchHint": "Search by name",
-  "@sahabaSearchHint": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaNoResults": "No story with that name.",
-  "@sahabaNoResults": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaLoadError": "Could not load the stories.",
-  "@sahabaLoadError": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaSaved": "Saved",
-  "@sahabaSaved": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaSave": "Save story",
-  "@sahabaSave": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaShare": "Share",
-  "@sahabaShare": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaTextSize": "Text size",
-  "@sahabaTextSize": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaSource": "Source",
-  "@sahabaSource": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaSourcesNote": "Texts from al-Basha's «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi's «Sifat al-Safwa», Ibn Hazm's «Jawami al-Sira» and HadeethEnc. Full list on the sources page.",
-  "@sahabaSourcesNote": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaWordMeaning": "Meaning (from the book's footnotes)",
-  "@sahabaWordMeaning": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaMeaningsHint": "Dotted words: tap one to see its meaning from the book's footnotes.",
-  "@sahabaMeaningsHint": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaExplain": "Simplified explanation",
-  "@sahabaExplain": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaSunnahSource": "Hadith text and explanation from HadeethEnc",
-  "@sahabaSunnahSource": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaVerses": "Read the story in the Quran's verses",
-  "@sahabaVerses": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaShareFooter": "From the Rattil wa Salli app — rattilwasalli.com",
-  "@sahabaShareFooter": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaQuizPending": "These questions are under review, not published yet.",
-  "@sahabaQuizPending": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaQuizProof": "From the story:",
-  "@sahabaQuizProof": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaQuizNext": "Next question",
-  "@sahabaQuizNext": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaQuizFinish": "See result",
-  "@sahabaQuizFinish": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaQuizRetry": "Try again",
-  "@sahabaQuizRetry": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaQuizNote": "Every right answer comes with its sentence from the story itself.",
-  "@sahabaQuizNote": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaNoteSunnah": "Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.",
-  "@sahabaNoteSunnah": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaNoteProphets": "Each prophet's story in the Quran's verses, with Sheikh al-Sha'rawi's «Stories of the Prophets» episodes.",
-  "@sahabaNoteProphets": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaNoteSeerah": "The Prophet's life in brief, in order, from Ibn Hazm's «Jawami al-Sira».",
-  "@sahabaNoteSeerah": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaNoteTabiin": "From Ibn al-Jawzi's «Sifat al-Safwa».",
-  "@sahabaNoteTabiin": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "sahabaMinutes": "{n} min read",
-  "@sahabaMinutes": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaStoriesCount": "{n} stories",
-  "@sahabaStoriesCount": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaAudioCount": "{n} with audio",
-  "@sahabaAudioCount": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaReadCount": "{n} read",
-  "@sahabaReadCount": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaQuizCount": "{n} questions",
-  "@sahabaQuizCount": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaListenFrom": "From «{series}» · {title}",
-  "@sahabaListenFrom": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "series": {
-        "type": "String"
-      },
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaNext": "Next: {title}",
-  "@sahabaNext": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "title": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaVol": "vol. {n}",
-  "@sahabaVol": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaPage": "p. {n}",
-  "@sahabaPage": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaVersesSub": "{n} ayahs in Mushaf script, recited by your reciter",
-  "@sahabaVersesSub": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaQuizScore": "You got {score} of {total}",
-  "@sahabaQuizScore": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "score": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "sahabaQuizOf": "Question {i} of {n}",
-  "@sahabaQuizOf": {
-    "description": "sahaba section 2026-11-29",
-    "placeholders": {
-      "i": {
-        "type": "String"
-      },
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "carSahabaSub": "The Ten, famous Companions, seerah and prophets",
-  "@carSahabaSub": {
-    "description": "sahaba section 2026-11-29"
-  },
-  "kidsHeroes": "Heroes' corner",
-  "@kidsHeroes": {
-    "description": "kids heroes 2026-11-29"
-  },
-  "kidsHeroesSub": "Companions' picture books, a quiz with stars and cards to collect",
-  "@kidsHeroesSub": {
-    "description": "kids heroes 2026-11-29"
-  },
-  "kidsHeroesBooks": "Books",
-  "@kidsHeroesBooks": {
-    "description": "kids heroes 2026-11-29"
-  },
-  "kidsHeroesQuiz": "Quiz",
-  "@kidsHeroesQuiz": {
-    "description": "kids heroes 2026-11-29"
-  },
-  "kidsHeroesCards": "Cards",
-  "@kidsHeroesCards": {
-    "description": "kids heroes 2026-11-29"
-  },
-  "kidsHeroesSoon": "The questions are being reviewed and will appear soon.",
-  "@kidsHeroesSoon": {
-    "description": "kids heroes 2026-11-29"
-  },
-  "kidsHeroesLocked": "Answer all three right to win the card",
-  "@kidsHeroesLocked": {
-    "description": "kids heroes 2026-11-29"
-  },
-  "kidsHeroesStars": "You have {n} of {total} stars",
-  "@kidsHeroesStars": {
-    "description": "kids heroes 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "kidsHeroesCardsNote": "You won {n} of {total} cards. Win a card by answering all three questions about that Companion.",
-  "@kidsHeroesCardsNote": {
-    "description": "kids heroes 2026-11-29",
-    "placeholders": {
-      "n": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
   }
 }
