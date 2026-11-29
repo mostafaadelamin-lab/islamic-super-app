@@ -1331,5 +1331,16 @@
   "adhkar.orn.indigo": "Ornate navy",
   "adhkar.orn.teal": "Calm teal",
   "adhkar.orn.ornamented": "Ornamented",
-  "adhkar.orn.plain": "Plain colours"
+  "adhkar.orn.plain": "Plain colours",
+  "widgets.moreTitle": "More widgets",
+  "widgets.moreBody": "Add them from the home screen's widget list, or with these buttons.",
+  "widget.hijri": "Hijri date",
+  "widget.ayah": "Ayah",
+  "widget.dhikr": "Dhikr",
+  "widget.mushaf": "Mushaf & khatma",
+  "widget.seasons": "Ramadan & Eid",
+  "widget.timeDhikr": "Dhikr of the time",
+  "widget.allTimes": "All times",
+  "widget.ayahBookmarks": "Ayah widget: my bookmarks",
+  "widget.ayahBookmarksHint": "Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour."
 }
