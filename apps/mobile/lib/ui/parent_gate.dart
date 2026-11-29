@@ -339,6 +339,9 @@ class _ParentGateState extends State<ParentGate> with WidgetsBindingObserver {
             (k.byId('kids-prophets'), l.kidsProphets, l.kidsProphetsSub),
             (k.byId('kids-rasoul'), l.kidsRasoul, l.kidsRasoulSub),
             (k.byId('kids-ramadan'), l.kidsRamadan, l.kidsRamadanSub),
+            // Owner 2026-11-29: the kids' tajweed lessons everywhere the kids section is.
+            (k.byId('kids-tajweed-cartoon'), l.kidsTajweedCartoon, l.kidsTajweedCartoonSub),
+            (k.byId('kids-tuhfa'), l.kidsTuhfa, l.kidsTuhfaSub),
           ];
           return ListView(
             padding: const EdgeInsets.only(bottom: DesignTokens.spaceXl),
@@ -360,7 +363,7 @@ class _ParentGateState extends State<ParentGate> with WidgetsBindingObserver {
                         horizontal: DesignTokens.spaceLg,
                         vertical: DesignTokens.spaceSm,
                       ),
-                      leading: const RIconBadge(RIcons.video, size: 48),
+                      leading: RIconBadge(s.audioOnly ? RIcons.headphones : RIcons.video, size: 48),
                       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
                       subtitle: Text(sub),
                       trailing: const RIcon(RIcons.chevronForward),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_services.dart';
+import '../theme/app_theme.dart';
 import 'l10n_ext.dart';
 import 'page_reader_screen.dart';
 import 'lessons_screen.dart';
@@ -52,18 +53,42 @@ class _SurahListScreenState extends State<SurahListScreen> {
       body: ReadableWidth(
         child: Column(
           children: [
-            ListTile(
-              key: const Key('quran.tajweed'),
-              dense: true,
-              leading: const RIconBadge(RIcons.headphones),
-              title: Text(l.quranTajweed),
-              subtitle: Text(l.quranTajweedSub),
-              trailing: const RIcon(RIcons.chevronForward),
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => const LessonsScreen(initialTopic: 'tajweed'))),
+            // Owner 2026-11-29: a distinct colour (hero colours + gold edge) so it is noticed.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
+                    colors: [AppTheme.brand('heroTop'), AppTheme.brand('heroDeep')],
+                  ),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppTheme.brand('gold'), width: 2),
+                ),
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: ListTile(
+                    key: const Key('quran.tajweed'),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    leading: CircleAvatar(
+                      backgroundColor: AppTheme.brand('gold'),
+                      foregroundColor: AppTheme.brand('heroDeep'),
+                      child: const RIcon(RIcons.headphones),
+                    ),
+                    title: Text(
+                      l.quranTajweed,
+                      style: TextStyle(color: AppTheme.brand('goldSoft'), fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: Text(l.quranTajweedSub, style: const TextStyle(color: Colors.white)),
+                    trailing: RIcon(RIcons.chevronForward, color: AppTheme.brand('gold')),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute<void>(builder: (_) => const LessonsScreen(initialTopic: 'tajweed'))),
+                  ),
+                ),
+              ),
             ),
-            const Divider(height: 1),
             const Expanded(child: QuranIndexView(showTitle: false)),
           ],
         ),

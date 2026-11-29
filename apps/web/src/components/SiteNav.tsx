@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { t, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/locale-path";
-import { SITE_GROUPS, groupSegments, itemHref, sectionOf, type SiteGroup } from "@/lib/site-map";
+import { SITE_GROUPS, groupSegments, isFileItem, itemHref, sectionOf, type SiteGroup } from "@/lib/site-map";
 import { Icon } from "./Icon";
 
 function groupActive(pathname: string, locale: Locale, g: SiteGroup): boolean {
@@ -109,17 +109,28 @@ export function SiteNav({ locale }: { locale: Locale }) {
                   <ul className="site-menu-list">
                     {g.items.map((p) => {
                       const s = sectionOf(p);
+                      const body = (
+                        <>
+                          <span className="site-menu-item-icon">
+                            <Icon name={s.icon} size={20} />
+                          </span>
+                          <span>
+                            <strong>{t(locale, s.title)}</strong>
+                            <span className="muted small">{t(locale, s.sub)}</span>
+                          </span>
+                        </>
+                      );
                       return (
                         <li key={p}>
-                          <Link href={itemHref(locale, p)} onFocus={() => setOpen(i)}>
-                            <span className="site-menu-item-icon">
-                              <Icon name={s.icon} size={20} />
-                            </span>
-                            <span>
-                              <strong>{t(locale, s.title)}</strong>
-                              <span className="muted small">{t(locale, s.sub)}</span>
-                            </span>
-                          </Link>
+                          {isFileItem(p) ? (
+                            <a href={itemHref(locale, p)} onFocus={() => setOpen(i)} data-menu-item={p}>
+                              {body}
+                            </a>
+                          ) : (
+                            <Link href={itemHref(locale, p)} onFocus={() => setOpen(i)} data-menu-item={p}>
+                              {body}
+                            </Link>
+                          )}
                         </li>
                       );
                     })}

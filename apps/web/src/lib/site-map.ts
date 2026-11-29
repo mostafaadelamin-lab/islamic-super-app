@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/Icon";
 import { SECTIONS, type Section } from "@/components/SectionTiles";
 import { href } from "@/lib/locale-path";
+import { withBase } from "@/lib/base-path";
 import type { Locale } from "@/lib/i18n";
 
 /**
@@ -28,7 +29,8 @@ export const SITE_GROUPS: readonly SiteGroup[] = [
     sub: "site.group.quranSub",
     icon: "quran",
     path: "quran",
-    items: ["page/1", "quran", "search", "khatma", "bookmarks", "library"],
+    // Every part of the Quran section, incl. the tajweed lessons linked from it (owner 2026-11-29).
+    items: ["page/1", "quran", "quran-tajweed", "search", "khatma", "bookmarks", "library"],
     also: ["surah", "page"],
   },
   {
@@ -36,14 +38,25 @@ export const SITE_GROUPS: readonly SiteGroup[] = [
     sub: "site.group.prayerSub",
     icon: "prayer",
     path: "prayer",
-    items: ["prayer", "adhan", "qibla", "mosques", "tracker"],
+    items: ["prayer", "prayer-month", "prayer-settings", "adhan", "qibla", "mosques", "tracker"],
   },
   {
     title: "site.group.adhkar",
     sub: "site.group.adhkarSub",
     icon: "dua",
     path: "adhkar",
-    items: ["adhkar", "dhikr-reminders", "hisn", "ruqyah", "tasbih", "asma"],
+    items: [
+      "adhkar-sessions",
+      "adhkar-listen",
+      "adhkar-daily",
+      "adhkar-duas",
+      "dhikr-reminders",
+      "hisn",
+      "ruqyah",
+      "tasbih",
+      "asma",
+    ],
+    also: ["adhkar"],
   },
   {
     title: "site.group.library",
@@ -71,6 +84,8 @@ export const SITE_GROUPS: readonly SiteGroup[] = [
     path: "kids",
     items: [
       "kids-teacher",
+      // Owner 2026-11-29: the kids' tajweed lessons are in the menu too, right after the teaching Mushaf.
+      "kids-tajweed",
       "kids-prophets",
       "kids-stories",
       "kids-books",
@@ -90,19 +105,156 @@ export const SITE_GROUPS: readonly SiteGroup[] = [
     sub: "site.group.hajjSub",
     icon: "kaaba",
     path: "hajj",
-    items: ["hajj-umrah", "hajj-ifrad", "hajj-qiran", "hajj-tamattu", "hajj-live"],
+    // Owner 2026-11-29: every part of the Hajj page is in its menu (crowd, ihram, the days, Madinah, the guide).
+    items: [
+      "hajj-umrah",
+      "hajj-ifrad",
+      "hajj-qiran",
+      "hajj-tamattu",
+      "hajj-crowd",
+      "hajj-live",
+      "hajj-ihram",
+      "hajj-days",
+      "hajj-madinah",
+      "hajj-dalil",
+    ],
   },
   {
     title: "site.group.about",
     sub: "site.group.aboutSub",
     icon: "info",
     path: "about",
-    items: ["about", "help", "settings"],
+    // The sources page stays linked only from the About page (owner 2026-11-26), so it is not listed here.
+    items: ["about", "about-privacy", "help", "help-contact", "settings"],
   },
 ];
 
-/** Menu entries that are a part of a page rather than a page of their own (owner, 2026-11-14: adhan alerts). */
-const EXTRA: Readonly<Record<string, Section & { page: string; hash: string }>> = {
+/**
+ * Menu entries that are a part of a page rather than a page of their own (owner, 2026-11-14: adhan alerts).
+ * `query` adds a search string; `file` is a static page outside the app routes (sources, privacy policy).
+ */
+interface ExtraItem extends Section {
+  page: string;
+  hash: string;
+  query?: string;
+  file?: boolean;
+}
+
+const EXTRA: Readonly<Record<string, ExtraItem>> = {
+  "quran-tajweed": {
+    path: "quran-tajweed",
+    page: "lessons",
+    hash: "",
+    query: "topic=tajweed",
+    title: "menu.quranTajweed",
+    sub: "menu.quranTajweedSub",
+    icon: "openBook",
+  },
+  "prayer-month": {
+    path: "prayer-month",
+    page: "prayer",
+    hash: "month",
+    title: "prayer.monthTitle",
+    sub: "menu.prayerMonthSub",
+    icon: "calendarCheck",
+  },
+  "prayer-settings": {
+    path: "prayer-settings",
+    page: "prayer",
+    hash: "prayer-settings",
+    title: "menu.prayerSettings",
+    sub: "menu.prayerSettingsSub",
+    icon: "location",
+  },
+  "adhkar-sessions": {
+    path: "adhkar-sessions",
+    page: "adhkar",
+    hash: "adhkar-sessions",
+    title: "adhkar.morningEvening",
+    sub: "menu.adhkarSessionsSub",
+    icon: "dua",
+  },
+  "adhkar-listen": {
+    path: "adhkar-listen",
+    page: "adhkar",
+    hash: "adhkar-listen",
+    title: "adhkar.listenHeader",
+    sub: "adhkar.alafasy",
+    icon: "headphones",
+  },
+  "adhkar-daily": {
+    path: "adhkar-daily",
+    page: "adhkar",
+    hash: "adhkar-daily",
+    title: "adhkar.daily",
+    sub: "menu.adhkarDailySub",
+    icon: "moon",
+  },
+  "adhkar-duas": {
+    path: "adhkar-duas",
+    page: "adhkar",
+    hash: "adhkar-duas",
+    title: "adhkar.duas",
+    sub: "menu.adhkarDuasSub",
+    icon: "dua",
+  },
+  "kids-tajweed": {
+    path: "kids-tajweed",
+    page: "kids",
+    hash: "tajweed",
+    title: "menu.kidsTajweed",
+    sub: "menu.kidsTajweedSub",
+    icon: "quran",
+  },
+  "hajj-ihram": {
+    path: "hajj-ihram",
+    page: "hajj",
+    hash: "ihram",
+    title: "hajj.ihram",
+    sub: "menu.hajjIhramSub",
+    icon: "kaaba",
+  },
+  "hajj-days": {
+    path: "hajj-days",
+    page: "hajj",
+    hash: "hajj",
+    title: "menu.hajjDays",
+    sub: "menu.hajjDaysSub",
+    icon: "kaaba",
+  },
+  "hajj-madinah": {
+    path: "hajj-madinah",
+    page: "hajj",
+    hash: "madinah",
+    title: "hajj.madinah",
+    sub: "menu.hajjMadinahSub",
+    icon: "location",
+  },
+  "hajj-dalil": {
+    path: "hajj-dalil",
+    page: "hajj",
+    hash: "dalil",
+    title: "hajj.guide.title",
+    sub: "menu.hajjDalilSub",
+    icon: "openBook",
+  },
+  "about-privacy": {
+    path: "about-privacy",
+    page: "privacy-policy.html",
+    hash: "",
+    file: true,
+    title: "about.privacyLink",
+    sub: "menu.privacySub",
+    icon: "shield",
+  },
+  "help-contact": {
+    path: "help-contact",
+    page: "help",
+    hash: "contact",
+    title: "help.contact",
+    sub: "menu.contactSub",
+    icon: "mail",
+  },
   "hajj-umrah": {
     path: "hajj-umrah",
     page: "hajj/umrah",
@@ -265,7 +417,14 @@ const BY_PATH: ReadonlyMap<string, Section> = new Map([
 /** Link of a menu entry (a page, or a page plus an anchor). */
 export function itemHref(locale: Locale, path: string): string {
   const x = EXTRA[path];
-  return x ? `${href(locale, x.page)}${x.hash ? `#${x.hash}` : ""}` : href(locale, path);
+  if (!x) return href(locale, path);
+  const base = x.file ? withBase(`/${x.page}`) : href(locale, x.page);
+  return `${base}${x.query ? `?${x.query}` : ""}${x.hash ? `#${x.hash}` : ""}`;
+}
+
+/** A static page outside the app routes: link it with a plain <a>, not next/link. */
+export function isFileItem(path: string): boolean {
+  return EXTRA[path]?.file === true;
 }
 
 export function sectionOf(path: string): Section {
@@ -276,7 +435,10 @@ export function sectionOf(path: string): Section {
 
 /** First URL segment(s) of a group, for the active state of its menu. */
 export function groupSegments(g: SiteGroup): string[] {
-  return [...g.items.map((p) => (EXTRA[p]?.page ?? p).split("/")[0]!), ...(g.also ?? [])];
+  return [
+    ...g.items.filter((p) => !isFileItem(p)).map((p) => (EXTRA[p]?.page ?? p).split("/")[0]!),
+    ...(g.also ?? []),
+  ];
 }
 
 /** The group and section a path (without the locale prefix, e.g. "surah/2/") belongs to. */
