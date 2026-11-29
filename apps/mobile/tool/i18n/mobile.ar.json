@@ -1331,5 +1331,16 @@
   "adhkar.orn.indigo": "كحلي مزخرف",
   "adhkar.orn.teal": "فيروزي هادئ",
   "adhkar.orn.ornamented": "مزخرفة",
-  "adhkar.orn.plain": "ألوان سادة"
+  "adhkar.orn.plain": "ألوان سادة",
+  "widgets.moreTitle": "ويدجت أخرى",
+  "widgets.moreBody": "ضيفها من قائمة الويدجت في الشاشة الرئيسية، أو من الأزرار دي.",
+  "widget.hijri": "التاريخ الهجري",
+  "widget.ayah": "آية",
+  "widget.dhikr": "ذِكر",
+  "widget.mushaf": "المصحف والختمة",
+  "widget.seasons": "رمضان والعيد",
+  "widget.timeDhikr": "ذِكر الوقت",
+  "widget.allTimes": "المواقيت كاملة",
+  "widget.ayahBookmarks": "آية الويدجت من علاماتي",
+  "widget.ayahBookmarksHint": "بدل الآيات المختارة، تتغير كل ساعة بين الآيات اللي عليها علامة في المصحف."
 }

@@ -6866,6 +6866,50 @@
   "@videosSearchNote": {
     "description": "shared key \"videos.searchNote\""
   },
+  "widgetAllTimes": "All times",
+  "@widgetAllTimes": {
+    "description": "shared key \"widget.allTimes\""
+  },
+  "widgetAyah": "Ayah",
+  "@widgetAyah": {
+    "description": "shared key \"widget.ayah\""
+  },
+  "widgetAyahBookmarks": "Ayah widget: my bookmarks",
+  "@widgetAyahBookmarks": {
+    "description": "shared key \"widget.ayahBookmarks\""
+  },
+  "widgetAyahBookmarksHint": "Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.",
+  "@widgetAyahBookmarksHint": {
+    "description": "shared key \"widget.ayahBookmarksHint\""
+  },
+  "widgetDhikr": "Dhikr",
+  "@widgetDhikr": {
+    "description": "shared key \"widget.dhikr\""
+  },
+  "widgetHijri": "Hijri date",
+  "@widgetHijri": {
+    "description": "shared key \"widget.hijri\""
+  },
+  "widgetMushaf": "Mushaf & khatma",
+  "@widgetMushaf": {
+    "description": "shared key \"widget.mushaf\""
+  },
+  "widgetSeasons": "Ramadan & Eid",
+  "@widgetSeasons": {
+    "description": "shared key \"widget.seasons\""
+  },
+  "widgetTimeDhikr": "Dhikr of the time",
+  "@widgetTimeDhikr": {
+    "description": "shared key \"widget.timeDhikr\""
+  },
+  "widgetsMoreBody": "Add them from the home screen's widget list, or with these buttons.",
+  "@widgetsMoreBody": {
+    "description": "shared key \"widgets.moreBody\""
+  },
+  "widgetsMoreTitle": "More widgets",
+  "@widgetsMoreTitle": {
+    "description": "shared key \"widgets.moreTitle\""
+  },
   "worshipFasted": "Fasting days: {n}",
   "@worshipFasted": {
     "description": "shared key \"worship.fasted\"",
@@ -7368,49 +7412,5 @@
   "zakatYearPassed": "A full Hijri year has passed since my wealth reached the nisab",
   "@zakatYearPassed": {
     "description": "shared key \"zakat.yearPassed\""
-  },
-  "widgetsMoreTitle": "More widgets",
-  "@widgetsMoreTitle": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetsMoreBody": "Add them from the home screen's widget list, or with these buttons.",
-  "@widgetsMoreBody": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetHijri": "Hijri date",
-  "@widgetHijri": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAyah": "Ayah",
-  "@widgetAyah": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetDhikr": "Dhikr",
-  "@widgetDhikr": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetMushaf": "Mushaf & khatma",
-  "@widgetMushaf": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetSeasons": "Ramadan & Eid",
-  "@widgetSeasons": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetTimeDhikr": "Dhikr of the time",
-  "@widgetTimeDhikr": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAllTimes": "All times",
-  "@widgetAllTimes": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAyahBookmarks": "Ayah widget: my bookmarks",
-  "@widgetAyahBookmarks": {
-    "description": "home-screen widgets 2026-11-29"
-  },
-  "widgetAyahBookmarksHint": "Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.",
-  "@widgetAyahBookmarksHint": {
-    "description": "home-screen widgets 2026-11-29"
   }
 }
