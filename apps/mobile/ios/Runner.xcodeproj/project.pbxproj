@@ -29,6 +29,7 @@
 		C3E6D0000000000000000007 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C3E6D0000000000000000004 /* WidgetKit.framework */; };
 		C3E6D0000000000000000008 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C3E6D0000000000000000005 /* SwiftUI.framework */; };
 		C3E6D0000000000000000009 /* PrayerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C3E6D0000000000000000003 /* PrayerWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C3E6D0000000000000000030 /* KFGQPC-HAFS-Uthmanic-v22.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C3E6D0000000000000000031 /* KFGQPC-HAFS-Uthmanic-v22.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -107,6 +108,7 @@
 		C3E6D0000000000000000003 /* PrayerWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrayerWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C3E6D0000000000000000004 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		C3E6D0000000000000000005 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		C3E6D0000000000000000031 /* KFGQPC-HAFS-Uthmanic-v22.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "KFGQPC-HAFS-Uthmanic-v22.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -204,6 +206,7 @@
 				C3E6D0000000000000000001 /* Info.plist */,
 				C3E6D0000000000000000002 /* PrayerWidget.entitlements */,
 				C3E6D0000000000000000023 /* PrayerWidget.xcconfig */,
+				C3E6D0000000000000000031 /* KFGQPC-HAFS-Uthmanic-v22.ttf */,
 			);
 			path = PrayerWidget;
 			sourceTree = "<group>";
@@ -351,6 +354,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C3E6D0000000000000000030 /* KFGQPC-HAFS-Uthmanic-v22.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

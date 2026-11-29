@@ -9013,6 +9013,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A full Hijri year has passed since my wealth reached the nisab'**
   String get zakatYearPassed;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'More widgets'**
+  String get widgetsMoreTitle;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Add them from the home screen\'s widget list, or with these buttons.'**
+  String get widgetsMoreBody;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri date'**
+  String get widgetHijri;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah'**
+  String get widgetAyah;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr'**
+  String get widgetDhikr;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf & khatma'**
+  String get widgetMushaf;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan & Eid'**
+  String get widgetSeasons;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr of the time'**
+  String get widgetTimeDhikr;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'All times'**
+  String get widgetAllTimes;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah widget: my bookmarks'**
+  String get widgetAyahBookmarks;
+
+  /// home-screen widgets 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.'**
+  String get widgetAyahBookmarksHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

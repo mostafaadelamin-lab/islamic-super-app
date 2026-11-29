@@ -21,6 +21,13 @@ object WidgetStyle {
     fun background(palette: String): Int =
         if (palette == "emerald") R.drawable.widget_bg_emerald else R.drawable.widget_bg_madinah
 
+    /** The seven widgets of 2026-11-29: gradient with a thin gold line inside. */
+    fun frame(palette: String): Int =
+        if (palette == "emerald") R.drawable.widget_frame_emerald else R.drawable.widget_frame_madinah
+
+    /** Secondary text on the new widgets (a light tint of the style's colour). */
+    fun muted(palette: String): Int = Color.parseColor(if (palette == "emerald") "#B5D3C6" else "#AFC0DA")
+
     fun gold(palette: String): Int = Color.parseColor(if (palette == "emerald") "#D4AF5A" else "#D9B25E")
 
     /** Right-to-left in Arabic whatever the phone's own language is. */

@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:home_widget/home_widget.dart';
 
 import 'app_services.dart';
 import 'data/notifications.dart';
 import 'data/home_widget_sync.dart';
+import 'data/shortcuts.dart';
 import 'l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
 import 'ui/background_audio.dart';
@@ -43,6 +45,11 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
       }),
     );
     unawaited(_widget.sync(force: true));
+    // The home-screen widgets data follows the khatma and the bookmarks too (ayah widget).
+    services.khatma.addListener(_syncWidget);
+    services.bookmarks.addListener(_syncWidget);
+    // A tap on a home-screen widget opens its page (owner 2026-11-29 widgets).
+    unawaited(_widgetTaps());
     final b = services.adhan.backend;
     if (b is LocalNotificationsBackend) {
       _tapSub = b.adhanTaps.listen((p) => unawaited(services.adhan.continueFrom(p, services.adhanPreview)));
@@ -56,6 +63,22 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
   late final _widget = HomeWidgetSync(widget.services);
 
   StreamSubscription<String>? _tapSub;
+  StreamSubscription<Uri?>? _widgetTapSub;
+
+  void _syncWidget() => unawaited(_widget.sync());
+
+  Future<void> _widgetTaps() async {
+    try {
+      final first = widgetRequest(await HomeWidget.initiallyLaunchedFromHomeWidget());
+      if (first != null) shortcutRequests.value = first;
+      _widgetTapSub = HomeWidget.widgetClicked.listen((uri) {
+        final r = widgetRequest(uri);
+        if (r != null) shortcutRequests.value = r;
+      });
+    } catch (_) {
+      // no plugin (tests, desktop)
+    }
+  }
 
   /// iPhone: the app was opened from an adhan notification or the alarm's "continue" button, so the rest
   /// of the adhan plays here.
@@ -70,6 +93,9 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _tapSub?.cancel();
+    _widgetTapSub?.cancel();
+    services.khatma.removeListener(_syncWidget);
+    services.bookmarks.removeListener(_syncWidget);
     services.settings.removeListener(_syncAdhan);
     services.adhanVoices.removeListener(_syncAdhan);
     services.media?.detach(_dhikrSource);

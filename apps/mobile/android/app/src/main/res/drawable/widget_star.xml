@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Our own simple ornament: two overlapping squares and a circle (an eight-point star outline). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:strokeColor="#FFD9B25E" android:strokeWidth="2" android:fillColor="#00000000" android:pathData="M18,18 L82,18 L82,82 L18,82 Z" />
+    <path android:strokeColor="#FFD9B25E" android:strokeWidth="2" android:fillColor="#00000000" android:pathData="M50,4.75 L95.25,50 L50,95.25 L4.75,50 Z" />
+    <path android:strokeColor="#FFD9B25E" android:strokeWidth="2" android:fillColor="#00000000" android:pathData="M68,50 A18,18 0 1,1 32,50 A18,18 0 1,1 68,50 Z" />
+</vector>

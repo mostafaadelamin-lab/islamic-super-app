@@ -121,6 +121,13 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The ayah widget shows the user's bookmarked ayahs instead of our list (owner 2026-11-29 widgets).
+  bool get widgetAyahFromBookmarks => _prefs.getBool('widget.ayahBookmarks') ?? false;
+  Future<void> setWidgetAyahFromBookmarks(bool on) async {
+    await _prefs.setBool('widget.ayahBookmarks', on);
+    notifyListeners();
+  }
+
   double get quranFontSize => (_prefs.getDouble('quranFontSize') ?? defaultFontSize).clamp(minFontSize, maxFontSize);
   Future<void> setQuranFontSize(double v) async {
     await _prefs.setDouble('quranFontSize', v.clamp(minFontSize, maxFontSize).roundToDouble());

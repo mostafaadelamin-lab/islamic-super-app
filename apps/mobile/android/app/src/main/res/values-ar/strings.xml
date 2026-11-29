@@ -3,4 +3,18 @@
     <string name="app_name">رتّل وصلِّ</string>
     <string name="prayer_widget_description">التاريخ الهجري والوقت والصلاة القادمة</string>
     <string name="prayer_widget_medium_description">مواعيد الصلاة كلها والتاريخ الهجري والميلادي</string>
+    <string name="widget_hijri_label">التاريخ الهجري</string>
+    <string name="widget_hijri_description">اليوم والشهر والسنة الهجرية مع التاريخ الميلادي</string>
+    <string name="widget_ayah_label">آية</string>
+    <string name="widget_ayah_description">آية من القرآن بخط المصحف، تتغير كل ساعة</string>
+    <string name="widget_dhikr_label">ذِكر</string>
+    <string name="widget_dhikr_description">ذِكر من أذكار التطبيق، يتغير كل ساعة</string>
+    <string name="widget_mushaf_label">المصحف والختمة</string>
+    <string name="widget_mushaf_description">آخر صفحة قرأتها وتقدّم الختمة</string>
+    <string name="widget_seasons_label">رمضان والعيد</string>
+    <string name="widget_seasons_description">الأيام الباقية على رمضان وعيد الفطر وعيد الأضحى</string>
+    <string name="widget_time_dhikr_label">ذِكر الوقت</string>
+    <string name="widget_time_dhikr_description">أذكار الصباح والمساء والنوم في وقتها، وما بعدها</string>
+    <string name="widget_all_times_label">المواقيت كاملة</string>
+    <string name="widget_all_times_description">كل المواقيت ومنتصف الليل والثلث الأخير والعد التنازلي</string>
 </resources>

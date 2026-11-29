@@ -33,3 +33,18 @@ Signing fails until this is done, because the widget and the app share an App Gr
    (مع CarPlay Audio في Entitlements).
 5. اعمل بروفايل App Store جديد لـ `org.rattil.app.PrayerWidget`.
 6. شغّل ios-testflight على Codemagic تاني.
+
+## 2026-11-29: seven more widgets in the same extension
+
+`PrayerWidget.swift` now ends with a `WidgetBundle` (`RattilWidgets`, the `@main`) holding the prayer
+widget and seven new kinds: `HijriDateWidget`, `AyahWidget`, `DhikrWidget`, `MushafWidget`,
+`SeasonsWidget`, `TimeDhikrWidget`, `AllTimesWidget` (large). They read the same `rattil.widget` data in
+the App Group. Nothing new is needed on developer.apple.com: same extension, same App ID and profiles.
+
+- The ayah widget draws the Quran text in `KFGQPC-HAFS-Uthmanic-v22.ttf`, copied into this folder,
+  added to the extension's Resources phase and listed under `UIAppFonts` in this folder's `Info.plist`.
+- A tap opens `rattil://widget?homeWidget=1&to=...`; the Runner's `Info.plist` registers the `rattil`
+  URL scheme and the home_widget plugin hands the link to the app (`widgetRequest` in
+  `lib/data/shortcuts.dart`).
+- Android has the same seven in `android/app/src/main/kotlin/org/rattil/app/RattilWidgets.kt`; keep the
+  two in step (for example the dhikr-of-the-time rules in `TimeDhikr`).

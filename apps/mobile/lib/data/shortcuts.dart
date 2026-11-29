@@ -16,3 +16,26 @@ Future<void> setUpShortcuts({required Map<String, String> labels}) async {
     // no plugin (tests) or an old launcher: the app works without shortcuts
   }
 }
+
+/// A tap on one of the home-screen widgets, as a [shortcutRequests] value: the URI's `to` (ayah, mushaf,
+/// adhkar, hisn, tasbih, khatma, prayer) with its arguments, e.g. 'ayah:2:255', 'adhkar:morning',
+/// 'hisn:sleep'. Null for a URI that is not ours (then the app just opens).
+String? widgetRequest(Uri? uri) {
+  if (uri == null) return null;
+  final q = uri.queryParameters;
+  final to = q['to'];
+  switch (to) {
+    case 'ayah' || 'mushaf':
+      final s = int.tryParse(q['s'] ?? '');
+      final a = int.tryParse(q['a'] ?? '');
+      return s == null || a == null ? 'quran' : 'ayah:$s:$a';
+    case 'adhkar':
+      return q['session'] == 'evening' ? 'adhkar:evening' : 'adhkar:morning';
+    case 'hisn':
+      final id = q['id'];
+      return id == null || !RegExp(r'^[a-zA-Z]+$').hasMatch(id) ? 'adhkar' : 'hisn:$id';
+    case 'tasbih' || 'khatma' || 'prayer' || 'quran':
+      return to;
+  }
+  return null;
+}

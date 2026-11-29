@@ -79,6 +79,70 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/prayer_widget_info" />
         </receiver>
+        <!-- The seven widgets of 2026-11-29 (RattilWidgets.kt). -->
+        <receiver android:name=".HijriDateWidget" android:exported="false"
+            android:label="@string/widget_hijri_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_hijri_info" />
+        </receiver>
+        <receiver android:name=".AyahWidget" android:exported="false"
+            android:label="@string/widget_ayah_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ayah_info" />
+        </receiver>
+        <receiver android:name=".DhikrWidget" android:exported="false"
+            android:label="@string/widget_dhikr_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dhikr_info" />
+        </receiver>
+        <receiver android:name=".MushafWidget" android:exported="false"
+            android:label="@string/widget_mushaf_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mushaf_info" />
+        </receiver>
+        <receiver android:name=".SeasonsWidget" android:exported="false"
+            android:label="@string/widget_seasons_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_seasons_info" />
+        </receiver>
+        <receiver android:name=".TimeDhikrWidget" android:exported="false"
+            android:label="@string/widget_time_dhikr_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_time_dhikr_info" />
+        </receiver>
+        <receiver android:name=".AllTimesWidget" android:exported="false"
+            android:label="@string/widget_all_times_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_all_times_info" />
+        </receiver>
         <receiver android:name=".PrayerWidgetMediumProvider" android:exported="false"
             android:label="@string/prayer_widget_medium_description">
             <intent-filter>

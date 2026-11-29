@@ -7368,5 +7368,49 @@
   "zakatYearPassed": "A full Hijri year has passed since my wealth reached the nisab",
   "@zakatYearPassed": {
     "description": "shared key \"zakat.yearPassed\""
+  },
+  "widgetsMoreTitle": "More widgets",
+  "@widgetsMoreTitle": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetsMoreBody": "Add them from the home screen's widget list, or with these buttons.",
+  "@widgetsMoreBody": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetHijri": "Hijri date",
+  "@widgetHijri": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetAyah": "Ayah",
+  "@widgetAyah": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetDhikr": "Dhikr",
+  "@widgetDhikr": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetMushaf": "Mushaf & khatma",
+  "@widgetMushaf": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetSeasons": "Ramadan & Eid",
+  "@widgetSeasons": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetTimeDhikr": "Dhikr of the time",
+  "@widgetTimeDhikr": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetAllTimes": "All times",
+  "@widgetAllTimes": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetAyahBookmarks": "Ayah widget: my bookmarks",
+  "@widgetAyahBookmarks": {
+    "description": "home-screen widgets 2026-11-29"
+  },
+  "widgetAyahBookmarksHint": "Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.",
+  "@widgetAyahBookmarksHint": {
+    "description": "home-screen widgets 2026-11-29"
   }
 }

@@ -5,12 +5,17 @@ import 'package:flutter/material.dart';
 import '../app_services.dart';
 import '../data/location.dart';
 import '../data/shortcuts.dart';
+import '../domain/adhkar.dart';
+import '../domain/quran.dart';
 import '../domain/tasbih.dart';
 
 import 'adaptive.dart';
 import 'adhkar_screen.dart';
 import 'audio_widgets.dart';
 import 'help_screen.dart';
+import 'hisn_screen.dart';
+import 'khatma_screen.dart';
+import 'widgets.dart' show openSurah;
 import 'stories_screen.dart' show NarrationBar;
 import 'home_screen.dart';
 import 'locate.dart';
@@ -109,6 +114,30 @@ class HomeShellState extends State<HomeShell> {
         select(4);
       case 'tasbih':
         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TasbihScreen()));
+      case 'khatma':
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const KhatmaScreen()));
+      case 'adhkar:morning' || 'adhkar:evening':
+        select(3);
+        final session = type == 'adhkar:evening' ? AdhkarSession.evening : AdhkarSession.morning;
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AdhkarSessionScreen(initial: session)));
+      default:
+        // Home-screen widgets (owner 2026-11-29): 'ayah:<surah>:<ayah>' and 'hisn:<section>'.
+        final p = type.split(':');
+        if (p.length == 3 && p[0] == 'ayah') {
+          final s = int.tryParse(p[1]), a = int.tryParse(p[2]);
+          if (s != null && a != null && context.services.content.quran.isValid(AyahRef(s, a))) {
+            select(1);
+            unawaited(openSurah(context, s, ayah: a));
+          }
+        } else if (p.length == 2 && p[0] == 'hisn') {
+          select(3);
+          final title = hisnSectionTitle(context, p[1]);
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => HisnScreen(section: p[1], title: title),
+            ),
+          );
+        }
     }
   }
 
@@ -244,4 +273,15 @@ Future<bool> maybeOfferAdhanAlarm(BuildContext context) async {
     await s.adhan.sync(force: true);
   }
   return true;
+}
+
+/// Title of a Hisn al-Muslim section a home-screen widget opens.
+String hisnSectionTitle(BuildContext context, String id) {
+  final l = context.l10n;
+  return switch (id) {
+    'sleep' => l.hisnSectionSleep,
+    'prayer' => l.hisnSectionPrayer,
+    'morningEvening' => l.adhkarMorningTitle,
+    _ => l.hisnSectionRemembrance,
+  };
 }
