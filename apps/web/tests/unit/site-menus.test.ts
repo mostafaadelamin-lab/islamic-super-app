@@ -43,7 +43,6 @@ describe("site menus match their section pages", () => {
 
   it("every menu entry has a title and every anchor exists on its page", () => {
     const anchors: Record<string, string> = {
-      "adhkar-sessions": "app/[locale]/adhkar/page.tsx",
       "adhkar-daily": "components/AdhkarHub.tsx",
       "adhkar-duas": "components/AdhkarHub.tsx",
       "adhkar-listen": "components/AdhkarHub.tsx",

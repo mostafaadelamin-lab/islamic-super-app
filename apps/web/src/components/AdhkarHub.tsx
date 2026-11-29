@@ -47,6 +47,25 @@ export function AdhkarHub({ locale }: { locale: Locale }) {
   );
   return (
     <section className="adhkar-hub" data-testid="adhkar-hub">
+      {/* Owner 2026-11-29: first, a way straight into the morning / evening adhkar page. */}
+      <h2 id="adhkar-sessions">{t(locale, "adhkar.morningEvening")}</h2>
+      <div className="grid adhkar-listen">
+        {(["morning", "evening"] as const).map((s) => (
+          <a
+            className="card tile"
+            key={s}
+            href={withBase(`${href(locale, "adhkar/sessions")}#${s}`)}
+            data-testid={`adhkar-open-${s}`}
+          >
+            <span className="tile-icon">
+              <Icon name={s === "morning" ? "sun" : "moon"} />
+            </span>
+            <span className="tile-text">
+              <strong>{t(locale, `adhkar.${s}Title`)}</strong>
+            </span>
+          </a>
+        ))}
+      </div>
       <h2 id="adhkar-daily">{t(locale, "adhkar.daily")}</h2>
       <ul className="tiles tiles-sm">{DAILY.map(chip)}</ul>
       <h2 id="adhkar-duas">{t(locale, "adhkar.duas")}</h2>
@@ -79,7 +98,7 @@ export function AdhkarHub({ locale }: { locale: Locale }) {
       <div className="grid adhkar-listen">
         {(["morning", "evening"] as const).map((s) => (
           // Owner 2026-11-27: the recording plays inside the morning / evening adhkar themselves.
-          <a className="card tile" key={s} href={`#${s}-listen`} data-testid={`adhkar-audio-${s}`}>
+          <a className="card tile" key={s} href={withBase(`${href(locale, "adhkar/sessions")}#${s}-listen`)} data-testid={`adhkar-audio-${s}`}>
             <span className="tile-icon">
               <Icon name="headphones" />
             </span>

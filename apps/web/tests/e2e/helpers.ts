@@ -19,6 +19,7 @@ export const MAIN_PAGES = [
   "page/3/",
   "more/",
   "adhkar/",
+  "adhkar/sessions/",
   "hisn/",
   "hisn/29/",
   "tasbih/",

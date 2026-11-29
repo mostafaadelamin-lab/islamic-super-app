@@ -12,7 +12,7 @@ test.describe("navigation & language", () => {
     for (const [menu, name, url, h1] of [
       ["The Quran", "Surahs", "/en/quran/", "Quran index"],
       ["Prayer", "Prayer times", "/en/prayer/", "Prayer times"],
-      ["Adhkar & duas", "Morning & evening adhkar", "/en/adhkar/", "Adhkar"],
+      ["Adhkar & duas", "Morning and evening adhkar", "/en/adhkar/sessions/", "Morning and evening adhkar"],
       ["The Quran", "Search the Quran", "/en/search/", "Search the Quran"],
       ["The Quran", "Bookmarks", "/en/bookmarks/", "Bookmarks"],
       ["About", "Settings", "/en/settings/", "Settings"],

@@ -157,8 +157,9 @@ const EXTRA: Readonly<Record<string, ExtraItem>> = {
   },
   "adhkar-sessions": {
     path: "adhkar-sessions",
-    page: "adhkar",
-    hash: "adhkar-sessions",
+    // A page of its own since 2026-11-29 (owner: only the صباح / مساء adhkar, not the whole hub).
+    page: "adhkar/sessions",
+    hash: "",
     title: "adhkar.morningEvening",
     sub: "menu.adhkarSessionsSub",
     icon: "dua",
