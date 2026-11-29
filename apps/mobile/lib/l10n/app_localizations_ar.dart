@@ -5001,4 +5001,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatYearPassed => 'مرّ عام هجري كامل منذ بلغ مالي النصاب';
+
+  @override
+  String get widgetsMoreTitle => 'ويدجت أخرى';
+
+  @override
+  String get widgetsMoreBody => 'ضيفها من قائمة الويدجت في الشاشة الرئيسية، أو من الأزرار دي.';
+
+  @override
+  String get widgetHijri => 'التاريخ الهجري';
+
+  @override
+  String get widgetAyah => 'آية';
+
+  @override
+  String get widgetDhikr => 'ذِكر';
+
+  @override
+  String get widgetMushaf => 'المصحف والختمة';
+
+  @override
+  String get widgetSeasons => 'رمضان والعيد';
+
+  @override
+  String get widgetTimeDhikr => 'ذِكر الوقت';
+
+  @override
+  String get widgetAllTimes => 'المواقيت كاملة';
+
+  @override
+  String get widgetAyahBookmarks => 'آية الويدجت من علاماتي';
+
+  @override
+  String get widgetAyahBookmarksHint => 'بدل الآيات المختارة، تتغير كل ساعة بين الآيات اللي عليها علامة في المصحف.';
 }

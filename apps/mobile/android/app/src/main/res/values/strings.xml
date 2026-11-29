@@ -3,4 +3,18 @@
     <string name="app_name">Rattil wa Salli</string>
     <string name="prayer_widget_description">Hijri date, time and the next prayer</string>
     <string name="prayer_widget_medium_description">All prayer times, Hijri and Gregorian date</string>
+    <string name="widget_hijri_label">Hijri date</string>
+    <string name="widget_hijri_description">Hijri day, month and year with the Gregorian date</string>
+    <string name="widget_ayah_label">Ayah</string>
+    <string name="widget_ayah_description">An ayah of the Quran in the Mushaf font, a new one every hour</string>
+    <string name="widget_dhikr_label">Dhikr</string>
+    <string name="widget_dhikr_description">A dhikr from the app, a new one every hour</string>
+    <string name="widget_mushaf_label">Mushaf &amp; khatma</string>
+    <string name="widget_mushaf_description">Your last page and khatma progress</string>
+    <string name="widget_seasons_label">Ramadan &amp; Eid</string>
+    <string name="widget_seasons_description">Days left to Ramadan, Eid al-Fitr and Eid al-Adha</string>
+    <string name="widget_time_dhikr_label">Dhikr of the time</string>
+    <string name="widget_time_dhikr_description">Morning, evening and sleep adhkar at their time, and what comes next</string>
+    <string name="widget_all_times_label">All times</string>
+    <string name="widget_all_times_description">All times, midnight, the last third and the countdown</string>
 </resources>

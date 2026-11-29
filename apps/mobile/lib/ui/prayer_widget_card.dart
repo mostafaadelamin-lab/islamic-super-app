@@ -61,9 +61,9 @@ class _PrayerWidgetCardState extends State<PrayerWidgetCard> with WidgetsBinding
     });
   }
 
-  Future<void> _add() async {
+  Future<void> _add([String provider = HomeWidgetSync.androidMediumProvider]) async {
     try {
-      await HomeWidget.requestPinWidget(qualifiedAndroidName: HomeWidgetSync.androidMediumProvider);
+      await HomeWidget.requestPinWidget(qualifiedAndroidName: provider);
     } catch (e) {
       debugPrint('pin widget: $e');
     }
@@ -107,6 +107,49 @@ class _PrayerWidgetCardState extends State<PrayerWidgetCard> with WidgetsBinding
           const SizedBox(height: DesignTokens.spaceXs),
           Text(l.setupLockIos, style: small),
         ],
+        // The seven widgets of 2026-11-29.
+        const Divider(height: DesignTokens.spaceLg),
+        Text(l.widgetsMoreTitle, style: theme.textTheme.titleSmall),
+        const SizedBox(height: DesignTokens.spaceXs),
+        Text(
+          d.isAndroid && _canPin ? l.widgetsMoreBody : (d.isIos ? l.setupWidgetIos : l.setupWidgetAndroidManual),
+          style: small,
+        ),
+        const SizedBox(height: DesignTokens.spaceSm),
+        Wrap(
+          spacing: DesignTokens.spaceSm,
+          runSpacing: DesignTokens.spaceXs,
+          children: [
+            for (final (i, label) in [
+              l.widgetHijri,
+              l.widgetAyah,
+              l.widgetDhikr,
+              l.widgetMushaf,
+              l.widgetSeasons,
+              l.widgetTimeDhikr,
+              l.widgetAllTimes,
+            ].indexed)
+              d.isAndroid && _canPin
+                  ? ActionChip(
+                      key: Key('addWidget$i'),
+                      avatar: const RIcon(RIcons.plus, size: 18),
+                      label: Text(label),
+                      onPressed: () => _add(HomeWidgetSync.androidExtraProviders[i]),
+                    )
+                  : Chip(key: Key('widgetName$i'), label: Text(label)),
+          ],
+        ),
+        ListenableBuilder(
+          listenable: s.settings,
+          builder: (context, _) => SwitchListTile(
+            key: const Key('widgetAyahBookmarks'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.widgetAyahBookmarks),
+            subtitle: Text(l.widgetAyahBookmarksHint, style: small),
+            value: s.settings.widgetAyahFromBookmarks,
+            onChanged: s.settings.setWidgetAyahFromBookmarks,
+          ),
+        ),
         if (d.isAndroid)
           ListenableBuilder(
             listenable: s.settings,

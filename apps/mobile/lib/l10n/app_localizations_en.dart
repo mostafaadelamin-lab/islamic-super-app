@@ -5029,4 +5029,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatYearPassed => 'A full Hijri year has passed since my wealth reached the nisab';
+
+  @override
+  String get widgetsMoreTitle => 'More widgets';
+
+  @override
+  String get widgetsMoreBody => 'Add them from the home screen\'s widget list, or with these buttons.';
+
+  @override
+  String get widgetHijri => 'Hijri date';
+
+  @override
+  String get widgetAyah => 'Ayah';
+
+  @override
+  String get widgetDhikr => 'Dhikr';
+
+  @override
+  String get widgetMushaf => 'Mushaf & khatma';
+
+  @override
+  String get widgetSeasons => 'Ramadan & Eid';
+
+  @override
+  String get widgetTimeDhikr => 'Dhikr of the time';
+
+  @override
+  String get widgetAllTimes => 'All times';
+
+  @override
+  String get widgetAyahBookmarks => 'Ayah widget: my bookmarks';
+
+  @override
+  String get widgetAyahBookmarksHint =>
+      'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.';
 }
