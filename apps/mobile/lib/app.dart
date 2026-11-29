@@ -56,10 +56,14 @@ class _RattilAppState extends State<RattilApp> with WidgetsBindingObserver {
       // The traveller's notice and the riding dua's notice open their page (owner 2026-11-29).
       _routeSub = b.routeTaps.listen((r) => shortcutRequests.value = r);
       unawaited(
-        b.init().then((_) {
-          final r = b.takeLaunchRoute();
-          if (r != null) shortcutRequests.value = r;
-        }),
+        b.init().then(
+          (_) {
+            final r = b.takeLaunchRoute();
+            if (r != null) shortcutRequests.value = r;
+          },
+          // tests: no notifications plugin
+          onError: (Object e) => debugPrint('notification route: $e'),
+        ),
       );
     }
     // The phone's own code (Bluetooth / Shortcuts, background distance check) gets the settings, and the

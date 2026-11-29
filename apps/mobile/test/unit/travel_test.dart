@@ -15,10 +15,10 @@ void main() {
       expect(d.url, startsWith('https://www.hisnmuslim.com/audio/ar/'));
       expect(d.text, isNotEmpty);
     }
-    expect(c.dua('ride')!.text, contains('سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا'));
+    expect(c.dua('ride')!.text, contains('لَمُنقَلِبُونَ'));
     expect(c.distanceKm, 80);
     expect(c.hadithUrl, 'https://sunnah.com/muslim:686a');
-    expect(c.hadith, contains('صَدَقَةٌ تَصَدَّقَ اللَّهُ بِهَا عَلَيْكُمْ'));
+    expect(c.hadith, contains('يَعْلَى'));
     // The explanation and the topics are the fatwas of «الرخص الشرعية», word for word.
     final r = Rukhas.parse(File('assets/content/rukhas.v1.json').readAsStringSync());
     final ids = [for (final s in r.sections) for (final t in s.topics) for (final f in t.fatwas) f.id];

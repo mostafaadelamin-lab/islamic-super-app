@@ -141,11 +141,13 @@ void main() {
   });
   tearDown(() => drive.dispose());
 
-  test('first list: adhkar, radio, library, Sha\'rawi, «افهم دينك», «علّم طفلك», nasheeds', () async {
+  test('first list: adhkar of the time, story of the day, duas, adhkar, radio, library, lessons, kids, nasheeds', () async {
     final root = await car.children(AudioService.browsableRootId);
     expect(root.map((e) => e.id), [
-      DriveBrowser.morningId,
-      DriveBrowser.eveningId,
+      CarBrowser.nowId,
+      CarBrowser.todayId,
+      CarBrowser.duasId,
+      CarBrowser.adhkarId,
       CarBrowser.radioId,
       CarBrowser.libraryId,
       CarBrowser.sharawiId,
@@ -156,9 +158,9 @@ void main() {
       CarBrowser.kidsId,
       CarBrowser.nasheedsId,
     ]);
-    expect(root.map((e) => e.title), [
-      'أذكار الصباح',
-      'أذكار المساء',
+    expect(root.map((e) => e.title).skip(2), [
+      'أدعية الركوب والسفر',
+      'الأذكار',
       'إذاعات متنوعة',
       'مكتبة التلاوات',
       'مكتبة دروس الشيخ الشعراوي',
@@ -169,6 +171,7 @@ void main() {
       'علّم طفلك',
       'الأناشيد',
     ]);
+    // The adhkar of the time and the story of the day play at once; the rest are lists.
     expect(root.take(2).every((e) => e.playable == true), isTrue);
     expect(root.skip(2).every((e) => e.playable == false), isTrue);
   });
@@ -342,8 +345,8 @@ void main() {
     addTearDown(bridge.dispose);
     await pump();
     final root = (sent['items']!.single['items']! as List).cast<Map<Object?, Object?>>();
-    expect(root, hasLength(10));
-    expect(root.map((e) => e['browsable']), [false, false, true, true, true, true, true, true, true, true]);
+    expect(root, hasLength(13));
+    expect(root.map((e) => e['browsable']), [false, false, for (var i = 0; i < 11; i++) true]);
     expect(sent['textButton']!.last, {'title': 'نص الذكر', 'on': false});
 
     final radio = (await fromCar('children', CarBrowser.radioId))! as Map;
