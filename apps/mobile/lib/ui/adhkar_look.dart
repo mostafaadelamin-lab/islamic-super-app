@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_services.dart';
 import '../data/settings.dart';
 import '../theme/design_tokens.dart';
+import 'adhkar_ornaments.dart';
 import 'l10n_ext.dart';
 import 'r_icon.dart';
 import 'review_notice.dart';
@@ -11,22 +12,34 @@ import 'review_notice.dart';
 /// the view, the page background (our own colours), tashkeel on/off and the text size.
 
 class AdhkarBg {
-  const AdhkarBg(this.id, this.colors, {this.dark = false});
+  const AdhkarBg(this.id, this.colors, {this.dark = false, this.ornament});
   final String id;
   final List<Color> colors;
   final bool dark;
+
+  /// The ornamented themes (owner 2026-11-29): patterned page, decorated card and a ring around the counter.
+  final AdhkarOrnament? ornament;
 }
 
+AdhkarBg _ornamented(String id) {
+  final o = adhkarOrnaments[id]!;
+  return AdhkarBg(id, [o.bgTop, o.bgBottom], dark: o.dark, ornament: o);
+}
+
+/// The ornamented themes, in the owner's mockup order (1–5).
+final adhkarOrnamentedBackgrounds = <AdhkarBg>[for (final id in adhkarOrnaments.keys) _ornamented(id)];
+
 /// '' = the app's own colours.
-const adhkarBackgrounds = <AdhkarBg>[
-  AdhkarBg('', []),
-  AdhkarBg('night', [Color(0xFF181C22), Color(0xFF0B0D10)], dark: true),
-  AdhkarBg('azure', [Color(0xFF1E4A7C), Color(0xFF0E2747)], dark: true),
-  AdhkarBg('emerald', [Color(0xFF21735A), Color(0xFF0F3D30)], dark: true),
-  AdhkarBg('sand', [Color(0xFFFFF7E6), Color(0xFFF1DDB4)]),
-  AdhkarBg('sky', [Color(0xFFE6F4FA), Color(0xFFBFE2F0)]),
-  AdhkarBg('lavender', [Color(0xFFF1ECFA), Color(0xFFD9CDEF)]),
-  AdhkarBg('sunset', [Color(0xFFFBE3CF), Color(0xFFE8B9A8)]),
+final adhkarBackgrounds = <AdhkarBg>[
+  ...adhkarOrnamentedBackgrounds,
+  const AdhkarBg('', []),
+  const AdhkarBg('night', [Color(0xFF181C22), Color(0xFF0B0D10)], dark: true),
+  const AdhkarBg('azure', [Color(0xFF1E4A7C), Color(0xFF0E2747)], dark: true),
+  const AdhkarBg('emerald', [Color(0xFF21735A), Color(0xFF0F3D30)], dark: true),
+  const AdhkarBg('sand', [Color(0xFFFFF7E6), Color(0xFFF1DDB4)]),
+  const AdhkarBg('sky', [Color(0xFFE6F4FA), Color(0xFFBFE2F0)]),
+  const AdhkarBg('lavender', [Color(0xFFF1ECFA), Color(0xFFD9CDEF)]),
+  const AdhkarBg('sunset', [Color(0xFFFBE3CF), Color(0xFFE8B9A8)]),
 ];
 
 AdhkarBg? adhkarBgOf(String id) => adhkarBackgrounds.where((b) => b.id == id && id.isNotEmpty).firstOrNull;
@@ -41,6 +54,11 @@ String adhkarBgName(BuildContext context, String id) {
     'sky' => l.adhkarBgSky,
     'lavender' => l.adhkarBgLavender,
     'sunset' => l.adhkarBgSunset,
+    'gold' => l.adhkarOrnGold,
+    'blossom' => l.adhkarOrnBlossom,
+    'coral' => l.adhkarOrnCoral,
+    'indigo' => l.adhkarOrnIndigo,
+    'teal' => l.adhkarOrnTeal,
     _ => l.adhkarBgApp,
   };
 }
@@ -82,10 +100,28 @@ class AdhkarLook extends StatelessWidget {
         final bg = adhkarBgOf(settings.adhkarBg);
         if (bg == null) return child;
         final base = Theme.of(context);
-        final scheme = ColorScheme.fromSeed(
-          seedColor: bg.colors.first,
+        final o = bg.ornament;
+        var scheme = ColorScheme.fromSeed(
+          seedColor: o?.accent ?? bg.colors.first,
           brightness: bg.dark ? Brightness.dark : Brightness.light,
         );
+        if (o != null) {
+          scheme = scheme.copyWith(
+            primary: o.accent,
+            onPrimary: o.dark ? o.buttonInk : o.card,
+            secondary: o.accent,
+            surface: o.card,
+            onSurface: o.ink,
+            onSurfaceVariant: o.ink.withValues(alpha: .75),
+            primaryContainer: o.button,
+            onPrimaryContainer: o.buttonInk,
+            secondaryContainer: o.tool,
+            onSecondaryContainer: o.toolInk,
+            surfaceContainer: Color.lerp(o.card, o.bgBottom, .5),
+            surfaceContainerHigh: o.tool,
+            outlineVariant: o.cardBorder,
+          );
+        }
         final theme = base.copyWith(
           colorScheme: scheme,
           scaffoldBackgroundColor: Colors.transparent,
@@ -93,17 +129,44 @@ class AdhkarLook extends StatelessWidget {
             backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
             foregroundColor: scheme.onSurface,
+            // The title kept the app's dark ink on the dark backgrounds.
+            titleTextStyle: (base.appBarTheme.titleTextStyle ?? base.textTheme.titleLarge)?.copyWith(
+              color: scheme.onSurface,
+            ),
           ),
-          cardTheme: base.cardTheme.copyWith(color: scheme.surface.withValues(alpha: bg.dark ? 0.35 : 0.7)),
+          cardTheme: base.cardTheme.copyWith(
+            color: o?.card ?? scheme.surface.withValues(alpha: bg.dark ? 0.35 : 0.7),
+            surfaceTintColor: o == null ? null : Colors.transparent,
+            shape: o == null
+                ? null
+                : RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+                    side: BorderSide(color: o.cardBorder, width: 1.5),
+                  ),
+          ),
           textTheme: base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface),
           iconTheme: base.iconTheme.copyWith(color: scheme.onSurface),
+          progressIndicatorTheme: o == null
+              ? null
+              : ProgressIndicatorThemeData(color: o.accent, linearTrackColor: o.ink.withValues(alpha: .14)),
         );
+        Widget page = Theme(data: theme, child: child);
+        if (o != null) {
+          page = AdhkarOrnamentScope(
+            ornament: o,
+            child: CustomPaint(
+              key: const Key('adhkarOrnamentBg'),
+              painter: OrnamentPatternPainter(o.pattern, o.pat.withValues(alpha: o.patOpacity)),
+              child: page,
+            ),
+          );
+        }
         return DecoratedBox(
           key: Key('adhkarBg-${bg.id}'),
           decoration: BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: bg.colors),
           ),
-          child: Theme(data: theme, child: child),
+          child: page,
         );
       },
     );
@@ -153,6 +216,70 @@ class AdhkarSettingsSheet extends StatelessWidget {
     final settings = context.services.settings;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    Widget grid(List<AdhkarBg> list) => GridView.count(
+      crossAxisCount: 4,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: DesignTokens.spaceSm,
+      crossAxisSpacing: DesignTokens.spaceSm,
+      childAspectRatio: 0.95,
+      children: [
+        for (final b in list)
+          () {
+            final on = settings.adhkarBg == b.id;
+            return InkWell(
+              key: Key('adhkarBgPick-${b.id.isEmpty ? 'app' : b.id}'),
+              borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+              onTap: () => settings.setAdhkarBg(b.id),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                        color: b.colors.isEmpty ? scheme.surface : null,
+                        gradient: b.colors.isEmpty
+                            ? null
+                            : LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: b.colors),
+                        border: Border.all(color: on ? scheme.secondary : scheme.outlineVariant, width: on ? 3 : 1),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (b.ornament case final o?) ...[
+                            CustomPaint(
+                              painter: OrnamentPatternPainter(
+                                o.pattern,
+                                o.pat.withValues(alpha: o.patOpacity * 1.6),
+                                scale: .5,
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(6),
+                              child: CustomPaint(painter: OrnamentRingPainter(o)),
+                            ),
+                          ],
+                          if (on)
+                            Align(
+                              alignment: AlignmentDirectional.bottomStart,
+                              child: Padding(
+                                padding: const EdgeInsets.all(4),
+                                child: RIcon(RIcons.checkCircle, size: 20, color: scheme.secondary),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(adhkarBgName(context, b.id), style: theme.textTheme.labelSmall, maxLines: 1),
+                ],
+              ),
+            );
+          }(),
+      ],
+    );
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) => SafeArea(
@@ -191,59 +318,13 @@ class AdhkarSettingsSheet extends StatelessWidget {
               ],
               Text(l.adhkarSettingsBg, style: theme.textTheme.titleSmall),
               const SizedBox(height: DesignTokens.spaceXs),
-              GridView.count(
-                crossAxisCount: 4,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: DesignTokens.spaceSm,
-                crossAxisSpacing: DesignTokens.spaceSm,
-                childAspectRatio: 0.95,
-                children: [
-                  for (final b in adhkarBackgrounds)
-                    () {
-                      final on = settings.adhkarBg == b.id;
-                      return InkWell(
-                        key: Key('adhkarBgPick-${b.id.isEmpty ? 'app' : b.id}'),
-                        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                        onTap: () => settings.setAdhkarBg(b.id),
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                                  color: b.colors.isEmpty ? scheme.surface : null,
-                                  gradient: b.colors.isEmpty
-                                      ? null
-                                      : LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: b.colors,
-                                        ),
-                                  border: Border.all(
-                                    color: on ? scheme.secondary : scheme.outlineVariant,
-                                    width: on ? 3 : 1,
-                                  ),
-                                ),
-                                child: on
-                                    ? Align(
-                                        alignment: AlignmentDirectional.bottomStart,
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(4),
-                                          child: RIcon(RIcons.checkCircle, size: 20, color: scheme.secondary),
-                                        ),
-                                      )
-                                    : null,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(adhkarBgName(context, b.id), style: theme.textTheme.labelSmall, maxLines: 1),
-                          ],
-                        ),
-                      );
-                    }(),
-                ],
-              ),
+              Text(l.adhkarOrnOrnamented, style: theme.textTheme.labelLarge),
+              const SizedBox(height: DesignTokens.spaceXs),
+              grid(adhkarOrnamentedBackgrounds),
+              const SizedBox(height: DesignTokens.spaceSm),
+              Text(l.adhkarOrnPlain, style: theme.textTheme.labelLarge),
+              const SizedBox(height: DesignTokens.spaceXs),
+              grid(adhkarBackgrounds.where((b) => b.ornament == null).toList()),
               const SizedBox(height: DesignTokens.spaceSm),
               SwitchListTile(
                 key: const Key('adhkarSettingsTashkeel'),

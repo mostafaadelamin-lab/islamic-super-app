@@ -2,10 +2,14 @@
  * «إعدادات الأذكار» (owner 2026-11-27, same as the app): the adhkar pages' background (our own colours),
  * tashkeel on/off (display only) and the text size. Kept in this browser only.
  */
+import { ORNAMENT_IDS } from "./adhkar-ornaments";
 import { createStore } from "./store";
 
-export const ADHKAR_BGS = ["", "night", "azure", "emerald", "sand", "sky", "lavender", "sunset"] as const;
+export const PLAIN_BGS = ["", "night", "azure", "emerald", "sand", "sky", "lavender", "sunset"] as const;
+/** Owner 2026-11-29: the ornamented themes come first; «ذهبي رملي» is the default until the reader picks another. */
+export const ADHKAR_BGS = [...ORNAMENT_IDS, ...PLAIN_BGS] as const;
 export type AdhkarBg = (typeof ADHKAR_BGS)[number];
+export const DEFAULT_BG: AdhkarBg = "gold";
 export const SCALE_MIN = 0.8;
 export const SCALE_MAX = 1.8;
 
@@ -14,11 +18,12 @@ export interface AdhkarLook {
   tashkeel: boolean;
   scale: number;
 }
-export const DEFAULT_LOOK: AdhkarLook = { bg: "", tashkeel: true, scale: 1 };
+export const DEFAULT_LOOK: AdhkarLook = { bg: DEFAULT_BG, tashkeel: true, scale: 1 };
 
 export function sanitizeLook(raw: unknown): AdhkarLook {
   const r = typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
-  const bg = (ADHKAR_BGS as readonly unknown[]).includes(r.bg) ? (r.bg as AdhkarBg) : "";
+  // A reader who never chose keeps the default; '' is the explicit «عادي» (the site's own colours).
+  const bg = (ADHKAR_BGS as readonly unknown[]).includes(r.bg) ? (r.bg as AdhkarBg) : DEFAULT_BG;
   const scale =
     typeof r.scale === "number" && Number.isFinite(r.scale)
       ? Math.min(SCALE_MAX, Math.max(SCALE_MIN, r.scale))

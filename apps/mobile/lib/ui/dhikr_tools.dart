@@ -6,6 +6,7 @@ import '../app_services.dart';
 import '../theme/design_tokens.dart';
 import 'contact_screen.dart';
 import 'adhkar_celebration.dart';
+import 'adhkar_ornaments.dart';
 import 'l10n_ext.dart';
 import 'r_icon.dart';
 
@@ -88,7 +89,10 @@ class TintedAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final orn = AdhkarOrnament.of(context);
     final (bg, fg) = switch (tint) {
+      // The ornamented adhkar themes (owner 2026-11-29) tint every tool alike.
+      _ when orn != null => (orn.tool, orn.toolInk),
       ActionTint.gold => (scheme.secondary, scheme.onPrimary),
       ActionTint.navy => (scheme.primary, scheme.onPrimary),
       ActionTint.soft => (scheme.secondaryContainer, scheme.secondary),

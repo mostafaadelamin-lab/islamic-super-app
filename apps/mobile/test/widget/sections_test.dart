@@ -102,6 +102,7 @@ void main() {
       await tester.tap(find.text('الصباح'));
       await tester.pumpAndSettle();
       expect(state.session, AdhkarSession.morning);
+      await tester.scrollUntilVisible(find.byKey(const Key('dhikr-6')), 300);
       expect(find.byKey(const Key('dhikr-6')), findsOneWidget);
       expect(app.services.adhkar.progress(AdhkarSession.evening).completedItems, 0);
     });
@@ -533,7 +534,10 @@ void main() {
       final next = find.byKey(const Key('stepNext-tamattu'));
       for (var n = 0; n < arafah; n++) {
         // the step's own list (steps quote sunnah.com's longer wording since 1.2.25)
-        final list = find.descendant(of: find.byKey(const Key('pilgrimage-tamattu')), matching: find.byType(Scrollable));
+        final list = find.descendant(
+          of: find.byKey(const Key('pilgrimage-tamattu')),
+          matching: find.byType(Scrollable),
+        );
         await tester.scrollUntilVisible(next, 600, scrollable: list.first);
         await tester.ensureVisible(next);
         await tester.pumpAndSettle();

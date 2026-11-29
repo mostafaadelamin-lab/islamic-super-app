@@ -645,7 +645,9 @@ class SettingsController extends ChangeNotifier {
   }
 
   /// «إعدادات الأذكار» (owner 2026-11-27): background of the adhkar pages ('' = the app's own colours).
-  String get adhkarBg => _prefs.getString('adhkar.bg') ?? '';
+  /// Owner 2026-11-29: the ornamented «ذهبي رملي» is the default until the user picks another.
+  String get adhkarBg => _prefs.getString('adhkar.bg') ?? adhkarBgDefault;
+  static const adhkarBgDefault = 'gold';
   Future<void> setAdhkarBg(String v) async {
     await _prefs.setString('adhkar.bg', v);
     notifyListeners();

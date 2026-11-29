@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AdhkarView } from "@/components/AdhkarView";
-import { adhkarLookStore, dhikrShown } from "@/lib/adhkar-look";
+import { adhkarLookStore, dhikrShown, sanitizeLook } from "@/lib/adhkar-look";
+import { ORNAMENT_IDS } from "@/lib/adhkar-ornaments";
 import { adhkarViewStore } from "@/lib/dhikr-share";
 
 const ITEMS = ["أَعُوذُ بِاللَّهِ ﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ﴾", "رَضِيتُ بِاللَّهِ رَبًّا"];
@@ -28,6 +29,28 @@ describe("«إعدادات الأذكار» and listening in the page (owner 202
     expect(screen.getByTestId("adhkar-bg-azure").getAttribute("style")).toContain("--dhikr-scale: 1.5");
     await userEvent.click(screen.getByTestId("adhkar-settings-close"));
     expect(screen.queryByTestId("adhkar-settings")).toBeNull();
+    act(() => adhkarLookStore.set(() => adhkarLookStore.defaultValue));
+  });
+
+  it("the ornamented themes (owner 2026-11-29): «ذهبي رملي» by default, five to pick, their own page CSS", async () => {
+    expect(adhkarLookStore.get().bg).toBe("gold");
+    expect(sanitizeLook({}).bg).toBe("gold");
+    expect(sanitizeLook({ bg: "" }).bg).toBe("");
+    const { container } = render(<AdhkarView locale="ar" items={ITEMS} />);
+    expect(screen.getByTestId("adhkar-bg-gold")).toBeInTheDocument();
+    const css = container.querySelector("style")?.textContent ?? "";
+    for (const id of ORNAMENT_IDS) {
+      expect(css).toContain(`.adhkar-look.bg-${id} .counter`);
+      expect(css).toContain(`.swatch.bg-${id}`);
+    }
+    await userEvent.click(screen.getByTestId("adhkar-settings-open"));
+    const group = screen.getByTestId("adhkar-bg-ornamented");
+    expect(group.querySelectorAll("button")).toHaveLength(5);
+    expect(screen.getByText("كحلي مزخرف")).toBeInTheDocument();
+    await userEvent.click(screen.getByTestId("adhkar-bg-pick-indigo"));
+    expect(screen.getByTestId("adhkar-bg-indigo")).toBeInTheDocument();
+    await userEvent.click(screen.getByTestId("adhkar-bg-pick-app"));
+    expect(adhkarLookStore.get().bg).toBe("");
     act(() => adhkarLookStore.set(() => adhkarLookStore.defaultValue));
   });
 

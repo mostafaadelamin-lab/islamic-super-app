@@ -1082,6 +1082,48 @@ abstract class AppLocalizations {
   /// **'Saved on your phone; plays without internet.'**
   String get adhkarOfflineNote;
 
+  /// shared key "adhkar.orn.blossom"
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender blossom'**
+  String get adhkarOrnBlossom;
+
+  /// shared key "adhkar.orn.coral"
+  ///
+  /// In en, this message translates to:
+  /// **'Soft coral'**
+  String get adhkarOrnCoral;
+
+  /// shared key "adhkar.orn.gold"
+  ///
+  /// In en, this message translates to:
+  /// **'Golden sand'**
+  String get adhkarOrnGold;
+
+  /// shared key "adhkar.orn.indigo"
+  ///
+  /// In en, this message translates to:
+  /// **'Ornate navy'**
+  String get adhkarOrnIndigo;
+
+  /// shared key "adhkar.orn.ornamented"
+  ///
+  /// In en, this message translates to:
+  /// **'Ornamented'**
+  String get adhkarOrnOrnamented;
+
+  /// shared key "adhkar.orn.plain"
+  ///
+  /// In en, this message translates to:
+  /// **'Plain colours'**
+  String get adhkarOrnPlain;
+
+  /// shared key "adhkar.orn.teal"
+  ///
+  /// In en, this message translates to:
+  /// **'Calm teal'**
+  String get adhkarOrnTeal;
+
   /// shared key "adhkar.percentDone"
   ///
   /// In en, this message translates to:

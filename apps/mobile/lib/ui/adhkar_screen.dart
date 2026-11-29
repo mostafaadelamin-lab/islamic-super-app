@@ -21,6 +21,7 @@ import 'r_icon.dart';
 import 'ruqyah_screen.dart';
 import 'adhkar_audio.dart';
 import 'adhkar_look.dart';
+import 'adhkar_ornaments.dart';
 import 'shell_back.dart';
 
 /// The Adhkar tab: a vertical list of the daily adhkar (morning, evening,
@@ -449,7 +450,50 @@ class _DhikrCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final done = progress.isDone(dhikr);
     final remaining = progress.remaining(dhikr);
-    return Card(
+    // Owner 2026-11-29: the ornamented themes decorate the card corners and put the counter in a patterned
+    // panel inside an ornamental ring.
+    final orn = AdhkarOrnament.of(context);
+    final counter = Center(
+      child: Container(
+        key: Key('dhikrCount-${dhikr.index}'),
+        width: big ? 170 : 96,
+        height: big ? 170 : 96,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: done ? scheme.primary : scheme.primaryContainer,
+          border: Border.all(color: orn?.o2 ?? scheme.secondary.withValues(alpha: 0.6), width: orn == null ? 4 : 5),
+          boxShadow: [
+            BoxShadow(
+              color: orn == null ? scheme.primary.withValues(alpha: 0.18) : Colors.black26,
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: done
+            ? RIcon(RIcons.check, size: big ? 64 : 40, color: scheme.onPrimary)
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    context.num('${dhikr.meta.count - remaining}'),
+                    style: TextStyle(
+                      fontSize: big ? 52 : 30,
+                      fontWeight: FontWeight.w700,
+                      color: scheme.onPrimaryContainer,
+                      height: 1.1,
+                    ),
+                  ),
+                  Text(
+                    '/ ${context.num('${dhikr.meta.count}')}',
+                    style: TextStyle(fontSize: big ? 18 : 14, color: scheme.onPrimaryContainer),
+                  ),
+                ],
+              ),
+      ),
+    );
+    final card = Card(
       key: Key('dhikr-${dhikr.index}'),
       margin: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, 0),
       color: done ? scheme.surfaceContainer : null,
@@ -460,127 +504,98 @@ class _DhikrCard extends StatelessWidget {
             )
           : null,
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          MergeSemantics(
-            child: InkWell(
-              key: Key('dhikrTap-${dhikr.index}'),
-              onTap: done
-                  ? null
-                  : () {
-                      HapticFeedback.selectionClick();
-                      s.adhkar.tap(session, dhikr);
-                    },
-              child: Padding(
-                padding: const EdgeInsets.all(DesignTokens.spaceLg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (big && dhikr.custom)
-                      const Align(alignment: AlignmentDirectional.centerStart, child: CustomAdhkarTag()),
-                    if (big)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: DesignTokens.spaceSm),
-                        child: Text(
-                          l.adhkarRepeatTimes(context.num(dhikr.meta.count)),
-                          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary),
+      child: _withCorners(
+        orn,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            MergeSemantics(
+              child: InkWell(
+                key: Key('dhikrTap-${dhikr.index}'),
+                onTap: done
+                    ? null
+                    : () {
+                        HapticFeedback.selectionClick();
+                        s.adhkar.tap(session, dhikr);
+                      },
+                child: Padding(
+                  padding: const EdgeInsets.all(DesignTokens.spaceLg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (big && dhikr.custom)
+                        const Align(alignment: AlignmentDirectional.centerStart, child: CustomAdhkarTag()),
+                      if (big)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: DesignTokens.spaceSm),
+                          child: Text(
+                            l.adhkarRepeatTimes(context.num(dhikr.meta.count)),
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.primary),
+                          ),
                         ),
+                      Text(
+                        dhikrShown(dhikr.text, tashkeel: s.settings.adhkarTashkeel),
+                        textDirection: TextDirection.rtl,
+                        style: dhikrStyle(context, size: big ? 24 : 18),
                       ),
-                    Text(
-                      dhikrShown(dhikr.text, tashkeel: s.settings.adhkarTashkeel),
-                      textDirection: TextDirection.rtl,
-                      style: dhikrStyle(context, size: big ? 24 : 18),
-                    ),
-                    const SizedBox(height: DesignTokens.spaceSm),
-                    if (!dhikr.custom)
-                      DhikrAudioUrl(
-                        pick: (m) => m.forDhikr(dhikr.index),
-                        builder: (context, url) => Center(
-                          child: DhikrListenButton(url: url, compact: !big),
+                      const SizedBox(height: DesignTokens.spaceSm),
+                      if (!dhikr.custom)
+                        DhikrAudioUrl(
+                          pick: (m) => m.forDhikr(dhikr.index),
+                          builder: (context, url) => Center(
+                            child: DhikrListenButton(url: url, compact: !big),
+                          ),
                         ),
+                      const SizedBox(height: DesignTokens.spaceMd),
+                      if (orn == null)
+                        counter
+                      else
+                        OrnamentCounterPanel(ornament: orn, ringSize: big ? 290 : 150, child: counter),
+                      const SizedBox(height: DesignTokens.spaceXs),
+                      Text(
+                        done ? l.adhkarDone : (big ? l.adhkarTapCounter : l.adhkarRemaining(context.num(remaining))),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
-                    const SizedBox(height: DesignTokens.spaceMd),
-                    Center(
-                      child: Container(
-                        key: Key('dhikrCount-${dhikr.index}'),
-                        width: big ? 170 : 96,
-                        height: big ? 170 : 96,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: done ? scheme.primary : scheme.primaryContainer,
-                          border: Border.all(color: scheme.secondary.withValues(alpha: 0.6), width: 4),
-                          boxShadow: [
-                            BoxShadow(
-                              color: scheme.primary.withValues(alpha: 0.18),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: done
-                            ? RIcon(RIcons.check, size: big ? 64 : 40, color: scheme.onPrimary)
-                            : Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    context.num('${dhikr.meta.count - remaining}'),
-                                    style: TextStyle(
-                                      fontSize: big ? 52 : 30,
-                                      fontWeight: FontWeight.w700,
-                                      color: scheme.onPrimaryContainer,
-                                      height: 1.1,
-                                    ),
-                                  ),
-                                  Text(
-                                    '/ ${context.num('${dhikr.meta.count}')}',
-                                    style: TextStyle(fontSize: big ? 18 : 14, color: scheme.onPrimaryContainer),
-                                  ),
-                                ],
-                              ),
-                      ),
-                    ),
-                    const SizedBox(height: DesignTokens.spaceXs),
-                    Text(
-                      done ? l.adhkarDone : (big ? l.adhkarTapCounter : l.adhkarRemaining(context.num(remaining))),
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          Builder(
-            builder: (context) {
-              // A dhikr the user wrote is not from Hisn al-Muslim.
-              final source = dhikr.custom
-                  ? l.adhkarMine
-                  : l.adhkarShareSourceSession(session == AdhkarSession.morning ? l.adhkarMorning : l.adhkarEvening);
-              return Wrap(
-                alignment: WrapAlignment.end,
-                children: [
-                  if (dhikr.custom)
-                    CustomDhikrTools(dhikr: dhikr, session: session)
-                  else
-                    DhikrHadithButton(key: Key('dhikrHadith-${dhikr.index}'), pick: (m) => m.forDhikr(dhikr.index)),
-                  CopyButton(text: dhikr.text, buttonKey: Key('dhikrCopy-${dhikr.index}')),
-                  DhikrActions(
-                    text: dhikr.text,
-                    source: source,
-                    where: '$source · ${context.num(progress.items.indexOf(dhikr) + 1)}',
-                    keyPrefix: 'dhikr${dhikr.index}',
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
+            Builder(
+              builder: (context) {
+                // A dhikr the user wrote is not from Hisn al-Muslim.
+                final source = dhikr.custom
+                    ? l.adhkarMine
+                    : l.adhkarShareSourceSession(session == AdhkarSession.morning ? l.adhkarMorning : l.adhkarEvening);
+                return Wrap(
+                  alignment: WrapAlignment.end,
+                  children: [
+                    if (dhikr.custom)
+                      CustomDhikrTools(dhikr: dhikr, session: session)
+                    else
+                      DhikrHadithButton(key: Key('dhikrHadith-${dhikr.index}'), pick: (m) => m.forDhikr(dhikr.index)),
+                    CopyButton(text: dhikr.text, buttonKey: Key('dhikrCopy-${dhikr.index}')),
+                    DhikrActions(
+                      text: dhikr.text,
+                      source: source,
+                      where: '$source · ${context.num(progress.items.indexOf(dhikr) + 1)}',
+                      keyPrefix: 'dhikr${dhikr.index}',
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
+    return card;
   }
 }
+
+Widget _withCorners(AdhkarOrnament? orn, Widget child) =>
+    orn == null ? child : OrnamentCorners(ornament: orn, child: child);
 
 /// Copies [text] and confirms with a snackbar.
 class CopyButton extends StatelessWidget {

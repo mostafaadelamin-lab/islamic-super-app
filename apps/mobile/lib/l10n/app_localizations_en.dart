@@ -565,6 +565,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhkarOfflineNote => 'Saved on your phone; plays without internet.';
 
   @override
+  String get adhkarOrnBlossom => 'Lavender blossom';
+
+  @override
+  String get adhkarOrnCoral => 'Soft coral';
+
+  @override
+  String get adhkarOrnGold => 'Golden sand';
+
+  @override
+  String get adhkarOrnIndigo => 'Ornate navy';
+
+  @override
+  String get adhkarOrnOrnamented => 'Ornamented';
+
+  @override
+  String get adhkarOrnPlain => 'Plain colours';
+
+  @override
+  String get adhkarOrnTeal => 'Calm teal';
+
+  @override
   String adhkarPercentDone(String p) {
     return '$p% done';
   }

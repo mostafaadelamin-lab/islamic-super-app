@@ -788,6 +788,34 @@
   "@adhkarOfflineNote": {
     "description": "shared key \"adhkar.offlineNote\""
   },
+  "adhkarOrnBlossom": "Lavender blossom",
+  "@adhkarOrnBlossom": {
+    "description": "shared key \"adhkar.orn.blossom\""
+  },
+  "adhkarOrnCoral": "Soft coral",
+  "@adhkarOrnCoral": {
+    "description": "shared key \"adhkar.orn.coral\""
+  },
+  "adhkarOrnGold": "Golden sand",
+  "@adhkarOrnGold": {
+    "description": "shared key \"adhkar.orn.gold\""
+  },
+  "adhkarOrnIndigo": "Ornate navy",
+  "@adhkarOrnIndigo": {
+    "description": "shared key \"adhkar.orn.indigo\""
+  },
+  "adhkarOrnOrnamented": "Ornamented",
+  "@adhkarOrnOrnamented": {
+    "description": "shared key \"adhkar.orn.ornamented\""
+  },
+  "adhkarOrnPlain": "Plain colours",
+  "@adhkarOrnPlain": {
+    "description": "shared key \"adhkar.orn.plain\""
+  },
+  "adhkarOrnTeal": "Calm teal",
+  "@adhkarOrnTeal": {
+    "description": "shared key \"adhkar.orn.teal\""
+  },
   "adhkarPercentDone": "{p}% done",
   "@adhkarPercentDone": {
     "description": "shared key \"adhkar.percentDone\"",

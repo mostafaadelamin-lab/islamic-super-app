@@ -562,6 +562,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adhkarOfflineNote => 'محفوظة على جهازك، تعمل بدون إنترنت.';
 
   @override
+  String get adhkarOrnBlossom => 'لافندر وزهور';
+
+  @override
+  String get adhkarOrnCoral => 'مرجاني ناعم';
+
+  @override
+  String get adhkarOrnGold => 'ذهبي رملي';
+
+  @override
+  String get adhkarOrnIndigo => 'كحلي مزخرف';
+
+  @override
+  String get adhkarOrnOrnamented => 'مزخرفة';
+
+  @override
+  String get adhkarOrnPlain => 'ألوان سادة';
+
+  @override
+  String get adhkarOrnTeal => 'فيروزي هادئ';
+
+  @override
   String adhkarPercentDone(String p) {
     return 'تم $p٪';
   }

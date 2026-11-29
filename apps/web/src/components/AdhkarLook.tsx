@@ -2,7 +2,21 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { t, type Locale } from "@/lib/i18n";
-import { ADHKAR_BGS, SCALE_MAX, SCALE_MIN, adhkarLookStore, dhikrShown } from "@/lib/adhkar-look";
+import {
+  PLAIN_BGS,
+  SCALE_MAX,
+  SCALE_MIN,
+  adhkarLookStore,
+  dhikrShown,
+  type AdhkarBg,
+} from "@/lib/adhkar-look";
+import {
+  ORNAMENT_CSS,
+  ORNAMENT_GROUPS,
+  ORNAMENT_IDS,
+  ORNAMENT_NAMES,
+  isOrnament,
+} from "@/lib/adhkar-ornaments";
 import { adhkarViewStore } from "@/lib/dhikr-share";
 import { useStore } from "@/hooks/useStore";
 import { Icon } from "./Icon";
@@ -16,6 +30,8 @@ export function AdhkarLookFrame({ children }: { children: React.ReactNode }) {
       data-testid={look.bg ? `adhkar-bg-${look.bg}` : undefined}
       style={{ "--dhikr-scale": String(look.scale) } as React.CSSProperties}
     >
+      {/* Owner 2026-11-29: the ornamented themes' own CSS, kept page-local. */}
+      <style dangerouslySetInnerHTML={{ __html: ORNAMENT_CSS }} />
       {children}
     </div>
   );
@@ -54,6 +70,22 @@ export function AdhkarSettings({
     return () => window.removeEventListener("keydown", esc);
   }, [open, onClose]);
   if (!open) return null;
+  const lang = locale === "ar" ? "ar" : "en";
+  const pick = (b: AdhkarBg): React.JSX.Element => (
+    <button
+      key={b || "app"}
+      type="button"
+      className={`bg-pick${look.bg === b ? " on" : ""}`}
+      aria-pressed={look.bg === b}
+      data-testid={`adhkar-bg-pick-${b || "app"}`}
+      onClick={() => adhkarLookStore.set((l) => ({ ...l, bg: b }))}
+    >
+      <span className={`swatch bg-${b || "app"}`} />
+      <span className="small">
+        {isOrnament(b) ? ORNAMENT_NAMES[b][lang] : t(locale, `adhkar.bg.${b || "app"}`)}
+      </span>
+    </button>
+  );
   // Outside the page's chosen background: the sheet keeps the site's own colours.
   return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
@@ -96,21 +128,12 @@ export function AdhkarSettings({
           </>
         ) : null}
         <h3>{t(locale, "adhkar.settingsBg")}</h3>
-        <div className="bg-picks">
-          {ADHKAR_BGS.map((b) => (
-            <button
-              key={b || "app"}
-              type="button"
-              className={`bg-pick${look.bg === b ? " on" : ""}`}
-              aria-pressed={look.bg === b}
-              data-testid={`adhkar-bg-pick-${b || "app"}`}
-              onClick={() => adhkarLookStore.set((l) => ({ ...l, bg: b }))}
-            >
-              <span className={`swatch bg-${b || "app"}`} />
-              <span className="small">{t(locale, `adhkar.bg.${b || "app"}`)}</span>
-            </button>
-          ))}
+        <p className="small muted">{ORNAMENT_GROUPS.ornamented[lang]}</p>
+        <div className="bg-picks" data-testid="adhkar-bg-ornamented">
+          {ORNAMENT_IDS.map(pick)}
         </div>
+        <p className="small muted">{ORNAMENT_GROUPS.plain[lang]}</p>
+        <div className="bg-picks">{PLAIN_BGS.map(pick)}</div>
         <label className="row" style={{ justifyContent: "space-between", marginTop: "0.75rem" }}>
           <span>
             <strong>{t(locale, "adhkar.settingsTashkeel")}</strong>
