@@ -128,5 +128,32 @@ ${sel} .counter.done { background: ${o.accent}; color: ${onAccent}; }
 .swatch.bg-${id} { background: ${ringUrl} center / 80% no-repeat, ${page}; }`;
 }
 
+/**
+ * Owner 2026-11-29 (live-site screenshots): the counter panel was a wide empty band on a computer, the five
+ * ornament pictures wrapped 4 + 1, and the settings sheet had no «تم» at the bottom. So: the panel is a
+ * centred medallion (smaller in «قائمة»), the five pictures share one row, and the sheet ends in a «تم» bar
+ * that stays in view; on a computer the sheet sits in the middle of the screen.
+ */
+const ORN = (rest: string): string => ORNAMENT_IDS.map((id) => `.adhkar-look.bg-${id} ${rest}`).join(", ");
+const LAYOUT_CSS = `${ORN(".dhikr-foot")} { width: 100%; max-width: 440px; margin-inline: auto; }
+${ORN(".dhikr-list.compact .dhikr-foot")} { max-width: 360px; min-height: 190px; background-size: 180px 180px, auto, auto; }
+${ORN(".dhikr-list.compact .counter")} { width: 100px; height: 100px; font-size: 24px; }
+.bg-picks.orn { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bg-picks.orn .small { font-size: 12px; line-height: 1.3; text-align: center; }
+.adhkar-settings { padding-bottom: 0; }
+.adhkar-settings .sheet-done {
+  position: sticky;
+  bottom: 0;
+  margin: var(--space-md) calc(-1 * var(--space-lg)) 0;
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+}
+.adhkar-settings .sheet-done .btn { width: 100%; justify-content: center; }
+@media (min-width: 700px) {
+  .sheet-backdrop:has(> .adhkar-settings) { align-items: center; padding: var(--space-md); }
+  .adhkar-settings { border-radius: 22px; max-height: min(86dvh, 820px); }
+}`;
+
 /** All the ornamented themes' CSS (scoped to .adhkar-look.bg-<id> and .swatch.bg-<id>), for one <style>. */
-export const ORNAMENT_CSS: string = ORNAMENT_IDS.map(themeCss).join("\n");
+export const ORNAMENT_CSS: string = [...ORNAMENT_IDS.map(themeCss), LAYOUT_CSS].join("\n");

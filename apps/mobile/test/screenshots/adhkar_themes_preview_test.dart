@@ -61,7 +61,15 @@ void main() {
     await tester.tap(find.byKey(const Key('adhkarSettings')));
     await tester.pumpAndSettle();
     await shot(tester, '06-app-settings-sheet');
-    await tester.tap(find.byKey(const Key('adhkarSettingsClose')));
+    // Owner 2026-11-29: the five ornamented pictures share one row, and «تم» closes the sheet.
+    final ys = adhkarOrnaments.keys
+        .map((id) => tester.getTopLeft(find.byKey(Key('adhkarBgPick-$id'))).dy.round())
+        .toSet();
+    expect(ys, hasLength(1));
+    expect(find.byKey(const Key('adhkarSettingsDone')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('adhkarSettingsDone')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('adhkarSettingsSheet')), findsNothing);
     await s.settings.setAdhkarCards(false);
     await s.settings.setAdhkarBg('indigo');
     await tester.pumpAndSettle();

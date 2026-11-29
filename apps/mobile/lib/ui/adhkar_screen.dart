@@ -550,7 +550,13 @@ class _DhikrCard extends StatelessWidget {
                       if (orn == null)
                         counter
                       else
-                        OrnamentCounterPanel(ornament: orn, ringSize: big ? 290 : 150, child: counter),
+                        // On a tablet the panel stays a centred medallion, not a wide band (owner 2026-11-29).
+                        Center(
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(maxWidth: big ? 440 : 360),
+                            child: OrnamentCounterPanel(ornament: orn, ringSize: big ? 290 : 150, child: counter),
+                          ),
+                        ),
                       const SizedBox(height: DesignTokens.spaceXs),
                       Text(
                         done ? l.adhkarDone : (big ? l.adhkarTapCounter : l.adhkarRemaining(context.num(remaining))),
