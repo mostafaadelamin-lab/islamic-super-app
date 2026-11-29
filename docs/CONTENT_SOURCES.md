@@ -215,4 +215,16 @@ Shelf books (saaid id, title, author):
 |---|---|---|
 | 60 fatwas of Sheikh Abdulaziz Ibn Baz on travel, prayer and fasting concessions (ids per topic in `content/rukhas/rukhas.src.json`) | https://binbaz.org.sa/fatwas/<id>/<slug> pages read on 2026-11-29 (`tools/rukhas_build.py --fetch`, raw copies in `content/rukhas/upstream/`). Fetch with the slug URL: the id-only URL can redirect to another fatwa, so the builder checks the canonical URL. Honorific glyphs of the site's Arabesque font turned into words (F049 سبحانه وتعالى, F055 عز وجل, F074 رضي الله عنه, F079 رضي الله عنهم) | public fatwas, quoted unchanged with the page link under each; recordings (42) streamed / downloaded from files.zadapps.info (owner rule 2026-11-12). Only the topic grouping and titles are ours |
 
+## «الرقية الشرعية» section (2026-11-29, owner)
+
+| Content | Source | Licence / note |
+|---|---|---|
+| 35 ruqyah recordings of Sheikh Khalid bin Ibrahim al-Habashi (short, full, and every kind on his site) | https://www.alroqya.com/media/sound/<file>.mp3 (list in `content/ruqyah/ruqyah.src.json`), downloaded 2026-11-29 and re-hosted on rattilwasalli.com/ruqyah-audio/habashi/ | site footer «جميع الحقوق محفوظة لإدارة الموقع وكل مسلم»; free download (owner rule 2026-11-12); owner asked for all kinds |
+| Text of the sheikh's short, full, «آيات المشي والأرجل», «آيات إبطال السحر», «فك الجني المربوط» | the owner's own transcription of the sheikh's audio (samaladdin70.github.io/Aladdin-Sami-RoquiaApp), segmented by `tools/ruqyah_build.py`; verses shown from KFGQPC v18 by reference only | owner's transcription; duas matched to a hadith where one exists, else labelled «من دعاء الشيخ» |
+| «الرقية الجامعة» | Dr Sa'id bin Ali bin Wahf al-Qahtani, «العلاج بالرقى من الكتاب والسنة» (shamela.ws/book/96469 pp. 19–29), quoted verbatim | published book, with its reference |
+| Steps for treating sihr | Ibn Baz fatwa 2096 (binbaz.org.sa, `content/ruqyah/upstream/binbaz-2096.json`) | public fatwa, quoted unchanged |
+| Kids' short ruqyah | islamqa.info fatwa 104454 (Bukhari 3371, Mu'awwidhat Bukhari 5748) | quoted with references |
+| Evidence on the hub | al-Isra 82 (KFGQPC) and Muslim 2200 «لا بأس بالرقى ما لم يكن فيه شرك» | |
+| Assembled recordings (Ibn Baz list, «الرقية الجامعة», kids short/full) | Mishary Alafasy per-ayah audio (everyayah.com) + Hisn al-Muslim dua recordings (hisnmuslim.com), joined by `tools/ruqyah_audio.py`, hosted on rattilwasalli.com/ruqyah-audio/made/ | free recordings (owner rule 2026-11-12) |
+
 A full Arabic list for the owner is kept in `E:\Quaran-App-Project\reports\قائمة-مصادر-رتل-وصل-<date>.md/.docx`; update it with every new source.

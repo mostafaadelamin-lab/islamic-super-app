@@ -11,6 +11,8 @@ import { Icon } from "./Icon";
 import { AdhkarLookFrame, AdhkarSettingsButton, DhikrText } from "./AdhkarLook";
 import { DhikrListen } from "./DhikrAudio";
 import { DhikrOfflineCard } from "./DhikrOffline";
+import { SeriesPlayer } from "./SeriesPlayer";
+import type { Series } from "@/lib/stories";
 
 /** A Quran passage of the ruqyah with its canonical ayah texts (and the basmala before a whole surah). */
 export interface RuqyahPassage {
@@ -28,12 +30,18 @@ export function RuqyahView({
   items,
   passages,
   full,
+  series,
+  note,
 }: {
   locale: Locale;
   kids: boolean;
   items: RuqyahItem[];
   passages: RuqyahPassage[];
   full?: { url: string; seconds?: number };
+  /** The page's recording (Sheikh al-Habashi, or the verses + Hisn al-Muslim duas joined): listen and download. */
+  series?: Series;
+  /** Shown instead of the default introduction (pages of the «الرقية الشرعية» section). */
+  note?: string;
 }) {
   const ps = useSyncExternalStore(player.subscribe, player.get, player.getServer);
   const cur = ps.status === "idle" ? null : ps.queue[ps.cursor.index];
@@ -44,7 +52,8 @@ export function RuqyahView({
   return (
     <AdhkarLookFrame>
       <div data-testid={kids ? "ruqyah-kids" : "ruqyah"}>
-        <p className="muted">{t(locale, kids ? "ruqyah.kidsNote" : "ruqyah.note")}</p>
+        <p className="muted">{note ?? t(locale, kids ? "ruqyah.kidsNote" : "ruqyah.note")}</p>
+        {series && series.episodes.length > 0 ? <SeriesPlayer locale={locale} series={series} hideSource /> : null}
         <p>
           <AdhkarSettingsButton locale={locale} view={false} />
         </p>
@@ -53,6 +62,7 @@ export function RuqyahView({
           group={kids ? "ruqyah-kids" : "ruqyah"}
           urls={items.flatMap((it) => (it.t === "d" && it.audio ? [it.audio] : []))}
         />
+        {ranges.length === 0 ? null : (
         <p>
           <button
             type="button"
@@ -63,6 +73,7 @@ export function RuqyahView({
             <Icon name="play" /> {t(locale, "ruqyah.listenQuran")}
           </button>
         </p>
+        )}
         {full ? (
           <figure className="card" data-testid="ruqyah-full">
             <figcaption>
@@ -80,6 +91,13 @@ export function RuqyahView({
           </figure>
         ) : null}
         {items.map((item, i) => {
+          if (item.t === "p") {
+            return (
+              <p key={i} className="ruqyah-how" data-testid={`ruqyah-item-${i}`}>
+                {item.text}
+              </p>
+            );
+          }
           if (item.t === "q") {
             const p = passages[q++];
             if (!p) return null;
@@ -92,6 +110,9 @@ export function RuqyahView({
                 <div className="row">
                   <h2 className="section-title" style={{ flex: 1 }}>
                     {title}
+                    {(item.repeat ?? 1) > 1 ? (
+                      <span className="muted small"> · {t(locale, "ruqyah.repeat", { n: n(item.repeat ?? 1) })}</span>
+                    ) : null}
                   </h2>
                   <button
                     type="button"
@@ -132,6 +153,7 @@ export function RuqyahView({
                     })}
                   </p>
                 </div>
+                {(item.repeat ?? 1) > 1 ? <RepeatCounter locale={locale} index={i} total={item.repeat ?? 1} /> : null}
               </section>
             );
           }
@@ -169,34 +191,54 @@ function DuaCard({
           <DhikrListen locale={locale} url={item.audio} testId={`ruqyah-${index}`} />
         </div>
       ) : null}
-      {counted ? (
-        <div className="dhikr-foot">
-          <button
-            type="button"
-            className="btn btn-sm"
-            disabled={count === 0}
-            data-testid={`ruqyah-reset-${index}`}
-            onClick={() => setCount(0)}
-          >
-            <Icon name="reset" size={16} /> {t(locale, "adhkar.reset")}
-          </button>
-          <button
-            type="button"
-            className={done ? "counter done" : "counter"}
-            data-testid={`ruqyah-count-${index}`}
-            disabled={done}
-            onClick={() => setCount((c) => c + 1)}
-          >
-            {done ? <Icon name="check" size={18} /> : null}
-            <span className="sr-only">
-              {t(locale, "adhkar.countLabel", { i: n(1), n: n(count), total: n(item.repeat) })}
-            </span>
-            <span aria-hidden="true">
-              {n(count)} / {n(item.repeat)}
-            </span>
-          </button>
-        </div>
-      ) : null}
+      {counted ? <RepeatCounter locale={locale} index={index} total={item.repeat} onCount={setCount} /> : null}
     </section>
+  );
+}
+
+/** The adhkar counter under an item said or read more than once (owner 2026-11-29: a counter on every repeat). */
+function RepeatCounter({
+  locale,
+  index,
+  total,
+  onCount,
+}: {
+  locale: Locale;
+  index: number;
+  total: number;
+  onCount?: (n: number) => void;
+}) {
+  const [count, setCount] = useState(0);
+  const n = (v: number): string => localizeDigits(v, locale);
+  const done = count >= total;
+  const set = (v: number): void => {
+    setCount(v);
+    onCount?.(v);
+  };
+  return (
+    <div className="dhikr-foot">
+      <button
+        type="button"
+        className="btn btn-sm"
+        disabled={count === 0}
+        data-testid={`ruqyah-reset-${index}`}
+        onClick={() => set(0)}
+      >
+        <Icon name="reset" size={16} /> {t(locale, "adhkar.reset")}
+      </button>
+      <button
+        type="button"
+        className={done ? "counter done" : "counter"}
+        data-testid={`ruqyah-count-${index}`}
+        disabled={done}
+        onClick={() => set(count + 1)}
+      >
+        {done ? <Icon name="check" size={18} /> : null}
+        <span className="sr-only">{t(locale, "adhkar.countLabel", { i: n(1), n: n(count), total: n(total) })}</span>
+        <span aria-hidden="true">
+          {n(count)} / {n(total)}
+        </span>
+      </button>
+    </div>
   );
 }

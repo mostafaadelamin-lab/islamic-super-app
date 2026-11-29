@@ -18,6 +18,7 @@ import 'l10n_ext.dart';
 import 'prayer_model.dart';
 import 'adaptive.dart';
 import 'r_icon.dart';
+import 'ruqyah_hub_screen.dart';
 import 'ruqyah_screen.dart';
 import 'adhkar_audio.dart';
 import 'adhkar_look.dart';
@@ -111,7 +112,7 @@ class AdhkarScreen extends StatelessWidget {
             hisn('nature', RIcons.sunrise, l.hisnSectionNature),
             hisn('hajj', RIcons.kaaba, l.hisnSectionHajj),
             header(l.ruqyahHeader),
-            tile('ruqyah', RIcons.shield, l.ruqyahTitle, () => push(const RuqyahScreen())),
+            tile('ruqyah', RIcons.shield, l.ruqyahTitle, () => push(const RuqyahHubScreen())),
             tile('ruqyahKids', RIcons.kids, l.ruqyahKidsTitle, () => push(const RuqyahScreen(kids: true))),
             const SizedBox(height: DesignTokens.spaceSm),
             tile('hisn', RIcons.hisn, l.adhkarHisn, () => push(const HisnScreen())),

@@ -35,7 +35,16 @@ function savePosition(key: string, sec: number): void {
 }
 
 /** An audio-only narrated series: episode list and one native audio player (seek, resume, sleep timer). */
-export function SeriesPlayer({ locale, series }: { locale: Locale; series: Series }) {
+export function SeriesPlayer({
+  locale,
+  series,
+  hideSource = false,
+}: {
+  locale: Locale;
+  series: Series;
+  /** No source line (the ruqyah pages name the reciter in the title). */
+  hideSource?: boolean;
+}) {
   const episodes = series.episodes;
   const [current, setCurrent] = useState<Episode | null>(null);
   const [error, setError] = useState(false);
@@ -227,9 +236,11 @@ export function SeriesPlayer({ locale, series }: { locale: Locale; series: Serie
           </ol>
         </>
       )}
-      <p className="muted small">
-        {t(locale, "stories.seriesSource", { source: series.source, licence: series.licence })}
-      </p>
+      {hideSource ? null : (
+        <p className="muted small">
+          {t(locale, "stories.seriesSource", { source: series.source, licence: series.licence })}
+        </p>
+      )}
     </section>
   );
 }

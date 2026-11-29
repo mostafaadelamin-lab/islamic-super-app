@@ -9,9 +9,9 @@
       {"quran": [10, 79, 82]},
       {"quran": [20, 65, 69]},
       {"quran": [109, 1, 6]},
-      {"quran": [112, 1, 4]},
-      {"quran": [113, 1, 5]},
-      {"quran": [114, 1, 6]},
+      {"quran": [112, 1, 4], "repeat": 3},
+      {"quran": [113, 1, 5], "repeat": 3},
+      {"quran": [114, 1, 6], "repeat": 3},
       {"hadeethenc": "5542", "repeat": 3},
       {"hadeethenc": "5650", "repeat": 3}
     ],

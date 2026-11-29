@@ -16,8 +16,17 @@ sealed class RuqyahItem {
 }
 
 class RuqyahQuran extends RuqyahItem {
-  const RuqyahQuran(this.range);
+  const RuqyahQuran(this.range, {this.repeat = 1});
   final StoryRange range;
+
+  /// Read this many times (owner 2026-11-29: a counter on every repeated item).
+  final int repeat;
+}
+
+/// A paragraph in the source's own words (how to do it: the water, the sidr leaves…).
+class RuqyahNote extends RuqyahItem {
+  const RuqyahNote(this.text);
+  final String text;
 }
 
 class RuqyahDua extends RuqyahItem {
@@ -108,18 +117,26 @@ class KidsContent {
     youtube: e['youtube'] as String?,
   );
 
-  static Ruqyah _ruqyah(Map<String, dynamic> j, {KidsEpisode? full}) => Ruqyah([
-    for (final i in j['items'] as List)
-      if ((i as Map<String, dynamic>)['t'] == 'q')
-        RuqyahQuran(StoryRange(i['s'] as int, i['from'] as int, i['to'] as int))
-      else
-        RuqyahDua(
+  static Ruqyah _ruqyah(Map<String, dynamic> j, {KidsEpisode? full}) =>
+      Ruqyah(ruqyahItems(j['items'] as List), full: full);
+
+  /// The items of a ruqyah list (kids.v1.json and ruqyah.v1.json share the format).
+  static List<RuqyahItem> ruqyahItems(List<dynamic> items) => [
+    for (final i in items)
+      switch ((i as Map<String, dynamic>)['t']) {
+        'q' => RuqyahQuran(
+          StoryRange(i['s'] as int, i['from'] as int, i['to'] as int),
+          repeat: (i['repeat'] as int?) ?? 1,
+        ),
+        'p' => RuqyahNote(i['text'] as String),
+        _ => RuqyahDua(
           text: i['text'] as String,
           source: (i['src'] as String?) ?? '',
           repeat: (i['repeat'] as int?) ?? 1,
           audio: i['audio'] as String?,
         ),
-  ], full: full);
+      },
+  ];
 
   static KidsContent parse(String raw) {
     final j = jsonDecode(raw) as Map<String, dynamic>;

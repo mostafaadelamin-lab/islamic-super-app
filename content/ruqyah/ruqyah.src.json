@@ -1,0 +1,758 @@
+{
+ "about": "Ruqyah section (owner 2026-11-29). Habashi = Sheikh Khalid bin Ibrahim al-Habashi (alroqya.com, free download, footer «جميع الحقوق محفوظة لإدارة الموقع وكل مسلم»); his texts = the owner's transcription (samaladdin70.github.io/Aladdin-Sami-RoquiaApp), Quran shown from the KFGQPC text. Qahtani = shamela.ws/book/96469 pp.19-29. Ibn Baz = binbaz.org.sa fatwa 2096 (upstream/binbaz-2096.json).",
+ "audioBase": "https://rattilwasalli.com/ruqyah-audio/",
+ "evidence": [
+  {
+   "t": "q",
+   "s": 17,
+   "from": 82,
+   "to": 82
+  },
+  {
+   "t": "d",
+   "text": "لا بأس بالرقى ما لم يكن فيه شرك",
+   "src": "رواه مسلم (٢٢٠٠)"
+  }
+ ],
+ "groups": [
+  {
+   "id": "ayn-sihr",
+   "title": "العين والحسد والسحر"
+  },
+  {
+   "id": "suwar",
+   "title": "سور وآيات"
+  },
+  {
+   "id": "topics",
+   "title": "آيات خاصة"
+  }
+ ],
+ "habashi": {
+  "by": "الشيخ خالد الحبشي",
+  "types": [
+   {
+    "id": "short",
+    "title": "الرقية المختصرة",
+    "group": "main",
+    "audio": {
+     "file": "habashi/short.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/mokhtsra.mp3",
+     "bytes": 11016320,
+     "seconds": 1377
+    },
+    "text": "smallRoquia"
+   },
+   {
+    "id": "full",
+    "title": "الرقية الكاملة",
+    "group": "main",
+    "audio": {
+     "file": "habashi/full.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/roqya.mp3",
+     "bytes": 19303128,
+     "seconds": 4031
+    },
+    "text": "generalRoquia"
+   },
+   {
+    "id": "ayn",
+    "title": "العين والحسد",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/ayn.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/eyehasd.mp3",
+     "bytes": 28511418,
+     "seconds": 5591
+    }
+   },
+   {
+    "id": "sihr",
+    "title": "السحر",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/sihr.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/sihr.mp3",
+     "bytes": 29157674,
+     "seconds": 5603
+    }
+   },
+   {
+    "id": "ibtal-sihr",
+    "title": "آيات إبطال السحر",
+    "group": "ayn-sihr",
+    "text": "ayatElsehr"
+   },
+   {
+    "id": "sayubtiluh",
+    "title": "إنّ الله سيُبطله — فوقع الحق وبطل ما كانوا يعملون",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/sayubtiluh.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/sybtilh-wawhyna.mp3",
+     "bytes": 1273859,
+     "seconds": 159
+    }
+   },
+   {
+    "id": "fakk",
+    "title": "فكّ الجنّي المربوط",
+    "group": "ayn-sihr",
+    "text": "fakGennyMarpoot"
+   },
+   {
+    "id": "harq",
+    "title": "آيات الحرق",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/harq.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/harq.mp3",
+     "bytes": 13489736,
+     "seconds": 2724
+    }
+   },
+   {
+    "id": "stars",
+    "title": "آيات النجوم والكواكب",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/stars.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/stars.mp3",
+     "bytes": 10257402,
+     "seconds": 1710
+    }
+   },
+   {
+    "id": "graves",
+    "title": "آيات المقابر",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/graves.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/graves.mp3",
+     "bytes": 7176608,
+     "seconds": 897
+    }
+   },
+   {
+    "id": "sea",
+    "title": "آيات البحر",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/sea.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/sea.mp3",
+     "bytes": 11294563,
+     "seconds": 2259
+    }
+   },
+   {
+    "id": "bird",
+    "title": "آيات الطير",
+    "group": "ayn-sihr",
+    "audio": {
+     "file": "habashi/bird.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/bird.mp3",
+     "bytes": 10638208,
+     "seconds": 1520
+    }
+   },
+   {
+    "id": "fatiha",
+    "title": "سورة الفاتحة",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/fatiha.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/fatha.mp3",
+     "bytes": 1760991,
+     "seconds": 220
+    }
+   },
+   {
+    "id": "kursi",
+    "title": "آية الكرسي",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/kursi.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/kursi.mp3",
+     "bytes": 708569,
+     "seconds": 89
+    }
+   },
+   {
+    "id": "khawatim",
+    "title": "خواتيم سورة البقرة",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/khawatim.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/aaman.mp3",
+     "bytes": 3215154,
+     "seconds": 536
+    }
+   },
+   {
+    "id": "falaq-nas",
+    "title": "سورتا الفلق والناس",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/falaq-nas.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/falaqnas.mp3",
+     "bytes": 822328,
+     "seconds": 167
+    }
+   },
+   {
+    "id": "baqara",
+    "title": "سورة البقرة",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/baqara.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/baqara.mp3",
+     "bytes": 28609561,
+     "seconds": 5722
+    }
+   },
+   {
+    "id": "yasin",
+    "title": "سورة يس",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/yasin.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/yaseen-.mp3",
+     "bytes": 17001742,
+     "seconds": 1063
+    }
+   },
+   {
+    "id": "saffat",
+    "title": "سورة الصافات",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/saffat.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/safat.mp3",
+     "bytes": 21757282,
+     "seconds": 1360
+    }
+   },
+   {
+    "id": "saffat-start",
+    "title": "أول سورة الصافات",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/saffat-start.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/10saft.mp3",
+     "bytes": 840018,
+     "seconds": 140
+    }
+   },
+   {
+    "id": "jinn",
+    "title": "سورة الجن",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/jinn.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/jin.mp3",
+     "bytes": 4827677,
+     "seconds": 302
+    }
+   },
+   {
+    "id": "salat",
+    "title": "الصلاة على النبي ﷺ",
+    "group": "suwar",
+    "audio": {
+     "file": "habashi/salat.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/salat.mp3",
+     "bytes": 1216784,
+     "seconds": 61
+    }
+   },
+   {
+    "id": "shifa",
+    "title": "آيات الشفاء والسكينة",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/shifa.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/shifa.mp3",
+     "bytes": 13940420,
+     "seconds": 2889
+    }
+   },
+   {
+    "id": "ilm",
+    "title": "آيات العلم والحكمة",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/ilm.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/alelm.mp3",
+     "bytes": 28537678,
+     "seconds": 5681
+    }
+   },
+   {
+    "id": "hidaya",
+    "title": "آيات الهداية",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/hidaya.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/hidaya.mp3",
+     "bytes": 19838603,
+     "seconds": 2834
+    }
+   },
+   {
+    "id": "rizq",
+    "title": "آيات الرزق",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/rizq.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/RIZQ.mp3",
+     "bytes": 20670786,
+     "seconds": 2953
+    }
+   },
+   {
+    "id": "jibal",
+    "title": "آيات الجبال",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/jibal.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/jibal.mp3",
+     "bytes": 8476408,
+     "seconds": 1211
+    }
+   },
+   {
+    "id": "walk-leg",
+    "title": "آيات المشي والأرجل",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/walk-leg.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/walk%20-leg.mp3",
+     "bytes": 11388800,
+     "seconds": 1424
+    },
+    "text": "ayatMashieWaArgol"
+   },
+   {
+    "id": "shaar",
+    "title": "رقية الشعر",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/shaar.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/shaar.mp3",
+     "bytes": 11528726,
+     "seconds": 2430
+    }
+   },
+   {
+    "id": "cancer",
+    "title": "رقية سرطان الثدي",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/cancer.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/canser.mp3",
+     "bytes": 30040229,
+     "seconds": 3755
+    }
+   },
+   {
+    "id": "zina",
+    "title": "آيات ذمّ الفاحشة",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/zina.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/zina.mp3",
+     "bytes": 19682884,
+     "seconds": 3894
+    }
+   },
+   {
+    "id": "talaq",
+    "title": "آيات الطلاق والأرحام",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/talaq.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/talaq.mp3",
+     "bytes": 27182660,
+     "seconds": 5605
+    }
+   },
+   {
+    "id": "yahud",
+    "title": "آيات اليهود",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/yahud.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/yahod.mp3",
+     "bytes": 29354520,
+     "seconds": 5766
+    }
+   },
+   {
+    "id": "nasara",
+    "title": "آيات النصارى",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/nasara.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/nasara.mp3",
+     "bytes": 15790840,
+     "seconds": 3371
+    }
+   },
+   {
+    "id": "tadmir",
+    "title": "آيات القتل والتدمير",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/tadmir.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/tadmer.mp3",
+     "bytes": 24566172,
+     "seconds": 5684
+    }
+   },
+   {
+    "id": "nasiha",
+    "title": "نصيحة للجن",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/nasiha.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/nasiha.mp3",
+     "bytes": 17984772,
+     "seconds": 3756
+    }
+   },
+   {
+    "id": "adhan",
+    "title": "الأذان",
+    "group": "topics",
+    "audio": {
+     "file": "habashi/adhan.mp3",
+     "upstream": "https://www.alroqya.com/media/sound/azanall.mp3",
+     "bytes": 10680842,
+     "seconds": 1780
+    }
+   }
+  ],
+  "duaSrc": {
+   "أعوذُ باللهِ السميعِ العليم من الشيطانِ الرجيم من همزهِ": "رواه أبو داود (٧٧٥) والترمذي (٢٤٢)",
+   "بِسمِ اللهِ الذي لا يضرُّ": "رواه أبو داود (٥٠٨٨) والترمذي (٣٣٨٨)",
+   "أعُوذَ بكلماتِ اللهِ التامَّاتِ من شرِ ما خلق": "رواه مسلم (٢٧٠٨)",
+   "أعوذُ بكلماتِ اللهِ التامَّات من غضبِهِ": "رواه أبو داود (٣٨٩٣) والترمذي (٣٥٢٨)",
+   "أعوذُ بكلماتِ اللهِ التامّة .. من كلِ شيطانٍ": "رواه البخاري (٣٣٧١)",
+   "أعوذُ بكلماتِ اللهِ التامَّات التي لا يجاوِزهُنَّ": "رواه أحمد (١٥٤٦١)",
+   "أَعُوذُ باللهِ العَظيمِ وبوجههِ الكَريمِ وسُلطانِهِ القديمِ": "رواه أبو داود (٤٦٦)",
+   "حَسبِيَ اللهُ لا إلَهَ إلّا هُوَ عليهِ توكلتُ": "رواه أبو داود (٥٠٨١) موقوفًا على أبي الدرداء",
+   "اللهمَّ رحمَتَكَ أَرجُو": "رواه أبو داود (٥٠٩٠)",
+   "اللهُمَّ إنِّي أَعُوذُ بِكَ مِن جَهدِ البَلاء": "أصله في البخاري (٦٣٤٧)",
+   "بسمِ اللهِ ؛ أعوذُ باللهِ من شَرِّ ما أجدُ": "أصله في مسلم (٢٢٠٢)",
+   "أعوذُ باللهِ مِنَ الشيطانِ الرَّجيم": "الاستعاذة"
+  },
+  "note": "اختيار الآيات وتلاوتها: الشيخ خالد بن إبراهيم الحبشي"
+ },
+ "qahtani": {
+  "title": "الرقية الجامعة",
+  "src": "كتاب «العلاج بالرقى من الكتاب والسنة» للشيخ د. سعيد بن علي بن وهف القحطاني",
+  "items": [
+   {
+    "t": "p",
+    "text": "أولاً: ((يَدُقُّ سَبْعَ وَرَقَاتٍ مِنْ سِدْرٍ أَخْضَرَ بَيْنَ حَجَرَيْنِ أَوْ نَحْوِهِمَا ثُمَّ يَصُبُّ عَلَيْهَا مَا يَكْفِيْهِ لِلْغُسْلِ مِنَ الْمَاءِ وَيَقْرَأُ فِيهَا:"
+   },
+   {
+    "t": "d",
+    "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+    "src": "الاستعاذة"
+   },
+   {
+    "t": "q",
+    "s": 2,
+    "from": 255,
+    "to": 255
+   },
+   {
+    "t": "q",
+    "s": 7,
+    "from": 117,
+    "to": 122
+   },
+   {
+    "t": "q",
+    "s": 10,
+    "from": 79,
+    "to": 82
+   },
+   {
+    "t": "q",
+    "s": 20,
+    "from": 65,
+    "to": 70
+   },
+   {
+    "t": "q",
+    "s": 109,
+    "from": 1,
+    "to": 6
+   },
+   {
+    "t": "q",
+    "s": 112,
+    "from": 1,
+    "to": 4
+   },
+   {
+    "t": "q",
+    "s": 113,
+    "from": 1,
+    "to": 5
+   },
+   {
+    "t": "q",
+    "s": 114,
+    "from": 1,
+    "to": 6
+   },
+   {
+    "t": "p",
+    "text": "وَبَعْدَ قِرَاءَةِ مَا ذُكِرَ فِي الْمَاءِ يَشْرَبُ مِنْهُ ثَلاثَ مَرَّاتٍ، وَيَغْتَسِلُ بِالْبَاقِي، وَبِذَلِكَ يَزُولُ الدَّاءُ إنْ شَاءَ اللَّهُ تَعَالَى، وَإِنْ دَعَتِ الْحَاجَةُ إِلَى إِعَادَةِ ذَلِكَ مَرَّتَيْنِ أَوْ أَكْثَرَ فَلاَ بَأْسَ حَتَّى يَزُولَ الْمَرَضُ، وَقَدْ جُرِّبَ كَثِيراً فَنَفَعَ اللَّهُ بِهِ، وَهُوَ جَيِّدٌ لِمَنْ حُبِسَ عَنْ زَوْجَتِهِ."
+   },
+   {
+    "t": "p",
+    "text": "ثانياً: تُقْرَأُ سُورَةَ الْفَاتِحَةِ، وَآيَةَ الْكُرْسِيِّ، وَالآيَتَيْنِ الأَخِيرَتَيْنِ مِنْ سُورَةِ الْبَقَرَةِ، وَسُورَةِ الإِخْلاَصِ، وَالْمُعَوِّذَتَيْنِ ثَلاثَ مَرَّاتٍ أوْ أكْثَرَ مَعَ النَّفْثِ وَمَسْحِ الْوَجَعِ بِالْيَدِ الْيُمْنَى."
+   },
+   {
+    "t": "q",
+    "s": 1,
+    "from": 1,
+    "to": 7
+   },
+   {
+    "t": "q",
+    "s": 2,
+    "from": 255,
+    "to": 255
+   },
+   {
+    "t": "q",
+    "s": 2,
+    "from": 285,
+    "to": 286
+   },
+   {
+    "t": "q",
+    "s": 112,
+    "from": 1,
+    "to": 4,
+    "repeat": 3
+   },
+   {
+    "t": "q",
+    "s": 113,
+    "from": 1,
+    "to": 5,
+    "repeat": 3
+   },
+   {
+    "t": "q",
+    "s": 114,
+    "from": 1,
+    "to": 6,
+    "repeat": 3
+   },
+   {
+    "t": "p",
+    "text": "ثالثاً: التَّعَوُّذَاتُ وَالرُّقَى وَالدَّعَوَاتُ الْجَامِعَةُ:"
+   },
+   {
+    "t": "d",
+    "text": "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ العَرْشِ العَظِيمِ أَنْ يَشْفِيَكَ",
+    "repeat": 7,
+    "src": "رواه أبو داود (٣١٠٦) والترمذي (٢٠٨٣)",
+    "hisn": [
+     50,
+     1
+    ]
+   },
+   {
+    "t": "p",
+    "text": "يَضَعُ الْمَرِيضُ يَدَهُ عَلَى الَّذِي يُؤْلِمُهُ مِنْ جَسَدِهِ وَيَقُولُ: ((بِسْمِ اللَّهِ)) ثَلاثَ مَرَّاتٍ، ويقول:"
+   },
+   {
+    "t": "d",
+    "text": "أَعُوذُ بِالله وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+    "repeat": 7,
+    "src": "رواه مسلم (٢٢٠٢)",
+    "hisn": [
+     125,
+     0
+    ]
+   },
+   {
+    "t": "d",
+    "text": "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، وَاشْفِ أَنْتَ الشَّافِي، لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا",
+    "src": "رواه البخاري (٥٧٥٠) ومسلم (٢١٩١)"
+   },
+   {
+    "t": "d",
+    "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ",
+    "src": "رواه البخاري (٣٣٧١)"
+   },
+   {
+    "t": "d",
+    "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+    "src": "رواه مسلم (٢٧٠٩)"
+   },
+   {
+    "t": "d",
+    "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ: مِنْ غَضَبِهِ، وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ، وَأَنْ يَحْضُرُونِ",
+    "src": "رواه أبو داود (٣٨٩٣) والترمذي (٣٥٢٨)"
+   },
+   {
+    "t": "d",
+    "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ، مِنْ شَرِّ مَا خَلَقَ، وَبَرَأَ، وَذَرَأَ، وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ، وَمِنْ شَرِّ مَا يَعْرُجُ فِيهَا، وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ، وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ، وَمِنْ شَرِّ كُلِّ طَارِقٍ إِلَّا طَارِقًا يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ",
+    "src": "رواه أحمد (١٥٤٦١)"
+   },
+   {
+    "t": "d",
+    "text": "اللَّهُمَّ رَبَّ السَّمَوَاتِ السَّبْعِ، وَرَبَّ الأَرْضِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْقُرْآنِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ ...",
+    "src": "رواه مسلم (٢٧١٣)"
+   },
+   {
+    "t": "d",
+    "text": "بِسْمِ اللَّهِ أرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، وَمِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللهُ يَشْفِيكَ، بِسمِ اللَّهِ أَرقِيكَ",
+    "src": "رواه مسلم (٢١٨٦)"
+   },
+   {
+    "t": "d",
+    "text": "بِسْمِ اللَّهِ يُبْرِيكَ، وَمِنْ كُلِّ دَاءٍ يَشْفِيكَ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ، وَمِنْ شَرِّ كُلِّ ذِي عَيْنٍ",
+    "src": "رواه مسلم (٢١٨٥)"
+   },
+   {
+    "t": "d",
+    "text": "بِسْمِ اللَّهِ أَرْقِيكَ مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ حَسَدِ حَاسِدٍ، وَمِنْ كُلِّ ذِي عَيْنٍ اللَّهُ يَشْفِيكَ",
+    "src": "رواه ابن ماجه (٣٥٢٧)"
+   },
+   {
+    "t": "p",
+    "text": "وَهَذِهِ التَّعَوُّذَاتُ، وَالدَّعَوَاتُ، وَالرُّقَى يُعَالَجُ بِهَا مِنَ السِّحْرِ، وَالْعَيْنِ، وَمَسِّ الْجَانِّ، وَجَمِيعِ الأَمْرَاضِ؛ فَإِنَّهَا رُقَىً جَامِعَةٌ نَافِعَةٌ بِإِذْنِ اللَّهِ تَعَالَى."
+   }
+  ]
+ },
+ "sihrSteps": {
+  "title": "طريقة علاج السحر",
+  "fatwa": 2096,
+  "paras": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "tail": 15,
+  "src": "سماحة الشيخ عبد العزيز بن باز، مجموع الفتاوى (فتوى «العلاج لمن به صرف أو عطف أو سحر»)",
+  "items": [
+   {
+    "t": "q",
+    "s": 1,
+    "from": 1,
+    "to": 7
+   },
+   {
+    "t": "q",
+    "s": 2,
+    "from": 255,
+    "to": 255
+   },
+   {
+    "t": "q",
+    "s": 7,
+    "from": 106,
+    "to": 122
+   },
+   {
+    "t": "q",
+    "s": 10,
+    "from": 79,
+    "to": 82
+   },
+   {
+    "t": "q",
+    "s": 20,
+    "from": 65,
+    "to": 69
+   },
+   {
+    "t": "q",
+    "s": 109,
+    "from": 1,
+    "to": 6
+   },
+   {
+    "t": "q",
+    "s": 112,
+    "from": 1,
+    "to": 4,
+    "repeat": 3
+   },
+   {
+    "t": "q",
+    "s": 113,
+    "from": 1,
+    "to": 5,
+    "repeat": 3
+   },
+   {
+    "t": "q",
+    "s": 114,
+    "from": 1,
+    "to": 6,
+    "repeat": 3
+   },
+   {
+    "t": "d",
+    "text": "اللهم رب الناس، أذهب البأس، اشف أنت الشافي، لا شفاء إلا شفاؤك، شفاء لا يغادر سقما",
+    "repeat": 3,
+    "src": "رواه البخاري (٥٧٥٠) ومسلم (٢١٩١)"
+   },
+   {
+    "t": "d",
+    "text": "بسم الله أرقيك من كل شيء يؤذيك، ومن شر كل نفس أو عين حاسد الله يشفيك، بسم الله أرقيك",
+    "repeat": 3,
+    "src": "رواه مسلم (٢١٨٦)"
+   }
+  ]
+ },
+ "kids": {
+  "short": {
+   "title": "رقية الأطفال المختصرة",
+   "items": [
+    {
+     "t": "d",
+     "hisn": [
+      49,
+      0
+     ],
+     "src": "رواه البخاري (٣٣٧١)"
+    },
+    {
+     "t": "q",
+     "s": 112,
+     "from": 1,
+     "to": 4,
+     "repeat": 3
+    },
+    {
+     "t": "q",
+     "s": 113,
+     "from": 1,
+     "to": 5,
+     "repeat": 3
+    },
+    {
+     "t": "q",
+     "s": 114,
+     "from": 1,
+     "to": 6,
+     "repeat": 3
+    }
+   ],
+   "src": "islamqa.info فتوى ١٠٤٤٥٤ «الرقية الشرعية للأطفال» (البخاري ٣٣٧١، والمعوذات: البخاري ٥٧٤٨)"
+  }
+ }
+}

@@ -18,6 +18,7 @@ import '../domain/mp3quran.dart';
 import '../domain/nasheeds.dart' show Munshid, Nasheed;
 import '../domain/radios.dart';
 import '../domain/rukhas.dart';
+import '../domain/ruqyah_section.dart';
 import '../domain/sharawi.dart';
 import '../domain/stories.dart';
 import '../domain/teacher_timings.dart';
@@ -47,13 +48,15 @@ class CarBrowser implements MediaBrowser {
     Future<KidsContent> Function()? kids,
     Future<TeacherTimings> Function(int surah)? teacher,
     Future<Rukhas> Function()? rukhas,
+    Future<RuqyahSection> Function()? ruqyah,
   }) : _drive = DriveBrowser(drive, settings),
        _loadNasheeds = nasheeds ?? _assetNasheeds,
        _loadSharawi = sharawi ?? _assetSharawi,
        _loadLessons = lessons ?? _assetLessons,
        _loadKids = kids ?? _assetKids,
        _loadTeacher = teacher ?? _assetTeacher,
-       _loadRukhas = rukhas ?? _assetRukhas;
+       _loadRukhas = rukhas ?? _assetRukhas,
+       _loadRuqyah = ruqyah;
 
   final DriveModeController drive;
   final NarrationController narration;
@@ -73,6 +76,12 @@ class CarBrowser implements MediaBrowser {
   final Future<TeacherTimings> Function(int surah) _loadTeacher;
   final Future<Rukhas> Function() _loadRukhas;
   Future<Rukhas>? _rukhas;
+  final Future<RuqyahSection> Function()? _loadRuqyah;
+  Future<RuqyahSection>? _ruqyah;
+  Future<RuqyahSection> _ruqyahSection() => _ruqyah ??= (_loadRuqyah ?? () async {
+    final k = await (_kids ??= _loadKids());
+    return RuqyahSection.parse(await rootBundle.loadString('assets/content/ruqyah.v1.json'), k);
+  })();
   Future<List<Munshid>>? _nasheeds;
   Future<SharawiTafsir>? _sharawi;
   Future<LessonCatalog>? _lessons;
@@ -109,6 +118,11 @@ class CarBrowser implements MediaBrowser {
   static const rukhasId = 'car/rk';
   static const rukhasSeries = 'rukhas';
 
+  /// «الرقية الشرعية» (owner 2026-11-29): its recordings (Sheikh al-Habashi's kinds, Ibn Baz's list, the books, the
+  /// children's ruqyah); same series and ids as the phone's play rows, so a saved copy plays offline.
+  static const ruqyahId = 'car/rq';
+  static const ruqyahSeries = 'ruqyah';
+
   /// Series ids the phone screens use (offline copies and saved places are kept per series).
   static const sharawiSeries = 'sharawi';
   static const nasheedsSeries = 'nasheeds';
@@ -126,6 +140,13 @@ class CarBrowser implements MediaBrowser {
 
   MediaItem _item(String id, String title, String detail, String icon, [String? section]) =>
       MediaItem(id: id, title: title, artist: detail, playable: true, extras: _icon(icon, section));
+
+  MediaItem _ruqyahItem(RuqyahPage p) => _item(
+    '$ruqyahId/${p.id}',
+    p.title,
+    p.audio?.seconds == null ? '' : _l.sharawiMinutes(_n((p.audio!.seconds! / 60).round())),
+    'play.circle',
+  );
 
   @override
   Future<List<MediaItem>> children(String parentId) async {
@@ -150,6 +171,7 @@ class CarBrowser implements MediaBrowser {
         _folder(afhamId, l.lessonsTitle, l.carAfhamSub, 'building.columns'),
         _folder('$afhamId/$podcastTopicId', l.podcastTitle, l.carPodcastSub, 'mic'),
         _folder(rukhasId, l.rukhasTitle, l.carRukhasSub, 'airplane'),
+        _folder(ruqyahId, l.ruqyahTitle, l.carRuqyahSub, 'shield'),
         _folder(kidsId, l.kidsTitle, l.carKidsSub, 'figure.and.child.holdinghands'),
         _folder(nasheedsId, l.carNasheeds, l.carNasheedsSub, 'music.note'),
       ];
@@ -299,6 +321,23 @@ class CarBrowser implements MediaBrowser {
       if (t == null) return const [];
       return [for (final f in t.withAudio) _item('$rukhasId/${t.id}/${f.id}', f.title, t.title(_ar), 'play.circle')];
     }
+    if (parentId == ruqyahId) {
+      final sec = await _ruqyahSection();
+      return [
+        for (final p in sec.pages)
+          if (p.group == 'main' && p.audio != null) _ruqyahItem(p),
+        for (final (id, title) in sec.groups) _folder('$ruqyahId/g/$id', title, l.carRuqyahSub, 'shield'),
+        for (final p in sec.pages)
+          if (p.group == null && p.audio != null) _ruqyahItem(p),
+      ];
+    }
+    if (parentId.startsWith('$ruqyahId/g/')) {
+      final g = parentId.substring('$ruqyahId/g/'.length);
+      return [
+        for (final p in (await _ruqyahSection()).pages)
+          if (p.group == g && p.audio != null) _ruqyahItem(p),
+      ];
+    }
     if (parentId == nasheedsId) {
       final all = await (_nasheeds ??= _loadNasheeds());
       return [
@@ -429,6 +468,15 @@ class CarBrowser implements MediaBrowser {
         final list = [for (final f in t.withAudio) rukhasEpisode(t, f)];
         final e = list.where((x) => x.id == 'rukhas-${parts[3]}').firstOrNull;
         if (e != null) await narration.playEpisode(rukhasSeries, e, playlist: list);
+      case 'rq' when parts.length == 3:
+        final sec = await _ruqyahSection();
+        final p = sec.byId(parts[2]);
+        if (p == null || p.audio == null) return;
+        final list = [
+          for (final x in sec.pages)
+            if (x.group == p.group && x.audio != null) ruqyahEpisode(x),
+        ];
+        await narration.playEpisode(ruqyahSeries, ruqyahEpisode(p), playlist: list);
       case 'nasheeds' when parts.length == 4:
         final m = (await (_nasheeds ??= _loadNasheeds())).where((x) => x.id == int.parse(parts[2])).firstOrNull;
         if (m == null) return;
@@ -536,6 +584,16 @@ class CarBrowser implements MediaBrowser {
     );
   }
 }
+
+/// A ruqyah recording as the shared audio player plays it (same id as the phone's play row).
+Episode ruqyahEpisode(RuqyahPage p) => Episode(
+  id: p.audio!.id,
+  titleAr: p.title,
+  titleEn: p.title,
+  url: p.audio!.url,
+  durationSec: p.audio!.seconds,
+  status: ReviewStatus.approved,
+);
 
 /// A nasheed as the shared audio player plays it (same id as the nasheeds screen).
 Episode nasheedEpisode(Nasheed n) =>

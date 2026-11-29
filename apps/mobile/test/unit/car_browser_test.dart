@@ -21,6 +21,7 @@ import 'package:rattil/domain/lessons.dart';
 import 'package:rattil/domain/teacher_timings.dart';
 import 'package:rattil/domain/nasheeds.dart' show Munshid;
 import 'package:rattil/domain/rukhas.dart';
+import 'package:rattil/domain/ruqyah_section.dart';
 import 'package:rattil/domain/radios.dart';
 import 'package:rattil/domain/sharawi.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -131,6 +132,10 @@ void main() {
       teacher: (n) async => TeacherTimings.parse(File(TeacherTimings.assetFor(n)).readAsStringSync()),
       recitation: rec,
       rukhas: () async => Rukhas.parse(File('assets/content/rukhas.v1.json').readAsStringSync()),
+      ruqyah: () async => RuqyahSection.parse(
+        File('assets/content/ruqyah.v1.json').readAsStringSync(),
+        KidsContent.parse(File('assets/content/kids.v1.json').readAsStringSync()),
+      ),
     );
   });
   tearDown(() => drive.dispose());
@@ -146,6 +151,7 @@ void main() {
       CarBrowser.afhamId,
       '${CarBrowser.afhamId}/podcast',
       CarBrowser.rukhasId,
+      CarBrowser.ruqyahId,
       CarBrowser.kidsId,
       CarBrowser.nasheedsId,
     ]);
@@ -158,6 +164,7 @@ void main() {
       'افهم دينك',
       'بودكاست',
       'الرُّخَص الشرعية',
+      'الرقية الشرعية',
       'علّم طفلك',
       'الأناشيد',
     ]);
@@ -323,8 +330,8 @@ void main() {
     addTearDown(bridge.dispose);
     await pump();
     final root = (sent['items']!.single['items']! as List).cast<Map<Object?, Object?>>();
-    expect(root, hasLength(10));
-    expect(root.map((e) => e['browsable']), [false, false, true, true, true, true, true, true, true, true]);
+    expect(root, hasLength(11));
+    expect(root.map((e) => e['browsable']), [false, false, true, true, true, true, true, true, true, true, true]);
     expect(sent['textButton']!.last, {'title': 'نص الذكر', 'on': false});
 
     final radio = (await fromCar('children', CarBrowser.radioId))! as Map;
@@ -381,5 +388,21 @@ void main() {
     expect(narration.seriesId, CarBrowser.rukhasSeries);
     expect(narration.episode?.url, withAudio[1].audio);
     expect(narration.hasNext, withAudio.length > 2);
+  });
+
+  test('«الرقية الشرعية»: the short and full ruqyah first, then the sheikh\'s groups, then the other recordings', () async {
+    final root = await car.children(CarBrowser.ruqyahId);
+    expect(root.take(2).map((e) => e.title), ['الرقية المختصرة', 'الرقية الكاملة']);
+    expect(root.where((e) => !e.playable!).map((e) => e.title), ['العين والحسد والسحر', 'سور وآيات', 'آيات خاصة']);
+    expect(root.map((e) => e.title), containsAll(['رقية ابن باز', 'الرقية الجامعة', 'رقية الأطفال المختصرة']));
+    final ayn = await car.children('${CarBrowser.ruqyahId}/g/ayn-sihr');
+    expect(ayn.map((e) => e.title), contains('السحر'));
+    // «آيات إبطال السحر» and «فك الجني المربوط» are text only: not in the car.
+    expect(ayn.map((e) => e.title), isNot(contains('آيات إبطال السحر')));
+    await car.play(root.first.id);
+    expect(narration.seriesId, CarBrowser.ruqyahSeries);
+    expect(narration.episode?.id, 'ruqyah-short');
+    expect(narration.episode?.url, 'https://rattilwasalli.com/ruqyah-audio/habashi/short.mp3');
+    expect(narration.hasNext, isTrue);
   });
 }
