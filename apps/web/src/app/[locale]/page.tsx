@@ -4,6 +4,7 @@ import { href } from "@/lib/locale-path";
 import { resolveLocale, type LocaleParams } from "@/lib/page-locale";
 import { NextPrayerCard } from "@/components/NextPrayerCard";
 import { QuranRadio } from "@/components/QuranRadio";
+import { StoryOfDay } from "@/components/SahabaView";
 import { SharePrompt } from "@/components/ShareApp";
 import { Icon, type IconName } from "@/components/Icon";
 import { MosqueArt } from "@/components/MosqueArt";
@@ -159,6 +160,10 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         </div>
         <QuranRadio locale={locale} />
       </section>
+      {/* «قصة اليوم» from «الصحابة والقصص» (owner 2026-11-29). */}
+      <div className="home-col">
+        <StoryOfDay locale={locale} />
+      </div>
       <Explore locale={locale} />
       <div className="home-col">
         <Link className="card home-more mobile-only" href={href(locale, "more")} data-testid="home-more">
