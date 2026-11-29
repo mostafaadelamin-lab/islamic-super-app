@@ -262,7 +262,7 @@ export function AdhkarView({
           render={(i) => <ol className="dhikr-list">{item(i)}</ol>}
         />
       ) : (
-        <ol className="dhikr-list" data-testid="dhikr-list">
+        <ol className="dhikr-list compact" data-testid="dhikr-list">
           {list.map((_, i) => item(i))}
         </ol>
       )}

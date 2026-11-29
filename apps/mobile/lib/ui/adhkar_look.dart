@@ -216,13 +216,14 @@ class AdhkarSettingsSheet extends StatelessWidget {
     final settings = context.services.settings;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    Widget grid(List<AdhkarBg> list) => GridView.count(
-      crossAxisCount: 4,
+    // Owner 2026-11-29: the five ornamented pictures share one row (4 + 1 looked untidy).
+    Widget grid(List<AdhkarBg> list, {int columns = 4}) => GridView.count(
+      crossAxisCount: columns,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: DesignTokens.spaceSm,
       crossAxisSpacing: DesignTokens.spaceSm,
-      childAspectRatio: 0.95,
+      childAspectRatio: columns == 4 ? 0.95 : 0.8,
       children: [
         for (final b in list)
           () {
@@ -283,77 +284,100 @@ class AdhkarSettingsSheet extends StatelessWidget {
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) => SafeArea(
-        child: SingleChildScrollView(
-          key: const Key('adhkarSettingsSheet'),
-          padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, 0, DesignTokens.spaceLg, DesignTokens.spaceLg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(child: Text(l.adhkarSettingsTitle, style: theme.textTheme.titleLarge)),
-                  IconButton(
-                    key: const Key('adhkarSettingsClose'),
-                    tooltip: l.adhkarMineCancel,
-                    icon: const RIcon(RIcons.close),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-              if (view) ...[
-                Text(l.adhkarSettingsView, style: theme.textTheme.titleSmall),
-                const SizedBox(height: DesignTokens.spaceXs),
-                SegmentedButton<bool>(
-                  key: const Key('adhkarSettingsViewMode'),
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(value: true, label: Text(l.adhkarCards)),
-                    ButtonSegment(value: false, label: Text(l.adhkarList)),
-                  ],
-                  selected: {settings.adhkarCards},
-                  onSelectionChanged: (v) => settings.setAdhkarCards(v.single),
-                ),
-                const SizedBox(height: DesignTokens.spaceMd),
-              ],
-              Text(l.adhkarSettingsBg, style: theme.textTheme.titleSmall),
-              const SizedBox(height: DesignTokens.spaceXs),
-              Text(l.adhkarOrnOrnamented, style: theme.textTheme.labelLarge),
-              const SizedBox(height: DesignTokens.spaceXs),
-              grid(adhkarOrnamentedBackgrounds),
-              const SizedBox(height: DesignTokens.spaceSm),
-              Text(l.adhkarOrnPlain, style: theme.textTheme.labelLarge),
-              const SizedBox(height: DesignTokens.spaceXs),
-              grid(adhkarBackgrounds.where((b) => b.ornament == null).toList()),
-              const SizedBox(height: DesignTokens.spaceSm),
-              SwitchListTile(
-                key: const Key('adhkarSettingsTashkeel'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l.adhkarSettingsTashkeel, style: theme.textTheme.titleSmall),
-                subtitle: Text(l.adhkarSettingsTashkeelHint),
-                value: settings.adhkarTashkeel,
-                onChanged: settings.setAdhkarTashkeel,
-              ),
-              Text(l.adhkarSettingsSize, style: theme.textTheme.titleSmall),
-              Row(
-                children: [
-                  Text('أ', style: duaStyle(context, size: 14)),
-                  Expanded(
-                    child: Slider(
-                      key: const Key('adhkarSettingsScale'),
-                      min: SettingsController.adhkarScaleMin,
-                      max: SettingsController.adhkarScaleMax,
-                      divisions: 10,
-                      value: settings.adhkarScale,
-                      label: '${(settings.adhkarScale * 100).round()}%',
-                      onChanged: settings.setAdhkarScale,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                key: const Key('adhkarSettingsSheet'),
+                padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, 0, DesignTokens.spaceLg, DesignTokens.spaceLg),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: Text(l.adhkarSettingsTitle, style: theme.textTheme.titleLarge)),
+                        IconButton(
+                          key: const Key('adhkarSettingsClose'),
+                          tooltip: l.adhkarMineCancel,
+                          icon: const RIcon(RIcons.close),
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                      ],
                     ),
-                  ),
-                  Text('أ', style: duaStyle(context, size: 26)),
-                ],
+                    if (view) ...[
+                      Text(l.adhkarSettingsView, style: theme.textTheme.titleSmall),
+                      const SizedBox(height: DesignTokens.spaceXs),
+                      SegmentedButton<bool>(
+                        key: const Key('adhkarSettingsViewMode'),
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(value: true, label: Text(l.adhkarCards)),
+                          ButtonSegment(value: false, label: Text(l.adhkarList)),
+                        ],
+                        selected: {settings.adhkarCards},
+                        onSelectionChanged: (v) => settings.setAdhkarCards(v.single),
+                      ),
+                      const SizedBox(height: DesignTokens.spaceMd),
+                    ],
+                    Text(l.adhkarSettingsBg, style: theme.textTheme.titleSmall),
+                    const SizedBox(height: DesignTokens.spaceXs),
+                    Text(l.adhkarOrnOrnamented, style: theme.textTheme.labelLarge),
+                    const SizedBox(height: DesignTokens.spaceXs),
+                    grid(adhkarOrnamentedBackgrounds, columns: adhkarOrnamentedBackgrounds.length),
+                    const SizedBox(height: DesignTokens.spaceSm),
+                    Text(l.adhkarOrnPlain, style: theme.textTheme.labelLarge),
+                    const SizedBox(height: DesignTokens.spaceXs),
+                    grid(adhkarBackgrounds.where((b) => b.ornament == null).toList()),
+                    const SizedBox(height: DesignTokens.spaceSm),
+                    SwitchListTile(
+                      key: const Key('adhkarSettingsTashkeel'),
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l.adhkarSettingsTashkeel, style: theme.textTheme.titleSmall),
+                      subtitle: Text(l.adhkarSettingsTashkeelHint),
+                      value: settings.adhkarTashkeel,
+                      onChanged: settings.setAdhkarTashkeel,
+                    ),
+                    Text(l.adhkarSettingsSize, style: theme.textTheme.titleSmall),
+                    Row(
+                      children: [
+                        Text('أ', style: duaStyle(context, size: 14)),
+                        Expanded(
+                          child: Slider(
+                            key: const Key('adhkarSettingsScale'),
+                            min: SettingsController.adhkarScaleMin,
+                            max: SettingsController.adhkarScaleMax,
+                            divisions: 10,
+                            value: settings.adhkarScale,
+                            label: '${(settings.adhkarScale * 100).round()}%',
+                            onChanged: settings.setAdhkarScale,
+                          ),
+                        ),
+                        Text('أ', style: duaStyle(context, size: 26)),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
+            ),
+            // Owner 2026-11-29: a clear «تم» at the bottom that closes the sheet, always in view.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                DesignTokens.spaceLg,
+                DesignTokens.spaceSm,
+                DesignTokens.spaceLg,
+                DesignTokens.spaceMd,
+              ),
+              child: FilledButton.icon(
+                key: const Key('adhkarSettingsDone'),
+                icon: const RIcon(RIcons.check),
+                label: Text(l.setupDone),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ),
+          ],
         ),
       ),
     );

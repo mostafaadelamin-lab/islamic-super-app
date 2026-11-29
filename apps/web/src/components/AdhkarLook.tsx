@@ -129,7 +129,7 @@ export function AdhkarSettings({
         ) : null}
         <h3>{t(locale, "adhkar.settingsBg")}</h3>
         <p className="small muted">{ORNAMENT_GROUPS.ornamented[lang]}</p>
-        <div className="bg-picks" data-testid="adhkar-bg-ornamented">
+        <div className="bg-picks orn" data-testid="adhkar-bg-ornamented">
           {ORNAMENT_IDS.map(pick)}
         </div>
         <p className="small muted">{ORNAMENT_GROUPS.plain[lang]}</p>
@@ -165,6 +165,11 @@ export function AdhkarSettings({
             أ
           </span>
         </div>
+        <footer className="sheet-done">
+          <button type="button" className="btn btn-primary" data-testid="adhkar-settings-done" onClick={onClose}>
+            <Icon name="check" size={18} /> {t(locale, "setup.done")}
+          </button>
+        </footer>
       </section>
     </div>,
     document.body,

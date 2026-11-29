@@ -47,10 +47,15 @@ describe("«إعدادات الأذكار» and listening in the page (owner 202
     const group = screen.getByTestId("adhkar-bg-ornamented");
     expect(group.querySelectorAll("button")).toHaveLength(5);
     expect(screen.getByText("كحلي مزخرف")).toBeInTheDocument();
+    expect(group).toHaveClass("orn"); // the five share one row (owner 2026-11-29)
+    expect(css).toContain(".bg-picks.orn { grid-template-columns: repeat(5");
     await userEvent.click(screen.getByTestId("adhkar-bg-pick-indigo"));
     expect(screen.getByTestId("adhkar-bg-indigo")).toBeInTheDocument();
     await userEvent.click(screen.getByTestId("adhkar-bg-pick-app"));
     expect(adhkarLookStore.get().bg).toBe("");
+    // «تم» at the bottom closes the sheet (owner 2026-11-29: there was no confirm/close down there).
+    await userEvent.click(screen.getByTestId("adhkar-settings-done"));
+    expect(screen.queryByTestId("adhkar-settings")).not.toBeInTheDocument();
     act(() => adhkarLookStore.set(() => adhkarLookStore.defaultValue));
   });
 
