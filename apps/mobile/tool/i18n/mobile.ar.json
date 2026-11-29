@@ -1342,5 +1342,13 @@
   "widget.timeDhikr": "ذِكر الوقت",
   "widget.allTimes": "المواقيت كاملة",
   "widget.ayahBookmarks": "آية الويدجت من علاماتي",
-  "widget.ayahBookmarksHint": "بدل الآيات المختارة، تتغير كل ساعة بين الآيات اللي عليها علامة في المصحف."
+  "widget.ayahBookmarksHint": "بدل الآيات المختارة، تتغير كل ساعة بين الآيات اللي عليها علامة في المصحف.",
+  "adhkar.hub.sessionsSub": "بتفتح على الوقت المناسب: الصباح من الفجر للعصر، والمساء بعد العصر",
+  "adhkar.hub.now": "الآن",
+  "adhkar.hub.morningEvening": "أذكار الصباح والمساء",
+  "adhkar.hub.hisnSub": "كل الأذكار والأدعية مرتبة حسب الأبواب",
+  "adhkar.hub.tasbihSub": "عدّاد التسبيح",
+  "adhkar.hub.ruqyahSub": "آيات وأدعية الرقية مقروءة ومسموعة",
+  "adhkar.hub.ruqyahKidsSub": "تحصين الأطفال بما كان النبي ﷺ يعوّذ به",
+  "adhkar.hub.allChapters": "كل الأبواب"
 }
