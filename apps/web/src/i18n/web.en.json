@@ -1226,5 +1226,22 @@
   "adhkar.doneEvening": "You finished all the evening adhkar",
   "adhkar.doneAll": "You finished all the adhkar",
   "adhkar.doneBack": "Back",
-  "adhkar.doneAgain": "Start again"
+  "adhkar.doneAgain": "Start again",
+  "menu.quranTajweed": "Tajweed lessons",
+  "menu.quranTajweedSub": "Tajweed lessons for adults from «Understand your religion», to listen and watch",
+  "menu.prayerMonthSub": "The whole month's times, to print or share",
+  "menu.prayerSettings": "Your location and calculation",
+  "menu.prayerSettingsSub": "City, school and per-prayer minute adjustments",
+  "menu.adhkarSessionsSub": "One dhikr at a time, with a counter",
+  "menu.adhkarDailySub": "Adhkar for sleep, prayer and remembrance",
+  "menu.adhkarDuasSub": "Duas for hardship, illness, travel, home, food and more",
+  "menu.kidsTajweed": "Learn tajweed",
+  "menu.kidsTajweedSub": "The «Tajweed story» cartoon and the Tuhfat al-Atfal poem read aloud",
+  "menu.hajjIhramSub": "The miqat and ihram, step by step",
+  "menu.hajjDays": "Hajj day by day",
+  "menu.hajjDaysSub": "The days of Hajj in order, and its pillars",
+  "menu.hajjMadinahSub": "Visiting the Prophet's Mosque",
+  "menu.hajjDalilSub": "The official Hajj and Umrah guide",
+  "menu.privacySub": "How we handle your data",
+  "menu.contactSub": "Send us a suggestion or a note"
 }

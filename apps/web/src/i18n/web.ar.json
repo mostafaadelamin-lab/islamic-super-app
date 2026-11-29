@@ -1226,5 +1226,22 @@
   "adhkar.doneEvening": "أتممت أذكار المساء كلها",
   "adhkar.doneAll": "أتممت الأذكار كلها",
   "adhkar.doneBack": "رجوع",
-  "adhkar.doneAgain": "من جديد"
+  "adhkar.doneAgain": "من جديد",
+  "menu.quranTajweed": "أحكام التلاوة والتجويد",
+  "menu.quranTajweedSub": "دروس التجويد للكبار من «افهم دينك» استماعًا ومشاهدة",
+  "menu.prayerMonthSub": "مواقيت الشهر كاملًا مع الطباعة والمشاركة",
+  "menu.prayerSettings": "موقعك وطريقة الحساب",
+  "menu.prayerSettingsSub": "المدينة والمذهب وتعديل المواقيت بالدقائق",
+  "menu.adhkarSessionsSub": "الأذكار ذكرًا ذكرًا مع العدّاد",
+  "menu.adhkarDailySub": "أذكار النوم والصلاة وذكر الله",
+  "menu.adhkarDuasSub": "أدعية الكرب والمرض والسفر والبيت والطعام وغيرها",
+  "menu.kidsTajweed": "تعلّم التجويد",
+  "menu.kidsTajweedSub": "كرتون «حكاية التجويد» ومتن «تحفة الأطفال» مسموعًا",
+  "menu.hajjIhramSub": "الميقات والإحرام خطوة بخطوة",
+  "menu.hajjDays": "مناسك الحج يومًا بيوم",
+  "menu.hajjDaysSub": "أيام الحج بالترتيب وأركانه",
+  "menu.hajjMadinahSub": "زيارة المسجد النبوي في المدينة المنورة",
+  "menu.hajjDalilSub": "الدليل الرسمي للحج والعمرة",
+  "menu.privacySub": "كيف نتعامل مع بياناتك",
+  "menu.contactSub": "راسلنا باقتراح أو ملاحظة"
 }
