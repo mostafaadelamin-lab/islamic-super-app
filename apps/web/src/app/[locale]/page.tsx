@@ -7,7 +7,7 @@ import { QuranRadio } from "@/components/QuranRadio";
 import { SharePrompt } from "@/components/ShareApp";
 import { Icon, type IconName } from "@/components/Icon";
 import { MosqueArt } from "@/components/MosqueArt";
-import { SITE_GROUPS, itemHref, sectionOf } from "@/lib/site-map";
+import { SITE_GROUPS, isFileItem, itemHref, sectionOf } from "@/lib/site-map";
 
 interface HomeTile {
   path: string;
@@ -46,9 +46,6 @@ function Tiles({ locale, list, kind }: { locale: Locale; list: readonly HomeTile
   );
 }
 
-/** «أحكام التلاوة والتجويد» in the Quran card (owner 2026-11-28): the adult tajweed lessons of «افهم دينك». */
-const TAJWEED_LINK = { ar: "أحكام التلاوة والتجويد", en: "Tajweed lessons" } as const;
-
 /** Home cards: Quran, Prayer, Adhkar, Library and Hajj & Umrah as the fifth (owner, 2026-11-15). */
 const EXPLORE_GROUPS = SITE_GROUPS.filter((g) => g.path !== "about");
 
@@ -78,23 +75,26 @@ function Explore({ locale }: { locale: Locale }) {
             <ul className="explore-links">
               {g.items.map((p) => {
                 const s = sectionOf(p);
+                const body = (
+                  <>
+                    <Icon name={s.icon} size={18} />
+                    <span>{t(locale, s.title)}</span>
+                  </>
+                );
                 return (
                   <li key={p}>
-                    <Link href={itemHref(locale, p)} data-section={p}>
-                      <Icon name={s.icon} size={18} />
-                      <span>{t(locale, s.title)}</span>
-                    </Link>
+                    {isFileItem(p) ? (
+                      <a href={itemHref(locale, p)} data-section={p}>
+                        {body}
+                      </a>
+                    ) : (
+                      <Link href={itemHref(locale, p)} data-section={p}>
+                        {body}
+                      </Link>
+                    )}
                   </li>
                 );
               })}
-              {g.path === "quran" ? (
-                <li>
-                  <Link href={`${href(locale, "lessons")}?topic=tajweed`} data-section="quran-tajweed">
-                    <Icon name="openBook" size={18} />
-                    <span>{TAJWEED_LINK[locale === "ar" ? "ar" : "en"]}</span>
-                  </Link>
-                </li>
-              ) : null}
             </ul>
           </li>
         ))}

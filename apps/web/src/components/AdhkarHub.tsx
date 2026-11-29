@@ -47,9 +47,9 @@ export function AdhkarHub({ locale }: { locale: Locale }) {
   );
   return (
     <section className="adhkar-hub" data-testid="adhkar-hub">
-      <h2>{t(locale, "adhkar.daily")}</h2>
+      <h2 id="adhkar-daily">{t(locale, "adhkar.daily")}</h2>
       <ul className="tiles tiles-sm">{DAILY.map(chip)}</ul>
-      <h2>{t(locale, "adhkar.duas")}</h2>
+      <h2 id="adhkar-duas">{t(locale, "adhkar.duas")}</h2>
       <ul className="tiles tiles-sm">{DUAS.map(chip)}</ul>
       <h2>{t(locale, "ruqyah.title")}</h2>
       <ul className="tiles tiles-sm">
@@ -75,7 +75,7 @@ export function AdhkarHub({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
-      <h2>{t(locale, "adhkar.listenHeader")}</h2>
+      <h2 id="adhkar-listen">{t(locale, "adhkar.listenHeader")}</h2>
       <div className="grid adhkar-listen">
         {(["morning", "evening"] as const).map((s) => (
           // Owner 2026-11-27: the recording plays inside the morning / evening adhkar themselves.
