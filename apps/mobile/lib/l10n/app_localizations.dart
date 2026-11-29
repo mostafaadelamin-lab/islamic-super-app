@@ -9079,6 +9079,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.'**
   String get widgetAyahBookmarksHint;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Companions & stories'**
+  String get sahabaTitle;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get sahabaNew;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen'**
+  String get sahabaEntrySub;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.'**
+  String get sahabaIntro;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Story of the day'**
+  String get sahabaOfDay;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get sahabaRead;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get sahabaListen;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Test yourself'**
+  String get sahabaQuiz;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get sahabaTabStory;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get sahabaBadgeRead;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get sahabaBadgeAudio;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get sahabaBadgeDone;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Marks:'**
+  String get sahabaMarks;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get sahabaMarkRead;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Search stories'**
+  String get sahabaSearch;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get sahabaSearchHint;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'No story with that name.'**
+  String get sahabaNoResults;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the stories.'**
+  String get sahabaLoadError;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get sahabaSaved;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Save story'**
+  String get sahabaSave;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get sahabaShare;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get sahabaTextSize;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get sahabaSource;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Texts from al-Basha\'s «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi\'s «Sifat al-Safwa», Ibn Hazm\'s «Jawami al-Sira» and HadeethEnc. Full list on the sources page.'**
+  String get sahabaSourcesNote;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning (from the book\'s footnotes)'**
+  String get sahabaWordMeaning;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Dotted words: tap one to see its meaning from the book\'s footnotes.'**
+  String get sahabaMeaningsHint;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Simplified explanation'**
+  String get sahabaExplain;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith text and explanation from HadeethEnc'**
+  String get sahabaSunnahSource;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Read the story in the Quran\'s verses'**
+  String get sahabaVerses;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'From the Rattil wa Salli app — rattilwasalli.com'**
+  String get sahabaShareFooter;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'These questions are under review, not published yet.'**
+  String get sahabaQuizPending;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'From the story:'**
+  String get sahabaQuizProof;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get sahabaQuizNext;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'See result'**
+  String get sahabaQuizFinish;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get sahabaQuizRetry;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Every right answer comes with its sentence from the story itself.'**
+  String get sahabaQuizNote;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.'**
+  String get sahabaNoteSunnah;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Each prophet\'s story in the Quran\'s verses, with Sheikh al-Sha\'rawi\'s «Stories of the Prophets» episodes.'**
+  String get sahabaNoteProphets;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet\'s life in brief, in order, from Ibn Hazm\'s «Jawami al-Sira».'**
+  String get sahabaNoteSeerah;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'From Ibn al-Jawzi\'s «Sifat al-Safwa».'**
+  String get sahabaNoteTabiin;
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min read'**
+  String sahabaMinutes(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'{n} stories'**
+  String sahabaStoriesCount(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'{n} with audio'**
+  String sahabaAudioCount(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'{n} read'**
+  String sahabaReadCount(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'{n} questions'**
+  String sahabaQuizCount(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'From «{series}» · {title}'**
+  String sahabaListenFrom(String series, String title);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String sahabaNext(String title);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'vol. {n}'**
+  String sahabaVol(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'p. {n}'**
+  String sahabaPage(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'{n} ayahs in Mushaf script, recited by your reciter'**
+  String sahabaVersesSub(String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'You got {score} of {total}'**
+  String sahabaQuizScore(String score, String total);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Question {i} of {n}'**
+  String sahabaQuizOf(String i, String n);
+
+  /// sahaba section 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'The Ten, famous Companions, seerah and prophets'**
+  String get carSahabaSub;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Heroes\' corner'**
+  String get kidsHeroes;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Companions\' picture books, a quiz with stars and cards to collect'**
+  String get kidsHeroesSub;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get kidsHeroesBooks;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get kidsHeroesQuiz;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get kidsHeroesCards;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'The questions are being reviewed and will appear soon.'**
+  String get kidsHeroesSoon;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'Answer all three right to win the card'**
+  String get kidsHeroesLocked;
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'You have {n} of {total} stars'**
+  String kidsHeroesStars(String n, String total);
+
+  /// kids heroes 2026-11-29
+  ///
+  /// In en, this message translates to:
+  /// **'You won {n} of {total} cards. Win a card by answering all three questions about that Companion.'**
+  String kidsHeroesCardsNote(String n, String total);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

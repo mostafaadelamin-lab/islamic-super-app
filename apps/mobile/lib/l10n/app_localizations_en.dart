@@ -5063,4 +5063,223 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get widgetAyahBookmarksHint =>
       'Instead of our chosen ayahs, it turns through the ayahs you bookmarked, one an hour.';
+
+  @override
+  String get sahabaTitle => 'Companions & stories';
+
+  @override
+  String get sahabaNew => 'New';
+
+  @override
+  String get sahabaEntrySub =>
+      'The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen';
+
+  @override
+  String get sahabaIntro =>
+      'Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.';
+
+  @override
+  String get sahabaOfDay => 'Story of the day';
+
+  @override
+  String get sahabaRead => 'Read';
+
+  @override
+  String get sahabaListen => 'Listen';
+
+  @override
+  String get sahabaQuiz => 'Test yourself';
+
+  @override
+  String get sahabaTabStory => 'Story';
+
+  @override
+  String get sahabaBadgeRead => 'Read';
+
+  @override
+  String get sahabaBadgeAudio => 'Audio';
+
+  @override
+  String get sahabaBadgeDone => 'Done';
+
+  @override
+  String get sahabaMarks => 'Marks:';
+
+  @override
+  String get sahabaMarkRead => 'Mark as read';
+
+  @override
+  String get sahabaSearch => 'Search stories';
+
+  @override
+  String get sahabaSearchHint => 'Search by name';
+
+  @override
+  String get sahabaNoResults => 'No story with that name.';
+
+  @override
+  String get sahabaLoadError => 'Could not load the stories.';
+
+  @override
+  String get sahabaSaved => 'Saved';
+
+  @override
+  String get sahabaSave => 'Save story';
+
+  @override
+  String get sahabaShare => 'Share';
+
+  @override
+  String get sahabaTextSize => 'Text size';
+
+  @override
+  String get sahabaSource => 'Source';
+
+  @override
+  String get sahabaSourcesNote =>
+      'Texts from al-Basha\'s «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi\'s «Sifat al-Safwa», Ibn Hazm\'s «Jawami al-Sira» and HadeethEnc. Full list on the sources page.';
+
+  @override
+  String get sahabaWordMeaning => 'Meaning (from the book\'s footnotes)';
+
+  @override
+  String get sahabaMeaningsHint => 'Dotted words: tap one to see its meaning from the book\'s footnotes.';
+
+  @override
+  String get sahabaExplain => 'Simplified explanation';
+
+  @override
+  String get sahabaSunnahSource => 'Hadith text and explanation from HadeethEnc';
+
+  @override
+  String get sahabaVerses => 'Read the story in the Quran\'s verses';
+
+  @override
+  String get sahabaShareFooter => 'From the Rattil wa Salli app — rattilwasalli.com';
+
+  @override
+  String get sahabaQuizPending => 'These questions are under review, not published yet.';
+
+  @override
+  String get sahabaQuizProof => 'From the story:';
+
+  @override
+  String get sahabaQuizNext => 'Next question';
+
+  @override
+  String get sahabaQuizFinish => 'See result';
+
+  @override
+  String get sahabaQuizRetry => 'Try again';
+
+  @override
+  String get sahabaQuizNote => 'Every right answer comes with its sentence from the story itself.';
+
+  @override
+  String get sahabaNoteSunnah =>
+      'Authentic stories from the Sunnah: the hadith as in the Sahih, then its simplified explanation from HadeethEnc.';
+
+  @override
+  String get sahabaNoteProphets =>
+      'Each prophet\'s story in the Quran\'s verses, with Sheikh al-Sha\'rawi\'s «Stories of the Prophets» episodes.';
+
+  @override
+  String get sahabaNoteSeerah => 'The Prophet\'s life in brief, in order, from Ibn Hazm\'s «Jawami al-Sira».';
+
+  @override
+  String get sahabaNoteTabiin => 'From Ibn al-Jawzi\'s «Sifat al-Safwa».';
+
+  @override
+  String sahabaMinutes(String n) {
+    return '$n min read';
+  }
+
+  @override
+  String sahabaStoriesCount(String n) {
+    return '$n stories';
+  }
+
+  @override
+  String sahabaAudioCount(String n) {
+    return '$n with audio';
+  }
+
+  @override
+  String sahabaReadCount(String n) {
+    return '$n read';
+  }
+
+  @override
+  String sahabaQuizCount(String n) {
+    return '$n questions';
+  }
+
+  @override
+  String sahabaListenFrom(String series, String title) {
+    return 'From «$series» · $title';
+  }
+
+  @override
+  String sahabaNext(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String sahabaVol(String n) {
+    return 'vol. $n';
+  }
+
+  @override
+  String sahabaPage(String n) {
+    return 'p. $n';
+  }
+
+  @override
+  String sahabaVersesSub(String n) {
+    return '$n ayahs in Mushaf script, recited by your reciter';
+  }
+
+  @override
+  String sahabaQuizScore(String score, String total) {
+    return 'You got $score of $total';
+  }
+
+  @override
+  String sahabaQuizOf(String i, String n) {
+    return 'Question $i of $n';
+  }
+
+  @override
+  String get carSahabaSub => 'The Ten, famous Companions, seerah and prophets';
+
+  @override
+  String get kidsHeroes => 'Heroes\' corner';
+
+  @override
+  String get kidsHeroesSub => 'Companions\' picture books, a quiz with stars and cards to collect';
+
+  @override
+  String get kidsHeroesBooks => 'Books';
+
+  @override
+  String get kidsHeroesQuiz => 'Quiz';
+
+  @override
+  String get kidsHeroesCards => 'Cards';
+
+  @override
+  String get kidsHeroesSoon => 'The questions are being reviewed and will appear soon.';
+
+  @override
+  String get kidsHeroesLocked => 'Answer all three right to win the card';
+
+  @override
+  String kidsHeroesStars(String n, String total) {
+    return 'You have $n of $total stars';
+  }
+
+  @override
+  String kidsHeroesCardsNote(String n, String total) {
+    return 'You won $n of $total cards. Win a card by answering all three questions about that Companion.';
+  }
 }

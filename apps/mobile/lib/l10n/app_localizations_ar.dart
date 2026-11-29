@@ -5034,4 +5034,222 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetAyahBookmarksHint => 'بدل الآيات المختارة، تتغير كل ساعة بين الآيات اللي عليها علامة في المصحف.';
+
+  @override
+  String get sahabaTitle => 'الصحابة والقصص';
+
+  @override
+  String get sahabaNew => 'جديد';
+
+  @override
+  String get sahabaEntrySub =>
+      'العشرة المبشرون بالجنة · أشهر الصحابة · أمهات المؤمنين · التابعون · الأنبياء · السيرة · قصص من السنة — تُقرأ وتُسمع';
+
+  @override
+  String get sahabaIntro => 'قصص قصيرة منقولة حرفيًا من كتب منشورة، وفوق كثير منها حلقة صوتية من سلاسل «افهم دينك».';
+
+  @override
+  String get sahabaOfDay => 'قصة اليوم';
+
+  @override
+  String get sahabaRead => 'اقرأ';
+
+  @override
+  String get sahabaListen => 'استمع';
+
+  @override
+  String get sahabaQuiz => 'اختبر نفسك';
+
+  @override
+  String get sahabaTabStory => 'القصة';
+
+  @override
+  String get sahabaBadgeRead => 'مقروءة';
+
+  @override
+  String get sahabaBadgeAudio => 'مسموعة';
+
+  @override
+  String get sahabaBadgeDone => 'قرأتها';
+
+  @override
+  String get sahabaMarks => 'العلامات:';
+
+  @override
+  String get sahabaMarkRead => 'علّمها مقروءة';
+
+  @override
+  String get sahabaSearch => 'ابحث في القصص';
+
+  @override
+  String get sahabaSearchHint => 'ابحث بالاسم';
+
+  @override
+  String get sahabaNoResults => 'لا توجد قصة بهذا الاسم.';
+
+  @override
+  String get sahabaLoadError => 'تعذّر تحميل القصص.';
+
+  @override
+  String get sahabaSaved => 'المحفوظة';
+
+  @override
+  String get sahabaSave => 'حفظ القصة';
+
+  @override
+  String get sahabaShare => 'مشاركة';
+
+  @override
+  String get sahabaTextSize => 'حجم الخط';
+
+  @override
+  String get sahabaSource => 'المصدر';
+
+  @override
+  String get sahabaSourcesNote =>
+      'النصوص من: «صور من حياة الصحابة» و«صور من حياة الصحابيات» لعبد الرحمن رأفت الباشا، و«صفة الصفوة» لابن الجوزي، و«جوامع السيرة» لابن حزم، وموسوعة الأحاديث النبوية. القائمة كاملة في صفحة المصادر.';
+
+  @override
+  String get sahabaWordMeaning => 'معنى الكلمة (من حواشي الكتاب)';
+
+  @override
+  String get sahabaMeaningsHint => 'الكلمة التي تحتها نقاط: المسها لترى معناها من حواشي الكتاب.';
+
+  @override
+  String get sahabaExplain => 'الشرح الميسّر';
+
+  @override
+  String get sahabaSunnahSource => 'نص الحديث وشرحه من موسوعة الأحاديث النبوية (HadeethEnc)';
+
+  @override
+  String get sahabaVerses => 'اقرأ القصة من آيات القرآن';
+
+  @override
+  String get sahabaShareFooter => 'من تطبيق «رتّل وصلِّ» — rattilwasalli.com';
+
+  @override
+  String get sahabaQuizPending => 'هذه الأسئلة قيد المراجعة ولم تُنشر بعد.';
+
+  @override
+  String get sahabaQuizProof => 'من نص القصة:';
+
+  @override
+  String get sahabaQuizNext => 'السؤال التالي';
+
+  @override
+  String get sahabaQuizFinish => 'النتيجة';
+
+  @override
+  String get sahabaQuizRetry => 'أعد المحاولة';
+
+  @override
+  String get sahabaQuizNote => 'كل إجابة صحيحة تظهر معها الجملة من نص القصة نفسها.';
+
+  @override
+  String get sahabaNoteSunnah =>
+      'قصص صحيحة من السنة النبوية: نص الحديث كما في الصحيح، ثم شرحه الميسّر من موسوعة الأحاديث النبوية.';
+
+  @override
+  String get sahabaNoteProphets =>
+      'قصة كل نبي من آيات القرآن الكريم، ومعها حلقات «قصص الأنبياء» للشيخ محمد متولي الشعراوي.';
+
+  @override
+  String get sahabaNoteSeerah => 'السيرة النبوية مختصرة بالترتيب، من كتاب «جوامع السيرة» لابن حزم الأندلسي.';
+
+  @override
+  String get sahabaNoteTabiin => 'من كتاب «صفة الصفوة» لابن الجوزي.';
+
+  @override
+  String sahabaMinutes(String n) {
+    return 'قراءة $n دقائق';
+  }
+
+  @override
+  String sahabaStoriesCount(String n) {
+    return '$n قصة';
+  }
+
+  @override
+  String sahabaAudioCount(String n) {
+    return '$n مسموعة';
+  }
+
+  @override
+  String sahabaReadCount(String n) {
+    return 'قرأت $n';
+  }
+
+  @override
+  String sahabaQuizCount(String n) {
+    return '$n أسئلة';
+  }
+
+  @override
+  String sahabaListenFrom(String series, String title) {
+    return 'من سلسلة «$series» · $title';
+  }
+
+  @override
+  String sahabaNext(String title) {
+    return 'التالي: $title';
+  }
+
+  @override
+  String sahabaVol(String n) {
+    return 'ج$n';
+  }
+
+  @override
+  String sahabaPage(String n) {
+    return 'ص$n';
+  }
+
+  @override
+  String sahabaVersesSub(String n) {
+    return '$n آية بخط المصحف، تُتلى بالقارئ الذي تختاره';
+  }
+
+  @override
+  String sahabaQuizScore(String score, String total) {
+    return 'درجتك $score من $total';
+  }
+
+  @override
+  String sahabaQuizOf(String i, String n) {
+    return 'السؤال $i من $n';
+  }
+
+  @override
+  String get carSahabaSub => 'العشرة وأشهر الصحابة والسيرة وقصص الأنبياء';
+
+  @override
+  String get kidsHeroes => 'ركن الأبطال';
+
+  @override
+  String get kidsHeroesSub => 'قصص الصحابة المصوّرة، واختبار بالنجوم، وبطاقات تجمعها';
+
+  @override
+  String get kidsHeroesBooks => 'الكتب';
+
+  @override
+  String get kidsHeroesQuiz => 'الاختبار';
+
+  @override
+  String get kidsHeroesCards => 'البطاقات';
+
+  @override
+  String get kidsHeroesSoon => 'الأسئلة قيد المراجعة وتظهر قريبًا.';
+
+  @override
+  String get kidsHeroesLocked => 'أجب الأسئلة الثلاثة صح لتفوز بالبطاقة';
+
+  @override
+  String kidsHeroesStars(String n, String total) {
+    return 'جمعت $n نجمة من $total';
+  }
+
+  @override
+  String kidsHeroesCardsNote(String n, String total) {
+    return 'فزت بـ$n من $total بطاقات. كل بطاقة تفوز بها لما تجيب أسئلة الصحابي الثلاثة صح.';
+  }
 }

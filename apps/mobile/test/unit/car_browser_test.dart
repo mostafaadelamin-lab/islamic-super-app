@@ -18,6 +18,7 @@ import 'package:rattil/domain/adhkar.dart';
 import 'package:rattil/domain/drive_mode.dart';
 import 'package:rattil/domain/kids.dart';
 import 'package:rattil/domain/lessons.dart';
+import 'package:rattil/domain/sahaba.dart';
 import 'package:rattil/domain/teacher_timings.dart';
 import 'package:rattil/domain/nasheeds.dart' show Munshid;
 import 'package:rattil/domain/radios.dart';
@@ -129,6 +130,7 @@ void main() {
       kids: () async => KidsContent.parse(File('assets/content/kids.v1.json').readAsStringSync()),
       teacher: (n) async => TeacherTimings.parse(File(TeacherTimings.assetFor(n)).readAsStringSync()),
       recitation: rec,
+      sahaba: () async => SahabaCatalog.parse(File('assets/content/sahaba.v1.json').readAsStringSync()),
     );
   });
   tearDown(() => drive.dispose());
@@ -143,6 +145,7 @@ void main() {
       CarBrowser.sharawiId,
       CarBrowser.afhamId,
       '${CarBrowser.afhamId}/podcast',
+      CarBrowser.sahabaId,
       CarBrowser.kidsId,
       CarBrowser.nasheedsId,
     ]);
@@ -154,11 +157,23 @@ void main() {
       'مكتبة دروس الشيخ الشعراوي',
       'افهم دينك',
       'بودكاست',
+      'الصحابة والقصص',
       'علّم طفلك',
       'الأناشيد',
     ]);
     expect(root.take(2).every((e) => e.playable == true), isTrue);
     expect(root.skip(2).every((e) => e.playable == false), isTrue);
+  });
+
+  test('«الصحابة والقصص»: audio only, its doors, a story plays its «استمع» lesson and goes on', () async {
+    final doors = await car.children(CarBrowser.sahabaId);
+    expect(doors.map((e) => e.id), contains('${CarBrowser.sahabaId}/ten'));
+    final ten = await car.children('${CarBrowser.sahabaId}/ten');
+    expect(ten, isNotEmpty);
+    expect(ten.every((e) => e.playable == true), isTrue);
+    await car.play(ten.first.id);
+    expect(narration.episode, isNotNull);
+    expect(narration.hasNext, ten.length > 1);
   });
 
   test('radio: the live stations, picking one plays it live', () async {
@@ -319,8 +334,8 @@ void main() {
     addTearDown(bridge.dispose);
     await pump();
     final root = (sent['items']!.single['items']! as List).cast<Map<Object?, Object?>>();
-    expect(root, hasLength(9));
-    expect(root.map((e) => e['browsable']), [false, false, true, true, true, true, true, true, true]);
+    expect(root, hasLength(10));
+    expect(root.map((e) => e['browsable']), [false, false, true, true, true, true, true, true, true, true]);
     expect(sent['textButton']!.last, {'title': 'نص الذكر', 'on': false});
 
     final radio = (await fromCar('children', CarBrowser.radioId))! as Map;

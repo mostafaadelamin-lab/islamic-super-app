@@ -44,6 +44,7 @@ class RIcons {
   static const close = RIconData('M6 6l12 12M18 6 6 18');
   static const compass = RIconData('M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm3.5 5.5-2 5-5 2 2-5z');
   static const copy = RIconData('M9 9h11v11H9zM5 15H4V4h11v1');
+  static const crown = RIconData('M3.5 8l4.2 3.6L12 5l4.3 6.6L20.5 8l-1.8 10H5.3z');
   static const download = RIconData('M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14');
   static const dua = RIconData(
     'M8 21v-4.5L4.5 12V5.5a1.5 1.5 0 0 1 3 0V10M16 21v-4.5l3.5-4.5V5.5a1.5 1.5 0 0 0-3 0V10M7.5 10l2.6 2.8c.6.6.9 1.4.9 2.2V21M16.5 10l-2.6 2.8c-.6.6-.9 1.4-.9 2.2V21',
@@ -94,6 +95,9 @@ class RIcons {
   );
   static const pause = RIconData('M7 5h4v14H7zM13 5h4v14h-4z', filled: true);
   static const pauseCircle = RIconData('M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM10 9v6M14 9v6');
+  static const people = RIconData(
+    'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.7 3.5 2.8 3.5 5.6',
+  );
   static const play = RIconData('M8 5v14l11-7z', filled: true);
   static const playCircle = RIconData('M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM10 8.5v7l5.5-3.5z');
   static const playlist = RIconData('M4 6h12M4 11h12M4 16h7M16.5 20a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM18.5 18V11l2.5-1');
@@ -145,6 +149,7 @@ class RIcons {
     'M3 19h18M7 19a5 5 0 0 1 10 0M12 3v6M9.5 6.5 12 9l2.5-2.5M4.6 13.6l1.4.9M19.4 13.6l-1.4.9',
   );
   static const surahs = RIconData('M4 5.5h3M4 12h3M4 18.5h3M10 5.5h10M10 12h10M10 18.5h10');
+  static const textSize = RIconData('M3 19l5-13h1l5 13M5 14.5h7M15.5 19l3-8h.8l3 8M16.6 16.5h4.4');
   static const translate = RIconData(
     'M4 5h9M8.5 3v2M11 5c-.8 3.5-3 6-6.5 7.5M6.5 7.5c1 2.2 2.8 3.9 5 5M12.5 21l4-10 4 10M14 17.5h5',
   );
