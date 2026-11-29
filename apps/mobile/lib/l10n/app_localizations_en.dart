@@ -941,6 +941,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get carRukhasSub => 'Fatwas in Sheikh Ibn Baz\'s voice';
 
   @override
+  String get carRuqyahSub => 'Short and full ruqyah and every kind';
+
+  @override
   String carSeriesCount(String n) {
     return '$n series';
   }
@@ -2477,6 +2480,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreRukhasSub => 'Travel, prayer and fasting';
 
   @override
+  String get moreRuqyahSub => 'Short and full ruqyah and every kind, to read and hear';
+
+  @override
   String get moreSharawiSub => 'Quran tafsir, the Prophet\'s biography, prophets\' stories';
 
   @override
@@ -3826,12 +3832,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).';
 
   @override
+  String get ruqyahAllTypes => 'All kinds';
+
+  @override
+  String ruqyahAllTypesSub(String n) {
+    return '$n recordings';
+  }
+
+  @override
+  String get ruqyahAudioOnly => 'This kind is audio only.';
+
+  @override
+  String get ruqyahAudioOnlyTag => 'Audio';
+
+  @override
   String ruqyahAyah(String surah, String n) {
     return '$surah: ayah $n';
   }
 
   @override
+  String get ruqyahBooks => 'From the scholars\' books';
+
+  @override
   String get ruqyahDua => 'From the Sunnah';
+
+  @override
+  String get ruqyahEvidence => 'Ruqyah in the Quran and the Sunnah';
 
   @override
   String ruqyahFrom(String surah, String from, String to) {
@@ -3847,11 +3873,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get ruqyahHabashiPage => 'Verses chosen and recited by Sheikh Khalid bin Ibrahim al-Habashi.';
+
+  @override
+  String get ruqyahHabashiText => 'The verses are the Madinah Mushaf text; the duas are as the sheikh reads them.';
+
+  @override
   String get ruqyahHeader => 'Ruqyah';
+
+  @override
+  String get ruqyahIbnBazSub => 'Verses and Sunnah duas · read and listen';
+
+  @override
+  String get ruqyahJamiaSub => 'Verses and 11 Sunnah duas · with a counter';
+
+  @override
+  String get ruqyahKids => 'Ruqyah for children';
+
+  @override
+  String get ruqyahKidsFullSub => 'Al-Fatiha, Ayat al-Kursi, al-Baqarah\'s end, the Mu\'awwidhat';
 
   @override
   String get ruqyahKidsNote =>
       'What the Prophet ﷺ sought protection with for al-Hasan and al-Husayn, then al-Fatiha, Ayat al-Kursi, the end of al-Baqarah, al-Ikhlas, al-Falaq and an-Nas, then the ruqyah Jibril recited over the Prophet ﷺ. Read them over your child or listen.';
+
+  @override
+  String get ruqyahKidsShortSub => 'The Prophet\'s ﷺ words for al-Hasan and al-Husayn';
 
   @override
   String get ruqyahKidsTitle => 'Ruqyah for children';
@@ -3860,8 +3907,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ruqyahListenQuran => 'Listen to the verses';
 
   @override
+  String ruqyahListenSub(String n) {
+    return '$n min · tap the download icon to listen offline';
+  }
+
+  @override
+  String ruqyahListenTo(String title) {
+    return 'Listen: $title';
+  }
+
+  @override
+  String get ruqyahMadeAudio =>
+      'Recording: the verses by Sheikh Mishary Alafasy, the duas from the Hisn al-Muslim recordings.';
+
+  @override
+  String get ruqyahMainSub => 'To read and to hear, recited by Sheikh Khalid al-Habashi';
+
+  @override
+  String ruqyahMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
   String get ruqyahNote =>
       'The Quran verses and Sunnah duas used for ruqyah, as listed by scholars. Read or listen; tap an ayah for its tafsir.';
+
+  @override
+  String get ruqyahRead => 'Read';
 
   @override
   String ruqyahRepeat(String n) {
@@ -3869,7 +3941,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String ruqyahRepeatTimes(String n) {
+    return 'Read $n times';
+  }
+
+  @override
+  String get ruqyahSihrSub => 'Step by step, from Sheikh Ibn Baz\'s fatwa';
+
+  @override
+  String ruqyahSource(String src) {
+    return 'Source: $src';
+  }
+
+  @override
+  String get ruqyahTextOnly => 'Text only';
+
+  @override
+  String get ruqyahTextToo => 'Text and audio';
+
+  @override
   String get ruqyahTitle => 'Ruqyah';
+
+  @override
+  String get ruqyahTypes => 'Kinds of ruqyah';
 
   @override
   String get settingsAbout => 'About';

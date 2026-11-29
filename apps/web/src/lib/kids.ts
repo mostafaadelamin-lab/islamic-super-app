@@ -6,8 +6,10 @@
 import kidsJson from "@/generated/kids.json";
 
 export type RuqyahItem =
-  | { t: "q"; s: number; from: number; to: number }
-  | { t: "d"; text: string; src: string; repeat: number; audio?: string };
+  | { t: "q"; s: number; from: number; to: number; repeat?: number; part?: boolean }
+  | { t: "d"; text: string; src: string; repeat: number; audio?: string }
+  /** A paragraph of the source's own wording (how to do it), shown as plain text. */
+  | { t: "p"; text: string };
 export interface KidsEpisode {
   id: string;
   title: string;

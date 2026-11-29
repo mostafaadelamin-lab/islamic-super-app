@@ -937,6 +937,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get carRukhasSub => 'فتاوى بصوت الشيخ ابن باز';
 
   @override
+  String get carRuqyahSub => 'الرقية المختصرة والكاملة وكل الأنواع';
+
+  @override
   String carSeriesCount(String n) {
     return '$n سلسلة';
   }
@@ -2463,6 +2466,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moreRukhasSub => 'رخص السفر والصلاة والصيام';
 
   @override
+  String get moreRuqyahSub => 'المختصرة والكاملة وكل الأنواع، مقروءة ومسموعة';
+
+  @override
   String get moreSharawiSub => 'تفسير القرآن، السيرة النبوية، قصص الأنبياء';
 
   @override
@@ -3806,12 +3812,32 @@ class AppLocalizationsAr extends AppLocalizations {
       'نصوص الفتاوى منقولة حرفيًّا من الموقع الرسمي لسماحة الشيخ عبد العزيز بن باز رحمه الله (binbaz.org.sa).';
 
   @override
+  String get ruqyahAllTypes => 'كل الأنواع';
+
+  @override
+  String ruqyahAllTypesSub(String n) {
+    return '$n نوعًا مسموعًا';
+  }
+
+  @override
+  String get ruqyahAudioOnly => 'هذا النوع مسموع فقط.';
+
+  @override
+  String get ruqyahAudioOnlyTag => 'مسموعة';
+
+  @override
   String ruqyahAyah(String surah, String n) {
     return '$surah: الآية $n';
   }
 
   @override
+  String get ruqyahBooks => 'من كتب أهل العلم';
+
+  @override
   String get ruqyahDua => 'من السنة';
+
+  @override
+  String get ruqyahEvidence => 'دليل الرقية بالقرآن والسنة';
 
   @override
   String ruqyahFrom(String surah, String from, String to) {
@@ -3827,11 +3853,33 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get ruqyahHabashiPage => 'اختيار الآيات وتلاوتها: الشيخ خالد بن إبراهيم الحبشي.';
+
+  @override
+  String get ruqyahHabashiText =>
+      'الآيات من نص مصحف المدينة، والأدعية كما يقرؤها الشيخ؛ وما لم نجد له حديثًا كُتب بجانبه «من دعاء الشيخ».';
+
+  @override
   String get ruqyahHeader => 'الرقية الشرعية';
+
+  @override
+  String get ruqyahIbnBazSub => 'آيات وأدعية من السنة · مقروءة ومسموعة';
+
+  @override
+  String get ruqyahJamiaSub => 'آيات و١١ دعاءً من السنة · بعدّاد';
+
+  @override
+  String get ruqyahKids => 'رقية الأطفال';
+
+  @override
+  String get ruqyahKidsFullSub => 'الفاتحة وآية الكرسي وخواتيم البقرة والمعوذات ورقية جبريل';
 
   @override
   String get ruqyahKidsNote =>
       'ما كان النبي ﷺ يعوّذ به الحسن والحسين، ثم الفاتحة وآية الكرسي وخواتيم البقرة والإخلاص والمعوذتين، ثم رقية جبريل للنبي ﷺ. اقرأها على طفلك أو استمع لها.';
+
+  @override
+  String get ruqyahKidsShortSub => 'ما كان النبي ﷺ يعوّذ به الحسن والحسين والمعوذات';
 
   @override
   String get ruqyahKidsTitle => 'الرقية الشرعية للأطفال';
@@ -3840,8 +3888,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ruqyahListenQuran => 'استمع للآيات';
 
   @override
+  String ruqyahListenSub(String n) {
+    return '$n دقيقة · اضغط أيقونة التحميل لتسمعها بدون إنترنت';
+  }
+
+  @override
+  String ruqyahListenTo(String title) {
+    return 'استمع: $title';
+  }
+
+  @override
+  String get ruqyahMadeAudio => 'التسجيل: الآيات بصوت الشيخ مشاري العفاسي، والأدعية من تسجيلات حصن المسلم.';
+
+  @override
+  String get ruqyahMainSub => 'مقروءة ومسموعة بصوت الشيخ خالد الحبشي';
+
+  @override
+  String ruqyahMinutes(String n) {
+    return '$n دقيقة';
+  }
+
+  @override
   String get ruqyahNote =>
       'آيات القرآن وأدعية السنة التي يُرقى بها، كما ذكرها أهل العلم. اقرأها أو استمع لها، واضغط على أي آية لترى تفسيرها.';
+
+  @override
+  String get ruqyahRead => 'اقرأ';
 
   @override
   String ruqyahRepeat(String n) {
@@ -3849,7 +3921,29 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String ruqyahRepeatTimes(String n) {
+    return 'تُقرأ $n مرات';
+  }
+
+  @override
+  String get ruqyahSihrSub => 'خطوة بخطوة من فتوى سماحة الشيخ ابن باز';
+
+  @override
+  String ruqyahSource(String src) {
+    return 'المصدر: $src';
+  }
+
+  @override
+  String get ruqyahTextOnly => 'مقروءة فقط';
+
+  @override
+  String get ruqyahTextToo => 'مقروءة ومسموعة';
+
+  @override
   String get ruqyahTitle => 'الرقية الشرعية';
+
+  @override
+  String get ruqyahTypes => 'أنواع الرقية';
 
   @override
   String get settingsAbout => 'عن التطبيق';

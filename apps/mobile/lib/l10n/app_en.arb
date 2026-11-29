@@ -1330,6 +1330,10 @@
   "@carRukhasSub": {
     "description": "shared key \"car.rukhasSub\""
   },
+  "carRuqyahSub": "Short and full ruqyah and every kind",
+  "@carRuqyahSub": {
+    "description": "shared key \"car.ruqyahSub\""
+  },
   "carSahabaSub": "The Ten, famous Companions, seerah and prophets",
   "@carSahabaSub": {
     "description": "shared key \"car.sahabaSub\""
@@ -3711,6 +3715,10 @@
   "@moreRukhasSub": {
     "description": "shared key \"more.rukhasSub\""
   },
+  "moreRuqyahSub": "Short and full ruqyah and every kind, to read and hear",
+  "@moreRuqyahSub": {
+    "description": "shared key \"more.ruqyahSub\""
+  },
   "moreSharawiSub": "Quran tafsir, the Prophet's biography, prophets' stories",
   "@moreSharawiSub": {
     "description": "shared key \"more.sharawiSub\""
@@ -5674,6 +5682,27 @@
   "@rukhasVerbatim": {
     "description": "shared key \"rukhas.verbatim\""
   },
+  "ruqyahAllTypes": "All kinds",
+  "@ruqyahAllTypes": {
+    "description": "shared key \"ruqyah.allTypes\""
+  },
+  "ruqyahAllTypesSub": "{n} recordings",
+  "@ruqyahAllTypesSub": {
+    "description": "shared key \"ruqyah.allTypesSub\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruqyahAudioOnly": "This kind is audio only.",
+  "@ruqyahAudioOnly": {
+    "description": "shared key \"ruqyah.audioOnly\""
+  },
+  "ruqyahAudioOnlyTag": "Audio",
+  "@ruqyahAudioOnlyTag": {
+    "description": "shared key \"ruqyah.audioOnlyTag\""
+  },
   "ruqyahAyah": "{surah}: ayah {n}",
   "@ruqyahAyah": {
     "description": "shared key \"ruqyah.ayah\"",
@@ -5686,9 +5715,17 @@
       }
     }
   },
+  "ruqyahBooks": "From the scholars' books",
+  "@ruqyahBooks": {
+    "description": "shared key \"ruqyah.books\""
+  },
   "ruqyahDua": "From the Sunnah",
   "@ruqyahDua": {
     "description": "shared key \"ruqyah.dua\""
+  },
+  "ruqyahEvidence": "Ruqyah in the Quran and the Sunnah",
+  "@ruqyahEvidence": {
+    "description": "shared key \"ruqyah.evidence\""
   },
   "ruqyahFrom": "{surah}: ayahs {from}–{to}",
   "@ruqyahFrom": {
@@ -5718,13 +5755,41 @@
       }
     }
   },
+  "ruqyahHabashiPage": "Verses chosen and recited by Sheikh Khalid bin Ibrahim al-Habashi.",
+  "@ruqyahHabashiPage": {
+    "description": "shared key \"ruqyah.habashiPage\""
+  },
+  "ruqyahHabashiText": "The verses are the Madinah Mushaf text; the duas are as the sheikh reads them.",
+  "@ruqyahHabashiText": {
+    "description": "shared key \"ruqyah.habashiText\""
+  },
   "ruqyahHeader": "Ruqyah",
   "@ruqyahHeader": {
     "description": "shared key \"ruqyah.header\""
   },
+  "ruqyahIbnBazSub": "Verses and Sunnah duas · read and listen",
+  "@ruqyahIbnBazSub": {
+    "description": "shared key \"ruqyah.ibnBazSub\""
+  },
+  "ruqyahJamiaSub": "Verses and 11 Sunnah duas · with a counter",
+  "@ruqyahJamiaSub": {
+    "description": "shared key \"ruqyah.jamiaSub\""
+  },
+  "ruqyahKids": "Ruqyah for children",
+  "@ruqyahKids": {
+    "description": "shared key \"ruqyah.kids\""
+  },
+  "ruqyahKidsFullSub": "Al-Fatiha, Ayat al-Kursi, al-Baqarah's end, the Mu'awwidhat",
+  "@ruqyahKidsFullSub": {
+    "description": "shared key \"ruqyah.kidsFullSub\""
+  },
   "ruqyahKidsNote": "What the Prophet ﷺ sought protection with for al-Hasan and al-Husayn, then al-Fatiha, Ayat al-Kursi, the end of al-Baqarah, al-Ikhlas, al-Falaq and an-Nas, then the ruqyah Jibril recited over the Prophet ﷺ. Read them over your child or listen.",
   "@ruqyahKidsNote": {
     "description": "shared key \"ruqyah.kidsNote\""
+  },
+  "ruqyahKidsShortSub": "The Prophet's ﷺ words for al-Hasan and al-Husayn",
+  "@ruqyahKidsShortSub": {
+    "description": "shared key \"ruqyah.kidsShortSub\""
   },
   "ruqyahKidsTitle": "Ruqyah for children",
   "@ruqyahKidsTitle": {
@@ -5734,9 +5799,48 @@
   "@ruqyahListenQuran": {
     "description": "shared key \"ruqyah.listenQuran\""
   },
+  "ruqyahListenSub": "{n} min · tap the download icon to listen offline",
+  "@ruqyahListenSub": {
+    "description": "shared key \"ruqyah.listenSub\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruqyahListenTo": "Listen: {title}",
+  "@ruqyahListenTo": {
+    "description": "shared key \"ruqyah.listenTo\"",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ruqyahMadeAudio": "Recording: the verses by Sheikh Mishary Alafasy, the duas from the Hisn al-Muslim recordings.",
+  "@ruqyahMadeAudio": {
+    "description": "shared key \"ruqyah.madeAudio\""
+  },
+  "ruqyahMainSub": "To read and to hear, recited by Sheikh Khalid al-Habashi",
+  "@ruqyahMainSub": {
+    "description": "shared key \"ruqyah.mainSub\""
+  },
+  "ruqyahMinutes": "{n} min",
+  "@ruqyahMinutes": {
+    "description": "shared key \"ruqyah.minutes\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "ruqyahNote": "The Quran verses and Sunnah duas used for ruqyah, as listed by scholars. Read or listen; tap an ayah for its tafsir.",
   "@ruqyahNote": {
     "description": "shared key \"ruqyah.note\""
+  },
+  "ruqyahRead": "Read",
+  "@ruqyahRead": {
+    "description": "shared key \"ruqyah.read\""
   },
   "ruqyahRepeat": "Said {n} times",
   "@ruqyahRepeat": {
@@ -5747,9 +5851,43 @@
       }
     }
   },
+  "ruqyahRepeatTimes": "Read {n} times",
+  "@ruqyahRepeatTimes": {
+    "description": "shared key \"ruqyah.repeatTimes\"",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruqyahSihrSub": "Step by step, from Sheikh Ibn Baz's fatwa",
+  "@ruqyahSihrSub": {
+    "description": "shared key \"ruqyah.sihrSub\""
+  },
+  "ruqyahSource": "Source: {src}",
+  "@ruqyahSource": {
+    "description": "shared key \"ruqyah.source\"",
+    "placeholders": {
+      "src": {
+        "type": "String"
+      }
+    }
+  },
+  "ruqyahTextOnly": "Text only",
+  "@ruqyahTextOnly": {
+    "description": "shared key \"ruqyah.textOnly\""
+  },
+  "ruqyahTextToo": "Text and audio",
+  "@ruqyahTextToo": {
+    "description": "shared key \"ruqyah.textToo\""
+  },
   "ruqyahTitle": "Ruqyah",
   "@ruqyahTitle": {
     "description": "shared key \"ruqyah.title\""
+  },
+  "ruqyahTypes": "Kinds of ruqyah",
+  "@ruqyahTypes": {
+    "description": "shared key \"ruqyah.types\""
   },
   "sahabaAudioCount": "{n} with audio",
   "@sahabaAudioCount": {

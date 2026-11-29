@@ -29,6 +29,8 @@ void main() {
             expect(range.from <= range.to && range.to <= q.surah(range.surah).ayahCount, isTrue);
           case RuqyahDua(:final text):
             expect(text.length, greaterThan(10));
+          case RuqyahNote(:final text):
+            expect(text, isNotEmpty);
         }
       }
     }

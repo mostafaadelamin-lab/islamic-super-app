@@ -1766,6 +1766,12 @@ abstract class AppLocalizations {
   /// **'Fatwas in Sheikh Ibn Baz\'s voice'**
   String get carRukhasSub;
 
+  /// shared key "car.ruqyahSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Short and full ruqyah and every kind'**
+  String get carRuqyahSub;
+
   /// shared key "car.seriesCount"
   ///
   /// In en, this message translates to:
@@ -4454,6 +4460,12 @@ abstract class AppLocalizations {
   /// **'Travel, prayer and fasting'**
   String get moreRukhasSub;
 
+  /// shared key "more.ruqyahSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Short and full ruqyah and every kind, to read and hear'**
+  String get moreRuqyahSub;
+
   /// shared key "more.sharawiSub"
   ///
   /// In en, this message translates to:
@@ -6878,17 +6890,53 @@ abstract class AppLocalizations {
   /// **'The fatwas are quoted word for word from the official website of Sheikh Abdulaziz Ibn Baz (binbaz.org.sa).'**
   String get rukhasVerbatim;
 
+  /// shared key "ruqyah.allTypes"
+  ///
+  /// In en, this message translates to:
+  /// **'All kinds'**
+  String get ruqyahAllTypes;
+
+  /// shared key "ruqyah.allTypesSub"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} recordings'**
+  String ruqyahAllTypesSub(String n);
+
+  /// shared key "ruqyah.audioOnly"
+  ///
+  /// In en, this message translates to:
+  /// **'This kind is audio only.'**
+  String get ruqyahAudioOnly;
+
+  /// shared key "ruqyah.audioOnlyTag"
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get ruqyahAudioOnlyTag;
+
   /// shared key "ruqyah.ayah"
   ///
   /// In en, this message translates to:
   /// **'{surah}: ayah {n}'**
   String ruqyahAyah(String surah, String n);
 
+  /// shared key "ruqyah.books"
+  ///
+  /// In en, this message translates to:
+  /// **'From the scholars\' books'**
+  String get ruqyahBooks;
+
   /// shared key "ruqyah.dua"
   ///
   /// In en, this message translates to:
   /// **'From the Sunnah'**
   String get ruqyahDua;
+
+  /// shared key "ruqyah.evidence"
+  ///
+  /// In en, this message translates to:
+  /// **'Ruqyah in the Quran and the Sunnah'**
+  String get ruqyahEvidence;
 
   /// shared key "ruqyah.from"
   ///
@@ -6908,17 +6956,59 @@ abstract class AppLocalizations {
   /// **'{n} min · tap the download icon to listen offline'**
   String ruqyahFullSub(String n);
 
+  /// shared key "ruqyah.habashiPage"
+  ///
+  /// In en, this message translates to:
+  /// **'Verses chosen and recited by Sheikh Khalid bin Ibrahim al-Habashi.'**
+  String get ruqyahHabashiPage;
+
+  /// shared key "ruqyah.habashiText"
+  ///
+  /// In en, this message translates to:
+  /// **'The verses are the Madinah Mushaf text; the duas are as the sheikh reads them.'**
+  String get ruqyahHabashiText;
+
   /// shared key "ruqyah.header"
   ///
   /// In en, this message translates to:
   /// **'Ruqyah'**
   String get ruqyahHeader;
 
+  /// shared key "ruqyah.ibnBazSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Verses and Sunnah duas · read and listen'**
+  String get ruqyahIbnBazSub;
+
+  /// shared key "ruqyah.jamiaSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Verses and 11 Sunnah duas · with a counter'**
+  String get ruqyahJamiaSub;
+
+  /// shared key "ruqyah.kids"
+  ///
+  /// In en, this message translates to:
+  /// **'Ruqyah for children'**
+  String get ruqyahKids;
+
+  /// shared key "ruqyah.kidsFullSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Fatiha, Ayat al-Kursi, al-Baqarah\'s end, the Mu\'awwidhat'**
+  String get ruqyahKidsFullSub;
+
   /// shared key "ruqyah.kidsNote"
   ///
   /// In en, this message translates to:
   /// **'What the Prophet ﷺ sought protection with for al-Hasan and al-Husayn, then al-Fatiha, Ayat al-Kursi, the end of al-Baqarah, al-Ikhlas, al-Falaq and an-Nas, then the ruqyah Jibril recited over the Prophet ﷺ. Read them over your child or listen.'**
   String get ruqyahKidsNote;
+
+  /// shared key "ruqyah.kidsShortSub"
+  ///
+  /// In en, this message translates to:
+  /// **'The Prophet\'s ﷺ words for al-Hasan and al-Husayn'**
+  String get ruqyahKidsShortSub;
 
   /// shared key "ruqyah.kidsTitle"
   ///
@@ -6932,11 +7022,47 @@ abstract class AppLocalizations {
   /// **'Listen to the verses'**
   String get ruqyahListenQuran;
 
+  /// shared key "ruqyah.listenSub"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min · tap the download icon to listen offline'**
+  String ruqyahListenSub(String n);
+
+  /// shared key "ruqyah.listenTo"
+  ///
+  /// In en, this message translates to:
+  /// **'Listen: {title}'**
+  String ruqyahListenTo(String title);
+
+  /// shared key "ruqyah.madeAudio"
+  ///
+  /// In en, this message translates to:
+  /// **'Recording: the verses by Sheikh Mishary Alafasy, the duas from the Hisn al-Muslim recordings.'**
+  String get ruqyahMadeAudio;
+
+  /// shared key "ruqyah.mainSub"
+  ///
+  /// In en, this message translates to:
+  /// **'To read and to hear, recited by Sheikh Khalid al-Habashi'**
+  String get ruqyahMainSub;
+
+  /// shared key "ruqyah.minutes"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String ruqyahMinutes(String n);
+
   /// shared key "ruqyah.note"
   ///
   /// In en, this message translates to:
   /// **'The Quran verses and Sunnah duas used for ruqyah, as listed by scholars. Read or listen; tap an ayah for its tafsir.'**
   String get ruqyahNote;
+
+  /// shared key "ruqyah.read"
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get ruqyahRead;
 
   /// shared key "ruqyah.repeat"
   ///
@@ -6944,11 +7070,47 @@ abstract class AppLocalizations {
   /// **'Said {n} times'**
   String ruqyahRepeat(String n);
 
+  /// shared key "ruqyah.repeatTimes"
+  ///
+  /// In en, this message translates to:
+  /// **'Read {n} times'**
+  String ruqyahRepeatTimes(String n);
+
+  /// shared key "ruqyah.sihrSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Step by step, from Sheikh Ibn Baz\'s fatwa'**
+  String get ruqyahSihrSub;
+
+  /// shared key "ruqyah.source"
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {src}'**
+  String ruqyahSource(String src);
+
+  /// shared key "ruqyah.textOnly"
+  ///
+  /// In en, this message translates to:
+  /// **'Text only'**
+  String get ruqyahTextOnly;
+
+  /// shared key "ruqyah.textToo"
+  ///
+  /// In en, this message translates to:
+  /// **'Text and audio'**
+  String get ruqyahTextToo;
+
   /// shared key "ruqyah.title"
   ///
   /// In en, this message translates to:
   /// **'Ruqyah'**
   String get ruqyahTitle;
+
+  /// shared key "ruqyah.types"
+  ///
+  /// In en, this message translates to:
+  /// **'Kinds of ruqyah'**
+  String get ruqyahTypes;
 
   /// shared key "settings.about"
   ///

@@ -18,6 +18,7 @@ import 'l10n_ext.dart';
 import 'prayer_model.dart';
 import 'adaptive.dart';
 import 'r_icon.dart';
+import 'ruqyah_hub_screen.dart';
 import 'ruqyah_screen.dart';
 import 'tasbih_screen.dart';
 import 'adhkar_audio.dart';
@@ -189,7 +190,7 @@ class AdhkarScreen extends StatelessWidget {
     final cards = <Widget>[
       card('hisn', RIcons.hisn, l.adhkarHisn, l.adhkarHubHisnSub, () => push(const HisnScreen())),
       card('tasbih', RIcons.beads, l.tasbihTitle, l.adhkarHubTasbihSub, () => push(const TasbihScreen())),
-      card('ruqyah', RIcons.shield, l.ruqyahTitle, l.adhkarHubRuqyahSub, () => push(const RuqyahScreen())),
+      card('ruqyah', RIcons.shield, l.ruqyahTitle, l.adhkarHubRuqyahSub, () => push(const RuqyahHubScreen())),
       card(
         'ruqyahKids',
         RIcons.kids,
