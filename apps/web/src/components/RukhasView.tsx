@@ -183,11 +183,6 @@ export function RukhasTopicView({ locale, topic }: { locale: Locale; topic: Rukh
     <>
       <style>{RUKHAS_CSS}</style>
       <RukhasVisit topic={topic.id} />
-      <p>
-        <Link className="btn btn-sm" href={href(locale, "rukhas")} data-testid="rukhas-back">
-          {t(locale, "rukhas.title")}
-        </Link>
-      </p>
       <h1 data-testid="rukhas-topic-title">{L(locale, topic.titleAr, topic.titleEn)}</h1>
       <p className="muted">{L(locale, topic.subAr, topic.subEn)}</p>
       {locale !== "ar" ? <p className="alert">{rs(locale, "arabicOnly")}</p> : null}

@@ -87,7 +87,17 @@ export const RUKHAS_CSS = `
 .rk-topic[aria-current="page"] { background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)); }
 .rk-topic .icon { color: var(--color-primary); flex: 0 0 auto; }
 .rk-topic span { display: flex; flex-direction: column; min-width: 0; }
-.rk-layout { display: grid; gap: var(--space-md); }
+.rk-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.rk-layout > * { min-width: 0; }
+/* Phones: the section's topics are one row that scrolls sideways, so the fatwas start near the top. */
+@media (max-width: 899px) {
+  .rk-aside .rk-topics { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: thin; }
+  .rk-aside .rk-topics li { flex: 0 0 auto; }
+  .rk-aside .rk-topic { padding: 6px 10px; }
+  .rk-aside .rk-topic .muted { display: none; }
+  .rk-chips { flex-wrap: nowrap; overflow-x: auto; }
+  .rk-chips a.chip { flex: 0 0 auto; }
+}
 @media (min-width: 900px) {
   .rk-layout { grid-template-columns: 280px minmax(0, 1fr); align-items: start; }
   .rk-aside { position: sticky; top: 90px; }
