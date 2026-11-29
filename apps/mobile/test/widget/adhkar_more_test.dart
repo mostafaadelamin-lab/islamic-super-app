@@ -32,7 +32,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('hisnSection-travel')),
       120,
-      scrollable: find.descendant(of: find.byKey(const Key('hisnSections')), matching: find.byType(Scrollable)),
+      scrollable: find.descendant(of: find.byKey(const Key('hisnList')), matching: find.byType(Scrollable)).first,
     );
     await tester.tap(find.byKey(const Key('hisnSection-travel')));
     await tester.pumpAndSettle();

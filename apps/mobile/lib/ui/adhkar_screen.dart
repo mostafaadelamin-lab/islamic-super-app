@@ -19,32 +19,36 @@ import 'prayer_model.dart';
 import 'adaptive.dart';
 import 'r_icon.dart';
 import 'ruqyah_screen.dart';
+import 'tasbih_screen.dart';
 import 'adhkar_audio.dart';
 import 'adhkar_look.dart';
 import 'adhkar_ornaments.dart';
 import 'shell_back.dart';
 
-/// The Adhkar tab: a vertical list of the daily adhkar (morning, evening,
-/// sleep, prayer…) and the duas, all from Hisn al-Muslim, then the whole book.
+/// Morning from Fajr until Asr, evening otherwise (by the user's prayer times; morning if none).
+AdhkarSession adhkarSessionNow(BuildContext context) {
+  final s = context.services;
+  final today = PrayerView.compute(s).today;
+  if (today == null) return AdhkarSession.morning;
+  final now = s.clock().toUtc();
+  final fajr = today.day.utc['fajr']!;
+  final asr = today.day.utc['asr']!;
+  return !now.isBefore(fajr) && now.isBefore(asr) ? AdhkarSession.morning : AdhkarSession.evening;
+}
+
+/// The Adhkar tab (owner 2026-11-29): a clean index. On top the morning / evening adhkar (the one that
+/// fits the time marked «الآن»), then one big card per part: Hisn al-Muslim (which holds the daily adhkar
+/// and the duas), the tasbih, ruqyah, ruqyah for children, adhkar alerts and listening; then driving mode.
 class AdhkarScreen extends StatelessWidget {
   const AdhkarScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final now = adhkarSessionNow(context);
     void push(Widget w) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => w));
-    Widget tile(String id, RIconData icon, String title, VoidCallback onTap) => Card(
-      key: Key('adhkarHub.$id'),
-      margin: const EdgeInsets.symmetric(horizontal: DesignTokens.spaceLg, vertical: DesignTokens.spaceXs),
-      child: ListTile(
-        leading: RIcon(icon, color: Theme.of(context).colorScheme.primary, size: 28),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-        trailing: const RIcon(RIcons.chevronForward),
-        onTap: onTap,
-      ),
-    );
-    Widget hisn(String id, RIconData icon, String title) =>
-        tile(id, icon, title, () => push(HisnScreen(section: id, title: title)));
     Widget header(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(
         DesignTokens.spaceLg,
@@ -54,11 +58,156 @@ class AdhkarScreen extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: Theme.of(
-          context,
-        ).textTheme.titleMedium?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w700),
+        style: theme.textTheme.titleMedium?.copyWith(color: scheme.primary, fontWeight: FontWeight.w700),
       ),
     );
+    Widget iconBox(RIconData icon) => Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(14)),
+      alignment: Alignment.center,
+      child: RIcon(icon, color: scheme.primary, size: 26),
+    );
+    Widget card(String id, RIconData icon, String title, String sub, VoidCallback onTap, {Widget? extra}) => Card(
+      key: Key('adhkarHub.$id'),
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(DesignTokens.spaceMd),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              iconBox(icon),
+              const SizedBox(height: DesignTokens.spaceSm),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
+              const SizedBox(height: 2),
+              Text(sub, style: theme.textTheme.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
+              if (extra != null) extra,
+            ],
+          ),
+        ),
+      ),
+    );
+    Widget sessionButton(AdhkarSession sess) {
+      final on = sess == now;
+      final morning = sess == AdhkarSession.morning;
+      return Expanded(
+        child: FilledButton.icon(
+          key: Key('adhkarHub.${sess.name}'),
+          style: FilledButton.styleFrom(
+            // onPrimary/primary keeps the label readable in dark mode too (primary is light there).
+            backgroundColor: scheme.onPrimary,
+            foregroundColor: scheme.primary,
+            minimumSize: const Size.fromHeight(48),
+            side: on ? const BorderSide(color: Colors.white, width: 3) : null,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
+          icon: RIcon(morning ? RIcons.sunHigh : RIcons.moon, size: 20),
+          label: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  morning ? l.adhkarMorningTitle : l.adhkarEveningTitle,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              if (on) ...[
+                const SizedBox(width: 6),
+                Container(
+                  key: const Key('adhkarHub.now'),
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+                  decoration: BoxDecoration(color: scheme.primary, borderRadius: BorderRadius.circular(99)),
+                  child: Text(l.adhkarHubNow, style: TextStyle(color: scheme.onPrimary, fontSize: 11)),
+                ),
+              ],
+            ],
+          ),
+          onPressed: () => push(AdhkarSessionScreen(initial: sess)),
+        ),
+      );
+    }
+
+    final hero = Container(
+      key: const Key('adhkarHub.sessions'),
+      margin: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceSm, DesignTokens.spaceLg, 0),
+      padding: const EdgeInsets.all(DesignTokens.spaceLg),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [scheme.primary, Color.lerp(scheme.primary, Colors.black, .3)!],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.adhkarHubMorningEvening,
+            style: theme.textTheme.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          Text(l.adhkarHubSessionsSub, style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70)),
+          const SizedBox(height: DesignTokens.spaceMd),
+          Row(
+            children: [
+              sessionButton(AdhkarSession.morning),
+              const SizedBox(width: DesignTokens.spaceSm),
+              sessionButton(AdhkarSession.evening),
+            ],
+          ),
+        ],
+      ),
+    );
+    final listenButtons = Padding(
+      padding: const EdgeInsets.only(top: DesignTokens.spaceSm),
+      child: Wrap(
+        spacing: DesignTokens.spaceXs,
+        runSpacing: DesignTokens.spaceXs,
+        children: [
+          for (final (a, title) in [(AdhkarAudio.morning, l.adhkarMorning), (AdhkarAudio.evening, l.adhkarEvening)])
+            ActionChip(
+              key: Key('adhkarAudio.${a.name}'),
+              avatar: const RIcon(RIcons.playCircle, size: 18),
+              label: Text(title),
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              // Owner 2026-11-27: the recording plays inside the adhkar page itself.
+              onPressed: () => push(
+                AdhkarSessionScreen(
+                  initial: a == AdhkarAudio.morning ? AdhkarSession.morning : AdhkarSession.evening,
+                  listen: true,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    final cards = <Widget>[
+      card('hisn', RIcons.hisn, l.adhkarHisn, l.adhkarHubHisnSub, () => push(const HisnScreen())),
+      card('tasbih', RIcons.beads, l.tasbihTitle, l.adhkarHubTasbihSub, () => push(const TasbihScreen())),
+      card('ruqyah', RIcons.shield, l.ruqyahTitle, l.adhkarHubRuqyahSub, () => push(const RuqyahScreen())),
+      card(
+        'ruqyahKids',
+        RIcons.kids,
+        l.ruqyahKidsTitle,
+        l.adhkarHubRuqyahKidsSub,
+        () => push(const RuqyahScreen(kids: true)),
+      ),
+      // «تنبيهات الأذكار» one tap from the Adhkar tab (owner 2026-11-22).
+      card('dhikrReminders', RIcons.alarm, l.dhikrRemTitle, l.dhikrRemEnable, () => push(const DhikrRemindersScreen())),
+      card(
+        'listen',
+        RIcons.headphones,
+        l.adhkarListenHeader,
+        l.adhkarAlafasy,
+        () => push(AdhkarSessionScreen(initial: now, listen: true)),
+        extra: listenButtons,
+      ),
+    ];
     return Scaffold(
       appBar: AppBar(leading: shellBackButton(context), title: Text(l.navAdhkar)),
       body: ReadableWidth(
@@ -66,77 +215,21 @@ class AdhkarScreen extends StatelessWidget {
           key: const Key('adhkarHub'),
           padding: const EdgeInsets.only(bottom: DesignTokens.spaceXl),
           children: [
-            // «تنبيهات الأذكار» one tap from the Adhkar tab (owner 2026-11-22: couldn't find it
-            // behind the alarm icon inside the morning/evening screen).
-            Card(
-              key: const Key('adhkarHub.dhikrReminders'),
-              margin: const EdgeInsets.fromLTRB(
-                DesignTokens.spaceLg,
-                DesignTokens.spaceLg,
-                DesignTokens.spaceLg,
-                DesignTokens.spaceXs,
-              ),
-              color: Theme.of(context).colorScheme.primaryContainer,
-              child: ListTile(
-                leading: RIcon(RIcons.alarm, color: Theme.of(context).colorScheme.primary, size: 28),
-                title: Text(l.dhikrRemTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(l.dhikrRemEnable),
-                trailing: const RIcon(RIcons.chevronForward),
-                onTap: () => push(const DhikrRemindersScreen()),
+            hero,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, 0),
+              child: LayoutBuilder(
+                builder: (context, c) {
+                  final cols = c.maxWidth >= 640 ? 3 : 2;
+                  final w = (c.maxWidth - DesignTokens.spaceSm * (cols - 1)) / cols;
+                  return Wrap(
+                    spacing: DesignTokens.spaceSm,
+                    runSpacing: DesignTokens.spaceSm,
+                    children: [for (final x in cards) SizedBox(width: w, child: x)],
+                  );
+                },
               ),
             ),
-            header(l.adhkarDaily),
-            tile(
-              'morning',
-              RIcons.sunHigh,
-              l.adhkarMorningTitle,
-              () => push(const AdhkarSessionScreen(initial: AdhkarSession.morning)),
-            ),
-            tile(
-              'evening',
-              RIcons.moon,
-              l.adhkarEveningTitle,
-              () => push(const AdhkarSessionScreen(initial: AdhkarSession.evening)),
-            ),
-            hisn('sleep', RIcons.moon, l.hisnSectionSleep),
-            hisn('prayer', RIcons.prayer, l.hisnSectionPrayer),
-            hisn('remembrance', RIcons.beads, l.hisnSectionRemembrance),
-            header(l.adhkarDuas),
-            hisn('hardship', RIcons.dua, l.hisnSectionHardship),
-            hisn('illness', RIcons.adhkar, l.hisnSectionIllness),
-            hisn('travel', RIcons.location, l.hisnSectionTravel),
-            hisn('home', RIcons.home, l.hisnSectionHome),
-            hisn('food', RIcons.calendarCheck, l.hisnSectionFood),
-            hisn('people', RIcons.dua, l.hisnSectionPeople),
-            hisn('nature', RIcons.sunrise, l.hisnSectionNature),
-            hisn('hajj', RIcons.kaaba, l.hisnSectionHajj),
-            header(l.ruqyahHeader),
-            tile('ruqyah', RIcons.shield, l.ruqyahTitle, () => push(const RuqyahScreen())),
-            tile('ruqyahKids', RIcons.kids, l.ruqyahKidsTitle, () => push(const RuqyahScreen(kids: true))),
-            const SizedBox(height: DesignTokens.spaceSm),
-            tile('hisn', RIcons.hisn, l.adhkarHisn, () => push(const HisnScreen())),
-            header(l.adhkarListenHeader),
-            for (final (a, icon, title) in [
-              (AdhkarAudio.morning, RIcons.sunHigh, l.adhkarMorningTitle),
-              (AdhkarAudio.evening, RIcons.moon, l.adhkarEveningTitle),
-            ])
-              Card(
-                key: Key('adhkarAudio.${a.name}'),
-                margin: const EdgeInsets.symmetric(horizontal: DesignTokens.spaceLg, vertical: DesignTokens.spaceXs),
-                child: ListTile(
-                  leading: RIcon(icon, color: Theme.of(context).colorScheme.primary, size: 28),
-                  title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-                  subtitle: Text(l.adhkarAlafasy),
-                  trailing: const RIcon(RIcons.playCircle),
-                  // Owner 2026-11-27: the recording plays inside the adhkar page itself.
-                  onTap: () => push(
-                    AdhkarSessionScreen(
-                      initial: a == AdhkarAudio.morning ? AdhkarSession.morning : AdhkarSession.evening,
-                      listen: true,
-                    ),
-                  ),
-                ),
-              ),
             header(l.driveTitle),
             for (final (sess, icon, title) in [
               (AdhkarSession.morning, RIcons.sunHigh, l.adhkarMorningTitle),
@@ -146,7 +239,7 @@ class AdhkarScreen extends StatelessWidget {
                 key: Key('adhkarDrive.${sess.name}'),
                 margin: const EdgeInsets.symmetric(horizontal: DesignTokens.spaceLg, vertical: DesignTokens.spaceXs),
                 child: ListTile(
-                  leading: RIcon(RIcons.car, color: Theme.of(context).colorScheme.primary, size: 28),
+                  leading: RIcon(RIcons.car, color: scheme.primary, size: 28),
                   title: Text('${l.driveOpen} · $title', style: const TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: Text(l.driveOpenSub),
                   trailing: RIcon(icon),
@@ -193,17 +286,7 @@ class AdhkarScreenState extends State<AdhkarSessionScreen> {
     _session ??= widget.initial ?? _defaultSession();
   }
 
-  /// Morning from Fajr until Asr, evening otherwise.
-  AdhkarSession _defaultSession() {
-    final s = context.services;
-    final pv = PrayerView.compute(s);
-    final today = pv.today;
-    if (today == null) return AdhkarSession.morning;
-    final now = s.clock().toUtc();
-    final fajr = today.day.utc['fajr']!;
-    final asr = today.day.utc['asr']!;
-    return !now.isBefore(fajr) && now.isBefore(asr) ? AdhkarSession.morning : AdhkarSession.evening;
-  }
+  AdhkarSession _defaultSession() => adhkarSessionNow(context);
 
   @override
   Widget build(BuildContext context) {

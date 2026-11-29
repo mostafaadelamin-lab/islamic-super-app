@@ -468,6 +468,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adhkarHisnSearch => 'ابحث في الأبواب';
 
   @override
+  String get adhkarHubAllChapters => 'كل الأبواب';
+
+  @override
+  String get adhkarHubHisnSub => 'كل الأذكار والأدعية مرتبة حسب الأبواب';
+
+  @override
+  String get adhkarHubMorningEvening => 'أذكار الصباح والمساء';
+
+  @override
+  String get adhkarHubNow => 'الآن';
+
+  @override
+  String get adhkarHubRuqyahKidsSub => 'تحصين الأطفال بما كان النبي ﷺ يعوّذ به';
+
+  @override
+  String get adhkarHubRuqyahSub => 'آيات وأدعية الرقية مقروءة ومسموعة';
+
+  @override
+  String get adhkarHubSessionsSub => 'بتفتح على الوقت المناسب: الصباح من الفجر للعصر، والمساء بعد العصر';
+
+  @override
+  String get adhkarHubTasbihSub => 'عدّاد التسبيح';
+
+  @override
   String adhkarItemOf(String n, String total) {
     return 'الذكر $n من $total';
   }

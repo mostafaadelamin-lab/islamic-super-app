@@ -29,6 +29,90 @@ class HisnScreen extends StatefulWidget {
   State<HisnScreen> createState() => _HisnScreenState();
 }
 
+const _daily = ['morningEvening', 'sleep', 'prayer', 'remembrance'];
+const _duas = ['hardship', 'illness', 'travel', 'home', 'food', 'people', 'nature', 'hajj'];
+const _icons = <String, RIconData>{
+  'morningEvening': RIcons.sunHigh,
+  'sleep': RIcons.moon,
+  'prayer': RIcons.prayer,
+  'remembrance': RIcons.beads,
+  'hardship': RIcons.dua,
+  'illness': RIcons.shield,
+  'travel': RIcons.location,
+  'home': RIcons.home,
+  'food': RIcons.calendarCheck,
+  'people': RIcons.kids,
+  'nature': RIcons.sunrise,
+  'hajj': RIcons.kaaba,
+};
+
+Widget _header(BuildContext context, String text) => Padding(
+  padding: const EdgeInsets.fromLTRB(
+    DesignTokens.spaceLg,
+    DesignTokens.spaceMd,
+    DesignTokens.spaceLg,
+    DesignTokens.spaceXs,
+  ),
+  child: Text(
+    text,
+    style: Theme.of(
+      context,
+    ).textTheme.titleMedium?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w700),
+  ),
+);
+
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({
+    required this.id,
+    required this.title,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+  final String id;
+  final String title;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      key: Key('hisnSection-$id'),
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      color: selected ? scheme.primaryContainer : null,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2 : 1),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(DesignTokens.spaceSm),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(color: scheme.primaryContainer, borderRadius: BorderRadius.circular(10)),
+                alignment: Alignment.center,
+                child: RIcon(_icons[id] ?? RIcons.dua, color: scheme.primary, size: 20),
+              ),
+              const SizedBox(width: DesignTokens.spaceSm),
+              Expanded(
+                child: Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5), maxLines: 2),
+              ),
+              Text(context.num(count), style: TextStyle(color: scheme.primary, fontSize: 12)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _HisnScreenState extends State<HisnScreen> {
   String _filter = '';
   late String? _section = widget.section;
@@ -60,51 +144,94 @@ class _HisnScreenState extends State<HisnScreen> {
                 onChanged: (v) => setState(() => _filter = v),
               ),
             ),
-            if (sections.isNotEmpty)
-              SizedBox(
-                height: 52,
-                child: ListView(
-                  key: const Key('hisnSections'),
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spaceLg, vertical: DesignTokens.spaceXs),
-                  children: [
-                    for (final id in [null, ...sections.map((x) => x.id)])
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(end: DesignTokens.spaceXs),
-                        child: ChoiceChip(
-                          key: Key('hisnSection-${id ?? 'all'}'),
-                          label: Text(id == null ? l.hisnSectionAll : hisnSectionName(l, id)),
-                          selected: _section == id,
-                          onSelected: (_) => setState(() => _section = id),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
             if (!context.isArabic) ReviewNotice(l.adhkarArabicOnly),
             Expanded(
-              child: chapters.isEmpty
-                  ? Center(child: Text(l.quranNoResults))
-                  : ListView.builder(
-                      key: const Key('hisnList'),
-                      itemCount: chapters.length,
-                      itemBuilder: (context, i) {
-                        final c = chapters[i];
-                        return ListTile(
-                          key: Key('hisn-${c.index}'),
-                          leading: CircleAvatar(
-                            backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                            foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                            child: Text(context.num(c.index + 1)),
+              child: ListView(
+                key: const Key('hisnList'),
+                padding: const EdgeInsets.only(bottom: DesignTokens.spaceXl),
+                children: [
+                  // Owner 2026-11-29: the categories of the adhkar section live here, in two groups (the
+                  // daily adhkar and the duas); a category opens its chapters below, «الكل» shows them all.
+                  if (sections.isNotEmpty && q.isEmpty && widget.section == null)
+                    Column(
+                      key: const Key('hisnSections'),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (title, ids) in [(l.adhkarDaily, _daily), (l.adhkarDuas, _duas)]) ...[
+                          _header(context, title),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spaceLg),
+                            child: LayoutBuilder(
+                              builder: (context, c) {
+                                final cols = c.maxWidth >= 640 ? 3 : 2;
+                                final w = (c.maxWidth - DesignTokens.spaceSm * (cols - 1)) / cols;
+                                return Wrap(
+                                  spacing: DesignTokens.spaceSm,
+                                  runSpacing: DesignTokens.spaceSm,
+                                  children: [
+                                    for (final id in ids)
+                                      if (sections.where((x) => x.id == id).firstOrNull case final sec?)
+                                        SizedBox(
+                                          width: w,
+                                          child: _CategoryTile(
+                                            id: id,
+                                            title: hisnSectionName(l, id),
+                                            count: sec.chapters.length,
+                                            selected: _section == id,
+                                            onTap: () => setState(() => _section = _section == id ? null : id),
+                                          ),
+                                        ),
+                                  ],
+                                );
+                              },
+                            ),
                           ),
-                          title: Text(c.title, textDirection: TextDirection.rtl),
-                          subtitle: Text(l.adhkarHisnCount(context.num(c.items.length))),
-                          onTap: () => Navigator.of(
-                            context,
-                          ).push(MaterialPageRoute<void>(builder: (_) => HisnChapterScreen(chapter: c))),
-                        );
-                      },
+                        ],
+                      ],
                     ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _header(
+                          context,
+                          _section == null ? l.adhkarHubAllChapters : hisnSectionName(l, _section!),
+                        ),
+                      ),
+                      if (_section != null && widget.section == null)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            end: DesignTokens.spaceLg,
+                            top: DesignTokens.spaceMd,
+                          ),
+                          child: ActionChip(
+                            key: const Key('hisnSection-all'),
+                            label: Text(l.hisnSectionAll),
+                            onPressed: () => setState(() => _section = null),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (chapters.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(DesignTokens.spaceLg),
+                      child: Center(child: Text(l.quranNoResults)),
+                    ),
+                  for (final c in chapters)
+                    ListTile(
+                      key: Key('hisn-${c.index}'),
+                      leading: CircleAvatar(
+                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+                        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
+                        child: Text(context.num(c.index + 1)),
+                      ),
+                      title: Text(c.title, textDirection: TextDirection.rtl),
+                      subtitle: Text(l.adhkarHisnCount(context.num(c.items.length))),
+                      onTap: () => Navigator.of(
+                        context,
+                      ).push(MaterialPageRoute<void>(builder: (_) => HisnChapterScreen(chapter: c))),
+                    ),
+                ],
+              ),
             ),
           ],
         ),

@@ -470,6 +470,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhkarHisnSearch => 'Search chapters';
 
   @override
+  String get adhkarHubAllChapters => 'All chapters';
+
+  @override
+  String get adhkarHubHisnSub => 'All the adhkar and duas, chapter by chapter';
+
+  @override
+  String get adhkarHubMorningEvening => 'Morning and evening adhkar';
+
+  @override
+  String get adhkarHubNow => 'Now';
+
+  @override
+  String get adhkarHubRuqyahKidsSub => 'What the Prophet ﷺ recited over children';
+
+  @override
+  String get adhkarHubRuqyahSub => 'Ruqyah verses and duas to read and hear';
+
+  @override
+  String get adhkarHubSessionsSub => 'Opens on the right time: morning from Fajr to Asr, evening after Asr';
+
+  @override
+  String get adhkarHubTasbihSub => 'Tasbih counter';
+
+  @override
   String adhkarItemOf(String n, String total) {
     return 'Dhikr $n of $total';
   }

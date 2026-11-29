@@ -902,6 +902,54 @@ abstract class AppLocalizations {
   /// **'Search chapters'**
   String get adhkarHisnSearch;
 
+  /// shared key "adhkar.hub.allChapters"
+  ///
+  /// In en, this message translates to:
+  /// **'All chapters'**
+  String get adhkarHubAllChapters;
+
+  /// shared key "adhkar.hub.hisnSub"
+  ///
+  /// In en, this message translates to:
+  /// **'All the adhkar and duas, chapter by chapter'**
+  String get adhkarHubHisnSub;
+
+  /// shared key "adhkar.hub.morningEvening"
+  ///
+  /// In en, this message translates to:
+  /// **'Morning and evening adhkar'**
+  String get adhkarHubMorningEvening;
+
+  /// shared key "adhkar.hub.now"
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get adhkarHubNow;
+
+  /// shared key "adhkar.hub.ruqyahKidsSub"
+  ///
+  /// In en, this message translates to:
+  /// **'What the Prophet ﷺ recited over children'**
+  String get adhkarHubRuqyahKidsSub;
+
+  /// shared key "adhkar.hub.ruqyahSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Ruqyah verses and duas to read and hear'**
+  String get adhkarHubRuqyahSub;
+
+  /// shared key "adhkar.hub.sessionsSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Opens on the right time: morning from Fajr to Asr, evening after Asr'**
+  String get adhkarHubSessionsSub;
+
+  /// shared key "adhkar.hub.tasbihSub"
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih counter'**
+  String get adhkarHubTasbihSub;
+
   /// shared key "adhkar.itemOf"
   ///
   /// In en, this message translates to:

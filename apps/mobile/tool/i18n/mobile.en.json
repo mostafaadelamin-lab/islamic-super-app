@@ -1359,5 +1359,13 @@
   "rukhas.share": "Share",
   "more.rukhasSub": "Travel, prayer and fasting",
   "car.rukhasSub": "Fatwas in Sheikh Ibn Baz's voice",
-  "car.rukhasFatwas": "{count} audio fatwas"
+  "car.rukhasFatwas": "{count} audio fatwas",
+  "adhkar.hub.sessionsSub": "Opens on the right time: morning from Fajr to Asr, evening after Asr",
+  "adhkar.hub.now": "Now",
+  "adhkar.hub.morningEvening": "Morning and evening adhkar",
+  "adhkar.hub.hisnSub": "All the adhkar and duas, chapter by chapter",
+  "adhkar.hub.tasbihSub": "Tasbih counter",
+  "adhkar.hub.ruqyahSub": "Ruqyah verses and duas to read and hear",
+  "adhkar.hub.ruqyahKidsSub": "What the Prophet ﷺ recited over children",
+  "adhkar.hub.allChapters": "All chapters"
 }

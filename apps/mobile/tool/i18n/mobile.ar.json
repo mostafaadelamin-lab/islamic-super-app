@@ -1359,5 +1359,13 @@
   "rukhas.share": "مشاركة",
   "more.rukhasSub": "رخص السفر والصلاة والصيام",
   "car.rukhasSub": "فتاوى بصوت الشيخ ابن باز",
-  "car.rukhasFatwas": "{count} فتاوى صوتية"
+  "car.rukhasFatwas": "{count} فتاوى صوتية",
+  "adhkar.hub.sessionsSub": "بتفتح على الوقت المناسب: الصباح من الفجر للعصر، والمساء بعد العصر",
+  "adhkar.hub.now": "الآن",
+  "adhkar.hub.morningEvening": "أذكار الصباح والمساء",
+  "adhkar.hub.hisnSub": "كل الأذكار والأدعية مرتبة حسب الأبواب",
+  "adhkar.hub.tasbihSub": "عدّاد التسبيح",
+  "adhkar.hub.ruqyahSub": "آيات وأدعية الرقية مقروءة ومسموعة",
+  "adhkar.hub.ruqyahKidsSub": "تحصين الأطفال بما كان النبي ﷺ يعوّذ به",
+  "adhkar.hub.allChapters": "كل الأبواب"
 }

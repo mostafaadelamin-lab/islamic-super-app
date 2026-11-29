@@ -655,6 +655,38 @@
   "@adhkarHisnSearch": {
     "description": "shared key \"adhkar.hisnSearch\""
   },
+  "adhkarHubAllChapters": "All chapters",
+  "@adhkarHubAllChapters": {
+    "description": "shared key \"adhkar.hub.allChapters\""
+  },
+  "adhkarHubHisnSub": "All the adhkar and duas, chapter by chapter",
+  "@adhkarHubHisnSub": {
+    "description": "shared key \"adhkar.hub.hisnSub\""
+  },
+  "adhkarHubMorningEvening": "Morning and evening adhkar",
+  "@adhkarHubMorningEvening": {
+    "description": "shared key \"adhkar.hub.morningEvening\""
+  },
+  "adhkarHubNow": "Now",
+  "@adhkarHubNow": {
+    "description": "shared key \"adhkar.hub.now\""
+  },
+  "adhkarHubRuqyahKidsSub": "What the Prophet ﷺ recited over children",
+  "@adhkarHubRuqyahKidsSub": {
+    "description": "shared key \"adhkar.hub.ruqyahKidsSub\""
+  },
+  "adhkarHubRuqyahSub": "Ruqyah verses and duas to read and hear",
+  "@adhkarHubRuqyahSub": {
+    "description": "shared key \"adhkar.hub.ruqyahSub\""
+  },
+  "adhkarHubSessionsSub": "Opens on the right time: morning from Fajr to Asr, evening after Asr",
+  "@adhkarHubSessionsSub": {
+    "description": "shared key \"adhkar.hub.sessionsSub\""
+  },
+  "adhkarHubTasbihSub": "Tasbih counter",
+  "@adhkarHubTasbihSub": {
+    "description": "shared key \"adhkar.hub.tasbihSub\""
+  },
   "adhkarItemOf": "Dhikr {n} of {total}",
   "@adhkarItemOf": {
     "description": "shared key \"adhkar.itemOf\"",
