@@ -993,6 +993,10 @@
   "@adhkarTapToCount": {
     "description": "shared key \"adhkar.tapToCount\""
   },
+  "airportNoticeTitle": "You seem to be at the airport: the travel dua",
+  "@airportNoticeTitle": {
+    "description": "shared key \"airport.noticeTitle\""
+  },
   "alertAdhkarEveningBody": "Time for the evening adhkar",
   "@alertAdhkarEveningBody": {
     "description": "shared key \"alert.adhkarEveningBody\""
@@ -7467,6 +7471,14 @@
   "@travelNoticeTitle": {
     "description": "shared key \"travel.noticeTitle\""
   },
+  "travelCarAirport": "Travel dua at the airport",
+  "@travelCarAirport": {
+    "description": "shared key \"travelCar.airport\""
+  },
+  "travelCarAirportHint": "When you are at an airport, a notification shows the travel dua, once per airport a day.",
+  "@travelCarAirportHint": {
+    "description": "shared key \"travelCar.airportHint\""
+  },
   "travelCarAlways": "For the notice to arrive while the app is closed, allow location «All the time».",
   "@travelCarAlways": {
     "description": "shared key \"travelCar.always\""
@@ -7612,6 +7624,10 @@
   "travelCarTravelHeader": "On the road",
   "@travelCarTravelHeader": {
     "description": "shared key \"travelCar.travelHeader\""
+  },
+  "travelDuasSettingsSub": "The riding dua in the car, the travel dua at the airport, and the traveller's notice",
+  "@travelDuasSettingsSub": {
+    "description": "shared key \"travelDuas.settingsSub\""
   },
   "travelerDuas": "Travel duas",
   "@travelerDuas": {

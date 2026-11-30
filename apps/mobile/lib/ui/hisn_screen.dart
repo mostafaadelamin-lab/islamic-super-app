@@ -16,6 +16,7 @@ import 'l10n_ext.dart';
 import 'review_notice.dart';
 import 'adaptive.dart';
 import 'r_icon.dart';
+import 'travel_screen.dart' show TravelDuasScreen;
 
 /// Hisn al-Muslim: chapter list with a filter.
 class HisnScreen extends StatefulWidget {
@@ -44,6 +45,7 @@ const _icons = <String, RIconData>{
   'people': RIcons.kids,
   'nature': RIcons.sunrise,
   'hajj': RIcons.kaaba,
+  'rideTravel': RIcons.car,
 };
 
 Widget _header(BuildContext context, String text) => Padding(
@@ -181,6 +183,21 @@ class _HisnScreenState extends State<HisnScreen> {
                                             onTap: () => setState(() => _section = _section == id ? null : id),
                                           ),
                                         ),
+                                    // Owner 2026-11-30: the riding, travel and return duas with their recordings
+                                    // belong with the duas (not on the home screen).
+                                    if (ids == _duas)
+                                      SizedBox(
+                                        width: w,
+                                        child: _CategoryTile(
+                                          id: 'rideTravel',
+                                          title: l.carDuasTitle,
+                                          count: 3,
+                                          selected: false,
+                                          onTap: () => Navigator.of(context).push(
+                                            MaterialPageRoute<void>(builder: (_) => const TravelDuasScreen()),
+                                          ),
+                                        ),
+                                      ),
                                   ],
                                 );
                               },

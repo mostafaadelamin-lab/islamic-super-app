@@ -1511,5 +1511,9 @@
   "traveler.duas": "Travel duas",
   "traveler.entry": "Traveller's concessions and duas",
   "traveler.entrySub": "The hadith with its explanation, and the riding, travel and return duas",
-  "dua.listen": "Listen"
+  "dua.listen": "Listen",
+  "airport.noticeTitle": "You seem to be at the airport: the travel dua",
+  "travelCar.airport": "Travel dua at the airport",
+  "travelCar.airportHint": "When you are at an airport, a notification shows the travel dua, once per airport a day.",
+  "travelDuas.settingsSub": "The riding dua in the car, the travel dua at the airport, and the traveller's notice"
 }

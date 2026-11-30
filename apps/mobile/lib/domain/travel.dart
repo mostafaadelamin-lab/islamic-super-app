@@ -139,3 +139,28 @@ AdhkarSession sessionAt(DateTime now, {required DateTime fajr, required DateTime
 
 /// Rounds a distance for the notice («نحو ٩٢ كم»).
 int roundKm(double km) => km.round();
+
+/// Airports with scheduled flights (OurAirports, public domain; tools/airports_build.py): [iata, lat, lng, radius km].
+const airportsAsset = 'assets/content/airports.v1.json';
+
+class Airport {
+  const Airport(this.iata, this.lat, this.lng, this.radiusKm);
+  final String iata;
+  final double lat;
+  final double lng;
+  final double radiusKm;
+
+  static List<Airport> parse(String raw) => [
+    for (final a in (jsonDecode(raw) as Map<String, dynamic>)['airports'] as List)
+      Airport(a[0] as String, (a[1] as num).toDouble(), (a[2] as num).toDouble(), (a[3] as num).toDouble()),
+  ];
+}
+
+/// The airport the phone is at, or null. The same rule runs on the phone (TravelAlert.kt, TravelMonitor).
+Airport? airportAt(List<Airport> airports, double lat, double lng) {
+  for (final a in airports) {
+    if ((a.lat - lat).abs() > 0.2 || (a.lng - lng).abs() > 0.3) continue;
+    if (distanceKm(a.lat, a.lng, lat, lng) <= a.radiusKm) return a;
+  }
+  return null;
+}

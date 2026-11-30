@@ -703,6 +703,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhkarTapToCount => 'Tap a card to count it';
 
   @override
+  String get airportNoticeTitle => 'You seem to be at the airport: the travel dua';
+
+  @override
   String get alertAdhkarEveningBody => 'Time for the evening adhkar';
 
   @override
@@ -969,6 +972,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carRuqyahSub => 'Short and full ruqyah and every kind';
+
+  @override
   String get carSahabaSub => 'The Ten, famous Companions, seerah and prophets';
 
   @override
@@ -4026,6 +4031,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruqyahTypes => 'Kinds of ruqyah';
+
+  @override
   String sahabaAudioCount(String n) {
     return '$n with audio';
   }
@@ -5097,6 +5104,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get travelNoticeTitle => 'You are travelling now';
 
   @override
+  String get travelCarAirport => 'Travel dua at the airport';
+
+  @override
+  String get travelCarAirportHint =>
+      'When you are at an airport, a notification shows the travel dua, once per airport a day.';
+
+  @override
   String get travelCarAlways => 'For the notice to arrive while the app is closed, allow location «All the time».';
 
   @override
@@ -5202,6 +5216,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get travelCarTravelHeader => 'On the road';
+
+  @override
+  String get travelDuasSettingsSub =>
+      'The riding dua in the car, the travel dua at the airport, and the traveller\'s notice';
 
   @override
   String get travelerDuas => 'Travel duas';
@@ -5636,11 +5654,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatYearPassed => 'A full Hijri year has passed since my wealth reached the nisab';
-
-  @override
-  String sahabaAudioCount(String n) {
-    return '$n with audio';
-  }
-
-  @override
-  String get carSahabaSub => 'The Ten, famous Companions, seerah and prophets';
+}

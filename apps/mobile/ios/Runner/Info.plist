@@ -33,7 +33,7 @@
 	<key>NSAlarmKitUsageDescription</key>
 	<string>يرنّ الأذان كاملاً في وقت كل صلاة مثل المنبّه، حتى لو كان الآيفون على الصامت.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>«رتّل وصلِّ» يستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة والمساجد القريبة. وإن فعّلت «تنبيه المسافر» فقط، يراقب الهاتف دائرة حول مدينتك ليخبرك عند تجاوز مسافة القصر، دون تتبّع ودون إرسال موقعك إلى أي جهة. Rattil wa Salli uses your location for prayer times, the qibla and nearby mosques. Only if you turn on the traveller's notice, the phone watches a circle around your home city to tell you when you pass the travel distance; nothing is tracked or sent anywhere.</string>
+	<string>«رتّل وصلِّ» يستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة والمساجد القريبة. وإن فعّلت «تنبيه المسافر» فقط، يراقب الهاتف دائرة حول مدينتك ليخبرك عند تجاوز مسافة القصر، وإن فعّلت «دعاء السفر في المطار» يراقب المطارات القريبة ليذكّرك بدعاء السفر، دون تتبّع ودون إرسال موقعك إلى أي جهة. Rattil wa Salli uses your location for prayer times, the qibla and nearby mosques. Only if you turn on the traveller's notice, the phone watches a circle around your home city to tell you when you pass the travel distance, and, if you turn on the travel dua at the airport, the nearby airports; nothing is tracked or sent anywhere.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>تُستخدم مستشعرات الحركة لتوجيه بوصلة القبلة. Motion sensors are used to point the qibla compass.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

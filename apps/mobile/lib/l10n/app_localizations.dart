@@ -1328,6 +1328,12 @@ abstract class AppLocalizations {
   /// **'Tap a card to count it'**
   String get adhkarTapToCount;
 
+  /// shared key "airport.noticeTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be at the airport: the travel dua'**
+  String get airportNoticeTitle;
+
   /// shared key "alert.adhkarEveningBody"
   ///
   /// In en, this message translates to:
@@ -1825,6 +1831,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Short and full ruqyah and every kind'**
   String get carRuqyahSub;
+
   /// shared key "car.sahabaSub"
   ///
   /// In en, this message translates to:
@@ -7231,7 +7238,6 @@ abstract class AppLocalizations {
   /// **'Kinds of ruqyah'**
   String get ruqyahTypes;
 
-  /// shared key "settings.about"
   /// shared key "sahaba.audioCount"
   ///
   /// In en, this message translates to:
@@ -9134,6 +9140,18 @@ abstract class AppLocalizations {
   /// **'You are travelling now'**
   String get travelNoticeTitle;
 
+  /// shared key "travelCar.airport"
+  ///
+  /// In en, this message translates to:
+  /// **'Travel dua at the airport'**
+  String get travelCarAirport;
+
+  /// shared key "travelCar.airportHint"
+  ///
+  /// In en, this message translates to:
+  /// **'When you are at an airport, a notification shows the travel dua, once per airport a day.'**
+  String get travelCarAirportHint;
+
   /// shared key "travelCar.always"
   ///
   /// In en, this message translates to:
@@ -9325,6 +9343,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the road'**
   String get travelCarTravelHeader;
+
+  /// shared key "travelDuas.settingsSub"
+  ///
+  /// In en, this message translates to:
+  /// **'The riding dua in the car, the travel dua at the airport, and the traveller\'s notice'**
+  String get travelDuasSettingsSub;
 
   /// shared key "traveler.duas"
   ///
@@ -9653,8 +9677,6 @@ abstract class AppLocalizations {
   /// shared key "zakat.cropsRule"
   ///
   /// In en, this message translates to:
-  /// **'A full Hijri year has passed since my wealth reached the nisab'**
-  String get zakatYearPassed;
   /// **'The crops nisab is about 612 kg; due at harvest, no year needed.'**
   String get zakatCropsRule;
 
@@ -10089,6 +10111,13 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Due when the amount has stayed at or above the nisab for a full lunar year; the rate is 2.5%.'**
   String get zakatYearNote;
+
+  /// shared key "zakat.yearPassed"
+  ///
+  /// In en, this message translates to:
+  /// **'A full Hijri year has passed since my wealth reached the nisab'**
+  String get zakatYearPassed;
+}
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();

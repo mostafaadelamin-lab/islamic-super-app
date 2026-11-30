@@ -579,6 +579,11 @@ struct RattilShortcuts: AppShortcutsProvider {
 /// tracking, needs location «Always»). Leaving the [limitKm] circle posts the notice once per trip; coming
 /// back inside the [resetKm] circle lets the next trip notify again. Same rule as lib/domain/travel.dart.
 /// Nothing leaves the phone; only whether this trip was notified is kept.
+///
+/// «دعاء السفر» at the airport (owner 2026-11-30, its own switch): iOS watches at most 20 circles, so the phone's
+/// significant moves (cell-tower level) pick the 15 nearest airports of the bundled list
+/// (assets/content/airports.v1.json, OurAirports) to watch; entering one posts the travel dua, once per airport
+/// a day.
 final class TravelMonitor: NSObject, CLLocationManagerDelegate {
   static let shared = TravelMonitor()
   static let channelName = "org.rattil.app/travel"
@@ -587,6 +592,14 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
   static let noticeId = 7_200_001
   private static let far = "rattil.travel.far"
   private static let near = "rattil.travel.near"
+  private static let airportPrefix = "rattil.airport."
+  static let airportNoticeId = 7_200_002
+  static let airportLastKey = "rattil.airport.last"
+  static let airportAtKey = "rattil.airport.at"
+  private static let airportGap: TimeInterval = 12 * 60 * 60
+  private static let airportRegions = 15
+  /// [iata, lat, lng, radius km]
+  private lazy var airports: [(code: String, lat: Double, lng: Double, km: Double)] = loadAirports()
   private let manager = CLLocationManager()
   private var started = false
 
@@ -629,6 +642,7 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
     for r in manager.monitoredRegions where r.identifier.hasPrefix("rattil.travel") {
       manager.stopMonitoring(for: r)
     }
+    applyAirports()
     let c = config
     guard (c["enabled"] as? Bool ?? false),
           let lat = c["lat"] as? Double, let lng = c["lng"] as? Double,
@@ -648,8 +662,100 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
     manager.startMonitoring(for: nearRegion)
   }
 
-  /// One position (the app is open): notice once per trip.
+  // MARK: airports
+
+  private func loadAirports() -> [(code: String, lat: Double, lng: Double, km: Double)] {
+    let asset = config["airportAsset"] as? String ?? "assets/content/airports.v1.json"
+    let key = FlutterDartProject.lookupKey(forAsset: asset)
+    guard let path = Bundle.main.path(forResource: key, ofType: nil),
+          let data = FileManager.default.contents(atPath: path),
+          let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+          let list = json["airports"] as? [[Any]] else { return [] }
+    return list.compactMap { a in
+      guard a.count >= 4, let code = a[0] as? String, let lat = (a[1] as? NSNumber)?.doubleValue,
+            let lng = (a[2] as? NSNumber)?.doubleValue, let km = (a[3] as? NSNumber)?.doubleValue else { return nil }
+      return (code, lat, lng, km)
+    }
+  }
+
+  private var airportOn: Bool {
+    (config["airport"] as? Bool ?? false) && manager.authorizationStatus == .authorizedAlways
+  }
+
+  /// Watches the airports near the phone (and its significant moves) while the switch is on.
+  private func applyAirports() {
+    if !airportOn {
+      for r in manager.monitoredRegions where r.identifier.hasPrefix(TravelMonitor.airportPrefix) {
+        manager.stopMonitoring(for: r)
+      }
+      manager.stopMonitoringSignificantLocationChanges()
+      return
+    }
+    if CLLocationManager.significantLocationChangeMonitoringAvailable() {
+      manager.startMonitoringSignificantLocationChanges()
+    }
+    if let loc = manager.location { watchAirports(near: loc) }
+  }
+
+  private func watchAirports(near loc: CLLocation) {
+    guard airportOn, CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else { return }
+    let nearest = airports
+      .map { a in (a, CLLocation(latitude: a.lat, longitude: a.lng).distance(from: loc)) }
+      .filter { $0.1 < 300_000 }
+      .sorted { $0.1 < $1.1 }
+      .prefix(TravelMonitor.airportRegions)
+    let wanted = Set(nearest.map { TravelMonitor.airportPrefix + $0.0.code })
+    for r in manager.monitoredRegions where r.identifier.hasPrefix(TravelMonitor.airportPrefix) && !wanted.contains(r.identifier) {
+      manager.stopMonitoring(for: r)
+    }
+    let have = Set(manager.monitoredRegions.map { $0.identifier })
+    for (a, _) in nearest where !have.contains(TravelMonitor.airportPrefix + a.code) {
+      let r = CLCircularRegion(
+        center: CLLocationCoordinate2D(latitude: a.lat, longitude: a.lng),
+        radius: a.km * 1000,
+        identifier: TravelMonitor.airportPrefix + a.code)
+      r.notifyOnEntry = true
+      r.notifyOnExit = false
+      manager.startMonitoring(for: r)
+    }
+    checkAirport(loc.coordinate.latitude, loc.coordinate.longitude, accuracy: loc.horizontalAccuracy)
+  }
+
+  /// Already inside an airport's circle (same rule as lib/domain/travel.dart airportAt).
+  private func checkAirport(_ lat: Double, _ lng: Double, accuracy: Double = 0) {
+    guard airportOn, accuracy <= 3000 else { return }
+    let here = CLLocation(latitude: lat, longitude: lng)
+    for a in airports where abs(a.lat - lat) <= 0.2 && abs(a.lng - lng) <= 0.3 {
+      if CLLocation(latitude: a.lat, longitude: a.lng).distance(from: here) <= a.km * 1000 {
+        notifyAirport(a.code)
+        return
+      }
+    }
+  }
+
+  /// Once per airport a day: the travel dua.
+  private func notifyAirport(_ code: String) {
+    let d = UserDefaults.standard
+    let now = Date().timeIntervalSince1970
+    if d.string(forKey: TravelMonitor.airportLastKey) == code &&
+      now - d.double(forKey: TravelMonitor.airportAtKey) < TravelMonitor.airportGap { return }
+    d.set(code, forKey: TravelMonitor.airportLastKey)
+    d.set(now, forKey: TravelMonitor.airportAtKey)
+    let c = config
+    RattilNotice.post(
+      id: TravelMonitor.airportNoticeId,
+      title: c["airportTitle"] as? String ?? "",
+      body: c["airportBody"] as? String ?? "",
+      route: "dua:travel")
+  }
+
+  func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+    if let loc = locations.last { watchAirports(near: loc) }
+  }
+
+  /// One position (the app is open): notice once per trip, and the travel dua at an airport.
   func onPosition(_ lat: Double, _ lng: Double) {
+    checkAirport(lat, lng)
     let c = config
     guard (c["enabled"] as? Bool ?? false),
           let hLat = c["lat"] as? Double, let hLng = c["lng"] as? Double else { return }
@@ -694,6 +800,10 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
   }
 
   func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
+    if region.identifier.hasPrefix(TravelMonitor.airportPrefix) {
+      notifyAirport(String(region.identifier.dropFirst(TravelMonitor.airportPrefix.count)))
+      return
+    }
     guard region.identifier == TravelMonitor.near else { return }
     UserDefaults.standard.set(false, forKey: TravelMonitor.notifiedKey)
   }

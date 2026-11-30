@@ -700,6 +700,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adhkarTapToCount => 'اضغط على البطاقة للعدّ';
 
   @override
+  String get airportNoticeTitle => 'يبدو أنك في المطار: دعاء السفر';
+
+  @override
   String get alertAdhkarEveningBody => 'حان وقت أذكار المساء';
 
   @override
@@ -965,6 +968,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get carRuqyahSub => 'الرقية المختصرة والكاملة وكل الأنواع';
+
+  @override
   String get carSahabaSub => 'العشرة وأشهر الصحابة والسيرة وقصص الأنبياء';
 
   @override
@@ -4006,6 +4011,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ruqyahTypes => 'أنواع الرقية';
+
+  @override
   String sahabaAudioCount(String n) {
     return '$n مسموعة';
   }
@@ -5068,6 +5075,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get travelNoticeTitle => 'أنت الآن مسافر';
 
   @override
+  String get travelCarAirport => 'دعاء السفر في المطار';
+
+  @override
+  String get travelCarAirportHint => 'لما تكون في مطار يظهر لك إشعار فيه نص دعاء السفر، مرة واحدة لكل مطار في اليوم.';
+
+  @override
   String get travelCarAlways => 'لكي يصل التنبيه والتطبيق مغلق، اسمح بالموقع «طوال الوقت».';
 
   @override
@@ -5172,6 +5185,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get travelCarTravelHeader => 'في السفر';
+
+  @override
+  String get travelDuasSettingsSub => 'دعاء الركوب في العربية، ودعاء السفر في المطار، وتنبيه رخص المسافر';
 
   @override
   String get travelerDuas => 'أدعية السفر';
@@ -5603,11 +5619,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatYearPassed => 'مرّ عام هجري كامل منذ بلغ مالي النصاب';
-
-  @override
-  String sahabaAudioCount(String n) {
-    return '$n مسموعة';
-  }
-
-  @override
-  String get carSahabaSub => 'العشرة وأشهر الصحابة والسيرة وقصص الأنبياء';
+}

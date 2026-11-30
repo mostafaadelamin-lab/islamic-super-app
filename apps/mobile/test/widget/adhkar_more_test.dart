@@ -6,6 +6,7 @@ import 'package:rattil/ui/adhkar_celebration.dart';
 import 'package:rattil/ui/adhkar_screen.dart';
 import 'package:rattil/ui/dhikr_tools.dart';
 import 'package:rattil/ui/hisn_screen.dart';
+import 'package:rattil/ui/travel_screen.dart' show TravelDuasScreen;
 
 import '../helpers.dart';
 
@@ -185,5 +186,16 @@ void main() {
     await tester.tap(find.byKey(const Key('reminderMorning')));
     await tester.pumpAndSettle();
     expect(notes.repeating.containsKey(ReminderIds.adhkarMorning), isFalse);
+  });
+
+  testWidgets('the riding and travel duas are with the duas of the adhkar section (owner 2026-11-30)', (tester) async {
+    await pumpApp(tester, size: tallPhone);
+    await pushScreen(tester, const HisnScreen());
+    final list = find.descendant(of: find.byKey(const Key('hisnList')), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.byKey(const Key('hisnSection-rideTravel')), 120, scrollable: list);
+    await tester.tap(find.byKey(const Key('hisnSection-rideTravel')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(TravelDuasScreen), findsOneWidget);
   });
 }

@@ -251,7 +251,7 @@ class TravelAlertController extends ChangeNotifier {
 
   String _key() {
     final h = settings.travelHome;
-    return [settings.travelAlert, h?.lat, h?.lng, settings.locale.languageCode].join('|');
+    return [settings.travelAlert, settings.travelAirport, h?.lat, h?.lng, settings.locale.languageCode].join('|');
   }
 
   void _onSettings() {
@@ -278,6 +278,15 @@ class TravelAlertController extends ChangeNotifier {
   }
 
   Future<void> disable() => settings.setTravelAlert(false);
+
+  /// «دعاء السفر» at the airport: the same location «all the time» as the notice.
+  Future<TravelPermission> enableAirport() async {
+    final p = await askAlways();
+    await settings.setTravelAirport(p != TravelPermission.denied);
+    return p;
+  }
+
+  Future<void> disableAirport() => settings.setTravelAirport(false);
 
   /// Location permission for the background check (the system asks «while using» first, then «always»).
   Future<TravelPermission> askAlways() async {
@@ -338,6 +347,11 @@ class TravelAlertController extends ChangeNotifier {
         'body': l.travelNoticeBody('{km}', settings.isArabic ? h.nameAr : h.nameEn),
         'arabicDigits': settings.isArabic,
         'channel': l.travelNoticeChannel,
+        // «دعاء السفر» at an airport (airports.v1.json, OurAirports): the dua's own text as the notice.
+        'airport': settings.travelAirport,
+        'airportTitle': l.airportNoticeTitle,
+        'airportBody': c.dua(TravelContent.travelId)?.text ?? '',
+        'airportAsset': airportsAsset,
       });
     } on MissingPluginException {
       // tests, web
@@ -348,7 +362,7 @@ class TravelAlertController extends ChangeNotifier {
 
   /// While the app is open: the distance now (the phone's own code posts the notice once per trip).
   Future<void> check() async {
-    if (!settings.travelAlert) return;
+    if (!settings.travelAlert && !settings.travelAirport) return;
     final r = await location.current();
     if (r is! LocationFound) return;
     final h = home;

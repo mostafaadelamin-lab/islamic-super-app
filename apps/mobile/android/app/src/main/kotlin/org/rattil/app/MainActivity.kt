@@ -110,6 +110,10 @@ class MainActivity : AudioServiceActivity() {
                             body = call.argument<String>("body") ?: "",
                             arabicDigits = call.argument<Boolean>("arabicDigits") ?: true,
                             channel = call.argument<String>("channel") ?: "Traveller notice",
+                            airport = call.argument<Boolean>("airport") ?: false,
+                            airportTitle = call.argument<String>("airportTitle") ?: "",
+                            airportBody = call.argument<String>("airportBody") ?: "",
+                            airportAsset = call.argument<String>("airportAsset") ?: "assets/content/airports.v1.json",
                         )
                         TravelAlert.save(applicationContext, c)
                         if (before.lat != c.lat || before.lng != c.lng || !c.enabled) TravelAlert.resetTrip(applicationContext)

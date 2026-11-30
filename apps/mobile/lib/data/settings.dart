@@ -106,6 +106,13 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// «دعاء السفر» as a notification when the phone is at an airport (owner 2026-11-30).
+  bool get travelAirport => _prefs.getBool('travel.airport') ?? false;
+  Future<void> setTravelAirport(bool v) async {
+    await _prefs.setBool('travel.airport', v);
+    notifyListeners();
+  }
+
   /// The home city the distance is measured from (set when the notice is turned on, changeable).
   ({double lat, double lng, String nameAr, String nameEn})? get travelHome {
     final lat = _prefs.getDouble('travel.lat');

@@ -25,7 +25,6 @@ import android.os.Looper
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import io.flutter.FlutterInjector
 
 /**
  * «دعاء الركوب» when the phone connects to the car (owner 2026-11-29; off until the user turns it on in
@@ -102,9 +101,14 @@ object CarDua {
         }
     }
 
-    /** The bundled recording as a file descriptor of the app's own assets (mp3 is stored uncompressed). */
-    fun openAsset(ctx: Context, asset: String) =
-        ctx.assets.openFd(FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(asset))
+    /**
+     * The bundled recording as a file descriptor of the app's own assets (mp3 is stored uncompressed). Flutter
+     * keeps its assets under flutter_assets/; the path is built here because the Flutter loader is not started
+     * when a broadcast wakes the app with no screen.
+     */
+    fun openAsset(ctx: Context, asset: String) = ctx.assets.openFd(flutterAsset(asset))
+
+    fun flutterAsset(asset: String) = "flutter_assets/$asset"
 
     const val CHANNEL = "car_dua"
     const val NOTIFICATION_ID = 7_100_001

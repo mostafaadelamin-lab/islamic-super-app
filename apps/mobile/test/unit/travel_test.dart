@@ -53,4 +53,14 @@ void main() {
     expect(sessionAt(DateTime(2026, 11, 29, 14, 40), fajr: fajr, asr: asr), AdhkarSession.evening);
     expect(sessionAt(DateTime(2026, 11, 29, 3), fajr: fajr, asr: asr), AdhkarSession.evening);
   });
+
+  test('airports (OurAirports): inside the circle of a large or medium airport with flights, nowhere else', () {
+    final list = Airport.parse(File(airportsAsset).readAsStringSync());
+    expect(list.length, greaterThan(3000));
+    // Cairo International (CAI) and King Abdulaziz, Jeddah (JED): a point on the field.
+    expect(airportAt(list, 30.1219, 31.4056)?.iata, 'CAI');
+    expect(airportAt(list, 21.68, 39.156)?.iata, 'JED');
+    // Tahrir Square, central Cairo: about 20 km from the airport.
+    expect(airportAt(list, 30.0444, 31.2357), isNull);
+  });
 }

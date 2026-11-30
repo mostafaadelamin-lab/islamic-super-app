@@ -48,7 +48,8 @@ class _TravelCarScreenState extends State<TravelCarScreen> {
 
   Future<void> _refreshPermission() async {
     final t = context.services.travel;
-    if (t == null || !context.services.settings.travelAlert) return;
+    final st = context.services.settings;
+    if (t == null || !(st.travelAlert || st.travelAirport)) return;
     final p = await t.permission();
     if (mounted) setState(() => _perm = p);
   }
@@ -117,6 +118,22 @@ class _TravelCarScreenState extends State<TravelCarScreen> {
       return;
     }
     final p = await t.enable();
+    if (!mounted) return;
+    setState(() => _perm = p);
+    if (p == TravelPermission.denied) messenger.showSnackBar(SnackBar(content: Text(l.travelCarDenied)));
+    unawaited(t.check());
+  }
+
+  Future<void> _toggleAirport(bool on) async {
+    final t = context.services.travel;
+    if (t == null) return;
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    if (!on) {
+      await t.disableAirport();
+      return;
+    }
+    final p = await t.enableAirport();
     if (!mounted) return;
     setState(() => _perm = p);
     if (p == TravelPermission.denied) messenger.showSnackBar(SnackBar(content: Text(l.travelCarDenied)));
@@ -259,7 +276,16 @@ class _TravelCarScreenState extends State<TravelCarScreen> {
                           value: settings.travelAlert,
                           onChanged: s.travel == null ? null : _toggleTravel,
                         ),
-                        if (settings.travelAlert && _perm == TravelPermission.whileUsing)
+                        SwitchListTile(
+                          key: const Key('travel.airport'),
+                          contentPadding: EdgeInsets.zero,
+                          secondary: const RIcon(RIcons.dua),
+                          title: Text(l.travelCarAirport),
+                          subtitle: Text(l.travelCarAirportHint, style: small),
+                          value: settings.travelAirport,
+                          onChanged: s.travel == null ? null : _toggleAirport,
+                        ),
+                        if ((settings.travelAlert || settings.travelAirport) && _perm == TravelPermission.whileUsing)
                           ListTile(
                             key: const Key('travel.always'),
                             contentPadding: EdgeInsets.zero,
@@ -322,6 +348,72 @@ class _TravelCarScreenState extends State<TravelCarScreen> {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// «أدعية الركوب والسفر» in the duas of the adhkar section (owner 2026-11-30): the three duas of «حصن المسلم»,
+/// each with its recording, and the way to the car and airport settings.
+class TravelDuasScreen extends StatelessWidget {
+  const TravelDuasScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.services;
+    final ar = context.isArabic;
+    final l = context.l10n;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.carDuasTitle)),
+      bottomNavigationBar: _players(),
+      body: FutureBuilder<TravelContent>(
+        future: s.travelDuas.load(),
+        builder: (context, snap) {
+          final c = snap.data;
+          if (c == null) return const Center(child: CircularProgressIndicator());
+          return ReadableWidth(
+            child: ListView(
+              key: const Key('travelDuas'),
+              padding: const EdgeInsets.symmetric(vertical: DesignTokens.spaceSm),
+              children: [
+                for (final d in c.duas)
+                  Card(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: DesignTokens.spaceLg,
+                      vertical: DesignTokens.spaceXs,
+                    ),
+                    child: ListTile(
+                      key: Key('travelDuas.${d.id}'),
+                      leading: const RIcon(RIcons.dua),
+                      title: Text(d.title(ar), style: const TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: Text(d.source(ar)),
+                      trailing: const RIcon(RIcons.playCircle),
+                      onTap: () => _openDua(context, d),
+                    ),
+                  ),
+                Card(
+                  margin: const EdgeInsets.fromLTRB(
+                    DesignTokens.spaceLg,
+                    DesignTokens.spaceMd,
+                    DesignTokens.spaceLg,
+                    DesignTokens.spaceXs,
+                  ),
+                  color: Theme.of(context).colorScheme.primaryContainer,
+                  child: ListTile(
+                    key: const Key('travelDuas.settings'),
+                    leading: const RIcon(RIcons.car),
+                    title: Text(l.travelCarTitle, style: const TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: Text(l.travelDuasSettingsSub),
+                    trailing: const RIcon(RIcons.chevronForward),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute<void>(builder: (_) => const TravelCarScreen())),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
