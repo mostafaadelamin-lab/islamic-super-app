@@ -44,6 +44,8 @@ class LockPlayerCard extends StatefulWidget {
     this.titleKey,
     this.icon,
     this.info,
+    this.minimized = false,
+    this.onMinimize,
   });
 
   final String id;
@@ -83,6 +85,14 @@ class LockPlayerCard extends StatefulWidget {
 
   /// Shown instead of the seek bar (e.g. driving mode: which dhikr and repetition).
   final Widget? info;
+
+  /// Docked bar slid down to one thin row (owner 2026-11-30: the full player covered the screen while
+  /// browsing). Only used with [docked] and [onMinimize].
+  final bool minimized;
+
+  /// Docked bar: shows a handle on top; tap it, or drag the bar down / up, to slide it down to one thin
+  /// row and back. Null: no handle.
+  final ValueChanged<bool>? onMinimize;
 
   @override
   State<LockPlayerCard> createState() => _LockPlayerCardState();
@@ -305,12 +315,75 @@ class _LockPlayerCardState extends State<LockPlayerCard> {
     );
 
     if (w.docked) {
+      final canMin = w.onMinimize != null;
+      final min = canMin && w.minimized;
+      Widget content = body;
+      if (canMin) {
+        final handle = Semantics(
+          button: true,
+          expanded: !min,
+          label: min ? l.playerExpand : l.playerMinimize,
+          child: Tooltip(
+            message: min ? l.playerExpand : l.playerMinimize,
+            child: InkWell(
+              key: Key('${w.id}Handle'),
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => w.onMinimize!(!min),
+              child: SizedBox(
+                width: min ? 44 : 88,
+                height: min ? 44 : 24,
+                child: Flex(
+                  direction: min ? Axis.vertical : Axis.horizontal,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (!min) ...[
+                      Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: scheme.primary.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                    AnimatedRotation(
+                      turns: min ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: RIcon(RIcons.chevronDown, size: min ? 22 : 16, color: scheme.primary),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        content = min
+            ? _mini(context, handle, total)
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(child: handle),
+                  body,
+                ],
+              );
+        content = GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onVerticalDragEnd: (d) {
+            final v = d.primaryVelocity ?? 0;
+            if (v > 0 && !min) w.onMinimize!(true);
+            if (v < 0 && min) w.onMinimize!(false);
+          },
+          child: content,
+        );
+      }
       return Material(
         color: scheme.surfaceContainerHigh,
         elevation: 6,
         child: SafeArea(
           top: false,
-          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: body),
+          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: content),
         ),
       );
     }
@@ -330,6 +403,94 @@ class _LockPlayerCardState extends State<LockPlayerCard> {
         ],
       ),
       child: body,
+    );
+  }
+
+  /// The docked bar slid down: a thin progress line, what is playing (tap: back to its screen),
+  /// play / pause, ✕ and the handle to bring the full player back.
+  Widget _mini(BuildContext context, Widget handle, Duration? total) {
+    final w = widget;
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final frac = total == null || w.live ? null : (w.position.inMilliseconds / total.inMilliseconds).clamp(0.0, 1.0);
+    final toggleIcon = w.loading && !w.playing
+        ? SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2.2, color: scheme.onPrimary))
+        : RIcon(w.playing ? RIcons.pause : RIcons.play, size: 22, color: scheme.onPrimary);
+    return Column(
+      key: Key('${w.id}Mini'),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (frac != null)
+          LinearProgressIndicator(
+            value: frac,
+            minHeight: 3,
+            color: scheme.primary,
+            backgroundColor: scheme.primary.withValues(alpha: 0.15),
+          ),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            DesignTokens.spaceSm,
+            DesignTokens.spaceXs,
+            DesignTokens.spaceXs,
+            DesignTokens.spaceXs,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
+                ),
+                alignment: Alignment.center,
+                child: RIcon(w.icon ?? RIcons.headphones, color: scheme.onPrimary, size: 20),
+              ),
+              const SizedBox(width: DesignTokens.spaceSm),
+              Expanded(
+                child: InkWell(
+                  key: w.onTitleTap == null ? null : Key('${w.id}MiniOpen'),
+                  onTap: w.onTitleTap ?? () => w.onMinimize!(false),
+                  borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: DesignTokens.spaceXs),
+                    child: Text(
+                      w.error ?? w.title ?? l.playerTitle,
+                      key: w.titleKey,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: w.error != null ? scheme.error : null,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              IconButton.filled(
+                key: Key('${w.id}Toggle'),
+                tooltip: w.playing ? l.storiesPause : l.storiesPlay,
+                style: IconButton.styleFrom(
+                  minimumSize: const Size.square(44),
+                  backgroundColor: scheme.primary,
+                  foregroundColor: scheme.onPrimary,
+                ),
+                icon: toggleIcon,
+                onPressed: w.onToggle,
+              ),
+              IconButton(
+                key: Key('${w.id}Stop'),
+                tooltip: l.audioClose,
+                icon: const RIcon(RIcons.close),
+                onPressed: w.onClose,
+              ),
+              handle,
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

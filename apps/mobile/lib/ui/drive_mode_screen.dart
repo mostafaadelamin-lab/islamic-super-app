@@ -332,7 +332,7 @@ class DriveBar extends StatelessWidget {
     final drive = context.services.drive;
     if (drive == null) return const SizedBox.shrink();
     return ListenableBuilder(
-      listenable: drive,
+      listenable: Listenable.merge([drive, context.services.settings]),
       builder: (context, _) {
         // Only on the screen in front (screens left underneath keep theirs hidden).
         if (!drive.isActive || ModalRoute.of(context)?.isCurrent == false) return const SizedBox.shrink();
@@ -386,6 +386,8 @@ class DriveBar extends StatelessWidget {
             }
           },
           onClose: () => unawaited(drive.stop()),
+          minimized: context.services.settings.dockedPlayerMin,
+          onMinimize: (v) => unawaited(context.services.settings.setDockedPlayerMin(v)),
         );
       },
     );

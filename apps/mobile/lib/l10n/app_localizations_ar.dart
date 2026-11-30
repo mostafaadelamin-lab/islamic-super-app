@@ -2810,6 +2810,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentLockWrong => 'الرقم غلط، حاول تاني';
 
   @override
+  String get playerExpand => 'تكبير المشغّل';
+
+  @override
+  String get playerMinimize => 'تصغير المشغّل';
+
+  @override
   String get playerNext => 'التالي';
 
   @override

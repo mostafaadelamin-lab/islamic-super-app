@@ -1530,5 +1530,7 @@
   "reader.tjTafkhim": "Heavy letters (tafkhim)",
   "reader.tjQalqala": "Qalqalah",
   "reader.tjBox": "Frame: the word's ending before a stop sign, said differently if you stop",
-  "reader.tjLegendNote": "Colours mark tajweed rules on letters only; the text is the King Fahd Complex's, unchanged. Colouring by Quran.com."
+  "reader.tjLegendNote": "Colours mark tajweed rules on letters only; the text is the King Fahd Complex's, unchanged. Colouring by Quran.com.",
+  "player.minimize": "Minimise player",
+  "player.expand": "Expand player"
 }

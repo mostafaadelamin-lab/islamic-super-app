@@ -483,6 +483,14 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The bottom player (lessons, al-Sha'rawi, stories, driving mode...) slid down to one thin row (owner
+  /// 2026-11-30), so the user can keep browsing the app while the audio plays.
+  bool get dockedPlayerMin => _prefs.getBool('player.dockMin') ?? false;
+  Future<void> setDockedPlayerMin(bool on) async {
+    await _prefs.setBool('player.dockMin', on);
+    notifyListeners();
+  }
+
   // --- Khatma (see domain/khatma.dart) ----------------------------------------------
   /// The current khatma, or null when none was started.
   PageKhatma? get khatma {

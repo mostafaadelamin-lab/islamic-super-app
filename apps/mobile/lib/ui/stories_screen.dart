@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../app_services.dart';
@@ -169,7 +171,7 @@ class NarrationBar extends StatelessWidget {
     final s = context.services;
     final n = s.narration;
     return ListenableBuilder(
-      listenable: Listenable.merge([n, InlinePlayers.shown]),
+      listenable: Listenable.merge([n, InlinePlayers.shown, s.settings]),
       builder: (context, _) {
         final e = n.episode;
         if (!n.isActive || e == null) return const SizedBox.shrink();
@@ -198,6 +200,9 @@ class NarrationBar extends StatelessWidget {
           onToggle: () => n.isPlaying ? n.pause() : n.resume(),
           onSeek: (d) => n.seekBy(d - n.position),
           onClose: n.stop,
+          // Owner 2026-11-30: slide it down to a thin bar and keep browsing while it plays.
+          minimized: s.settings.dockedPlayerMin,
+          onMinimize: (v) => unawaited(s.settings.setDockedPlayerMin(v)),
         );
       },
     );

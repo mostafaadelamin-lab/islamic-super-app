@@ -5102,6 +5102,18 @@ abstract class AppLocalizations {
   /// **'Wrong PIN, try again'**
   String get parentLockWrong;
 
+  /// shared key "player.expand"
+  ///
+  /// In en, this message translates to:
+  /// **'Expand player'**
+  String get playerExpand;
+
+  /// shared key "player.minimize"
+  ///
+  /// In en, this message translates to:
+  /// **'Minimise player'**
+  String get playerMinimize;
+
   /// shared key "player.next"
   ///
   /// In en, this message translates to:

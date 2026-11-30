@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore, type PointerEvent } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { href } from "@/lib/locale-path";
@@ -8,6 +8,8 @@ import { localizeDigits } from "@/lib/digits";
 import { pageForAyah, surahName } from "@/lib/pages";
 import { audioStore, RECITERS, REPEAT_CHOICES, SPEED_CHOICES } from "@/lib/audio";
 import { player } from "@/lib/audio-player";
+import { playerMinStore } from "@/lib/player-dock";
+import { dockSwipe } from "@/lib/reader-dock";
 import { useStore } from "@/hooks/useStore";
 import { Icon } from "./Icon";
 import { PlayerClose } from "./PlayerClose";
@@ -19,6 +21,11 @@ export function PlayerBar({ locale }: { locale: Locale }) {
   const ps = useSyncExternalStore(player.subscribe, player.get, player.getServer);
   const prefs = useStore(audioStore);
   const barRef = useRef<HTMLElement>(null);
+  // Slid down to one thin row (owner 2026-11-30): keep browsing while it plays. Tap the handle, or drag the
+  // bar down / up.
+  const min = useStore(playerMinStore);
+  const dragY = useRef<number | null>(null);
+  const swiped = useRef(false);
   // The Mushaf reader (/<locale>/page/<n>/) has its own floating player.
   const inReader = (usePathname() ?? "").split("/").includes("page");
   const shown = ps.status !== "idle" && !inReader;
@@ -45,8 +52,55 @@ export function PlayerBar({ locale }: { locale: Locale }) {
       ? t(locale, "audio.basmala", { surah })
       : t(locale, "quran.ayahRef", { surah, ayah: localizeDigits(item?.a ?? 0, locale) });
   const playing = ps.status === "playing" || ps.status === "loading";
+  const setMin = (v: boolean): void => playerMinStore.set(() => v);
+  const onDown = (e: PointerEvent<HTMLElement>): void => {
+    swiped.current = false;
+    // Not while moving a select / checkbox.
+    dragY.current = (e.target as Element).closest("select, input") ? null : e.clientY;
+  };
+  const onUp = (e: PointerEvent<HTMLElement>): void => {
+    const start = dragY.current;
+    dragY.current = null;
+    if (start == null) return;
+    const next = dockSwipe(e.clientY - start, min);
+    if (next !== null) {
+      swiped.current = true;
+      setMin(next);
+    }
+  };
   return (
-    <section ref={barRef} className="player" aria-label={t(locale, "audio.player")} data-testid="player">
+    <section
+      ref={barRef}
+      className="player"
+      aria-label={t(locale, "audio.player")}
+      data-testid="player"
+      data-min={min ? "true" : undefined}
+      onPointerDown={onDown}
+      onPointerUp={onUp}
+      onPointerCancel={() => {
+        dragY.current = null;
+      }}
+    >
+      <button
+        type="button"
+        className="player-handle"
+        data-testid="player-handle"
+        aria-expanded={!min}
+        aria-label={t(locale, min ? "audio.expand" : "audio.minimize")}
+        title={t(locale, min ? "audio.expand" : "audio.minimize")}
+        onClick={() => {
+          if (swiped.current) {
+            swiped.current = false;
+            return;
+          }
+          setMin(!min);
+        }}
+      >
+        <span className="player-handle-grip" aria-hidden="true" />
+        <span className="player-handle-chev" aria-hidden="true">
+          <Icon name="chevronDown" size={min ? 22 : 16} />
+        </span>
+      </button>
       <PlayerClose
         locale={locale}
         onClose={() => player.stop()}
@@ -104,66 +158,68 @@ export function PlayerBar({ locale }: { locale: Locale }) {
           </button>
         </div>
       </div>
-      <div className="player-row player-opts">
-        <label className="inline-field">
-          <span>{t(locale, "audio.reciter")}</span>
-          <select
-            value={prefs.reciter}
-            data-testid="player-reciter"
-            onChange={(e) => {
-              const reciter = e.target.value;
-              audioStore.set((p) => ({ ...p, reciter }));
-              player.reciterChanged();
-            }}
-          >
-            {RECITERS.map((r) => (
-              <option key={r.folder} value={r.folder}>
-                {locale === "ar" ? r.ar : r.en}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="inline-field">
-          <span>{t(locale, "audio.repeat")}</span>
-          <select
-            value={prefs.repeat}
-            data-testid="player-repeat"
-            onChange={(e) => audioStore.set((p) => ({ ...p, repeat: Number(e.target.value) }))}
-          >
-            {REPEAT_CHOICES.map((n) => (
-              <option key={n} value={n}>
-                {t(locale, "audio.times", { n: localizeDigits(n, locale) })}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="inline-field">
-          <span>{t(locale, "audio.speed")}</span>
-          <select
-            value={prefs.speed}
-            data-testid="player-speed"
-            onChange={(e) => audioStore.set((p) => ({ ...p, speed: Number(e.target.value) }))}
-          >
-            {SPEED_CHOICES.map((n) => (
-              <option key={n} value={n}>
-                {localizeDigits(`${n}×`, locale)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="inline-field player-check">
-          <input
-            type="checkbox"
-            checked={prefs.tafsir}
-            data-testid="player-tafsir"
-            onChange={(e) => {
-              const tafsir = e.target.checked;
-              audioStore.set((p) => ({ ...p, tafsir }));
-            }}
-          />
-          <span>{t(locale, "audio.withTafsir")}</span>
-        </label>
-      </div>
+      {min ? null : (
+        <div className="player-row player-opts">
+          <label className="inline-field">
+            <span>{t(locale, "audio.reciter")}</span>
+            <select
+              value={prefs.reciter}
+              data-testid="player-reciter"
+              onChange={(e) => {
+                const reciter = e.target.value;
+                audioStore.set((p) => ({ ...p, reciter }));
+                player.reciterChanged();
+              }}
+            >
+              {RECITERS.map((r) => (
+                <option key={r.folder} value={r.folder}>
+                  {locale === "ar" ? r.ar : r.en}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="inline-field">
+            <span>{t(locale, "audio.repeat")}</span>
+            <select
+              value={prefs.repeat}
+              data-testid="player-repeat"
+              onChange={(e) => audioStore.set((p) => ({ ...p, repeat: Number(e.target.value) }))}
+            >
+              {REPEAT_CHOICES.map((n) => (
+                <option key={n} value={n}>
+                  {t(locale, "audio.times", { n: localizeDigits(n, locale) })}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="inline-field">
+            <span>{t(locale, "audio.speed")}</span>
+            <select
+              value={prefs.speed}
+              data-testid="player-speed"
+              onChange={(e) => audioStore.set((p) => ({ ...p, speed: Number(e.target.value) }))}
+            >
+              {SPEED_CHOICES.map((n) => (
+                <option key={n} value={n}>
+                  {localizeDigits(`${n}×`, locale)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="inline-field player-check">
+            <input
+              type="checkbox"
+              checked={prefs.tafsir}
+              data-testid="player-tafsir"
+              onChange={(e) => {
+                const tafsir = e.target.checked;
+                audioStore.set((p) => ({ ...p, tafsir }));
+              }}
+            />
+            <span>{t(locale, "audio.withTafsir")}</span>
+          </label>
+        </div>
+      )}
       {ps.status === "error" && ps.error ? (
         <p className="alert alert-error player-error" role="alert" data-testid="player-error">
           {t(locale, ERROR_KEYS[ps.error])}

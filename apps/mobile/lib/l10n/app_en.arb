@@ -4149,6 +4149,14 @@
   "@parentLockWrong": {
     "description": "shared key \"parentLock.wrong\""
   },
+  "playerExpand": "Expand player",
+  "@playerExpand": {
+    "description": "shared key \"player.expand\""
+  },
+  "playerMinimize": "Minimise player",
+  "@playerMinimize": {
+    "description": "shared key \"player.minimize\""
+  },
   "playerNext": "Next",
   "@playerNext": {
     "description": "shared key \"player.next\""

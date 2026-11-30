@@ -1876,6 +1876,82 @@ body:has(.player) {
   margin: var(--space-xs) 0 0;
   font-size: var(--font-size-sm);
 }
+/*
+ * Slide the player down (owner 2026-11-30): a handle on top of the bar folds it to one thin row (what is
+ * playing, play / pause, ✕) so the user can keep browsing while the audio plays. Tap it or drag the bar.
+ */
+.player {
+  touch-action: pan-x;
+}
+.player-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 88px;
+  height: 20px;
+  margin: -4px auto 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.player-handle-grip {
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+.player-handle-chev {
+  display: flex;
+  line-height: 0;
+  transition: transform 0.2s ease;
+}
+.player-handle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.player[data-min="true"] {
+  padding-block: 6px;
+}
+.player[data-min="true"] .player-handle {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 44px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  transform: translateY(-50%);
+}
+.player[data-min="true"] .player-handle-grip {
+  display: none;
+}
+.player[data-min="true"] .player-handle-chev {
+  transform: rotate(180deg);
+}
+.player[data-min="true"] .player-corner-x {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.player[data-min="true"] .player-row:first-of-type {
+  flex-wrap: nowrap;
+  padding-inline-end: 86px;
+}
+.player[data-min="true"] .player-now {
+  flex: 1;
+}
+.player[data-min="true"] .player-now strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player[data-min="true"] [data-testid="player-status"],
+.player[data-min="true"] [data-testid="player-prev"],
+.player[data-min="true"] [data-testid="player-next"] {
+  display: none;
+}
 
 /* ---- adhkar / hisn ---- */
 .adhkar-summary {
