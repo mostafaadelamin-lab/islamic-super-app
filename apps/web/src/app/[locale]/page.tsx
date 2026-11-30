@@ -5,7 +5,6 @@ import { resolveLocale, type LocaleParams } from "@/lib/page-locale";
 import { NextPrayerCard } from "@/components/NextPrayerCard";
 import { QuranRadio } from "@/components/QuranRadio";
 import { StoryOfDay } from "@/components/SahabaView";
-import { TravelDuaCard } from "@/components/TravelClient";
 import { SharePrompt } from "@/components/ShareApp";
 import { Icon, type IconName } from "@/components/Icon";
 import { MosqueArt } from "@/components/MosqueArt";
@@ -164,10 +163,6 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
       {/* «قصة اليوم» from «الصحابة والقصص» (owner 2026-11-29). */}
       <div className="home-col">
         <StoryOfDay locale={locale} />
-      </div>
-      {/* «دعاء الركوب والسفر» (owner 2026-11-29). */}
-      <div className="home-col">
-        <TravelDuaCard locale={locale} />
       </div>
       <Explore locale={locale} />
       <div className="home-col">
