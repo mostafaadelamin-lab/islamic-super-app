@@ -149,6 +149,8 @@
   "audio.pause": "Pause",
   "audio.stop": "Stop",
   "audio.close": "Close player",
+  "audio.minimize": "Minimise player",
+  "audio.expand": "Expand player",
   "audio.next": "Next ayah",
   "audio.prev": "Previous ayah",
   "audio.reciter": "Reciter",

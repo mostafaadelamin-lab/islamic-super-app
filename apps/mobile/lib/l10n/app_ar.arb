@@ -835,6 +835,8 @@
   "parentLockTitle": "قفل ولي الأمر",
   "parentLockUnlock": "فتح",
   "parentLockWrong": "الرقم غلط، حاول تاني",
+  "playerExpand": "تكبير المشغّل",
+  "playerMinimize": "تصغير المشغّل",
   "playerNext": "التالي",
   "playerOpen": "ارجع لشاشة اللي شغال",
   "playerPrev": "السابق",

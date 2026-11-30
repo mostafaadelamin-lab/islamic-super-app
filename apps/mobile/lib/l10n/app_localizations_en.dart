@@ -2824,6 +2824,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get parentLockWrong => 'Wrong PIN, try again';
 
   @override
+  String get playerExpand => 'Expand player';
+
+  @override
+  String get playerMinimize => 'Minimise player';
+
+  @override
   String get playerNext => 'Next';
 
   @override
