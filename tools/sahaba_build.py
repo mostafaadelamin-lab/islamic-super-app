@@ -341,7 +341,8 @@ def build() -> None:
                 hi = text.rfind(" ", b, hi)
                 post = " …"
             out.append({"q": q["q"], "o": q["o"], "a": q["a"], "proof": pre + text[lo:hi].strip() + post})
-        return {"review": "pending", "items": out}
+        # The owner reviews every quiz; extra.json "quizReview" records the decision (approved 2026-11-30).
+        return {"review": extra.get("quizReview", "pending"), "items": out}
 
     for st in stories:
         qz = quiz_for(st["id"], "\n".join(p["t"] for p in st["paras"]))

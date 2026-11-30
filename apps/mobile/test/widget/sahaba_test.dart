@@ -55,6 +55,7 @@ void main() {
       final q = x.quiz;
       if (q == null) continue;
       expect(q.items.length, 3, reason: x.id);
+      expect(q.approved, isTrue, reason: '${x.id}: owner approved all quizzes 2026-11-30');
       final text = _plain(switch (x) {
         final SahabaStory s => s.paras.map((p) => p.plain).join('\n'),
         final SunnahStory s => s.hadith,
@@ -110,12 +111,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.services.settings.storyRead('abu-ubayda'), isTrue);
     expect(find.byKey(const Key('sahaba.next')), findsNothing, reason: 'last of the Ten');
-    // Quiz (pending review: visible in test builds, marked).
+    // Quiz (approved by the owner 2026-11-30: shown everywhere, no «pending» mark).
     await tester.drag(find.byKey(const Key('sahaba.read')), const Offset(0, 40000));
     await tester.pumpAndSettle();
     await tester.tap(find.text('اختبر نفسك'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('quiz.pending')), findsOneWidget);
+    expect(story.quiz!.approved, isTrue);
+    expect(find.byKey(const Key('quiz.pending')), findsNothing);
     for (var i = 0; i < 3; i++) {
       final q = story.quiz!.items[i];
       await tester.tap(find.byKey(Key('quiz.option.${q.answer}')));

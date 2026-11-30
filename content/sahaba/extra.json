@@ -1,5 +1,7 @@
 {
   "_note": "Quiz questions: q/o are short questions; the answer proof 'f' is a phrase looked up in the published text and the full sentence is quoted verbatim. All quizzes stay review=pending until the owner approves.",
+  "quizReview": "approved",
+  "_quizReview": "The owner approved all 75 questions on 2026-11-30 (quiz-review.md in project files _sync/sahaba-build).",
   "quiz": {
     "abu-bakr": [
       {"q": "ما اسم أبي بكر الصديق؟", "o": ["عبد الله بن عثمان", "عبد الرحمن بن صخر", "عبد الله بن عامر"], "a": 0, "f": "اسمه عبد الله بن عثمان"},
