@@ -993,7 +993,7 @@
   "@adhkarTapToCount": {
     "description": "shared key \"adhkar.tapToCount\""
   },
-  "airportNoticeTitle": "You seem to be at the airport: the travel dua",
+  "airportNoticeTitle": "Are you travelling?",
   "@airportNoticeTitle": {
     "description": "shared key \"airport.noticeTitle\""
   },
@@ -7539,11 +7539,48 @@
   "@travelNoticeTitle": {
     "description": "shared key \"travel.noticeTitle\""
   },
-  "travelCarAirport": "Travel dua at the airport",
+  "travelAskAirport": "the airport",
+  "@travelAskAirport": {
+    "description": "shared key \"travelAsk.airport\""
+  },
+  "travelAskBody": "You seem to be at {place}. Are you travelling? Tap Yes to play the travel dua.",
+  "@travelAskBody": {
+    "description": "shared key \"travelAsk.body\"",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "travelAskDuaTitle": "The travel dua",
+  "@travelAskDuaTitle": {
+    "description": "shared key \"travelAsk.duaTitle\""
+  },
+  "travelAskNo": "No",
+  "@travelAskNo": {
+    "description": "shared key \"travelAsk.no\""
+  },
+  "travelAskPort": "the port",
+  "@travelAskPort": {
+    "description": "shared key \"travelAsk.port\""
+  },
+  "travelAskPrecise": "To know you are at a station or port, allow «precise» location.",
+  "@travelAskPrecise": {
+    "description": "shared key \"travelAsk.precise\""
+  },
+  "travelAskStation": "a travel station",
+  "@travelAskStation": {
+    "description": "shared key \"travelAsk.station\""
+  },
+  "travelAskYes": "Yes",
+  "@travelAskYes": {
+    "description": "shared key \"travelAsk.yes\""
+  },
+  "travelCarAirport": "«Are you travelling?» at airports, stations and ports",
   "@travelCarAirport": {
     "description": "shared key \"travelCar.airport\""
   },
-  "travelCarAirportHint": "When you are at an airport, a notification shows the travel dua, once per airport a day.",
+  "travelCarAirportHint": "At an airport, an intercity bus or microbus station, or a port, a notice asks «Are you travelling?». Yes plays the travel dua and shows its text; No does nothing. Once per place a day.",
   "@travelCarAirportHint": {
     "description": "shared key \"travelCar.airportHint\""
   },
@@ -7693,7 +7730,7 @@
   "@travelCarTravelHeader": {
     "description": "shared key \"travelCar.travelHeader\""
   },
-  "travelDuasSettingsSub": "The riding dua in the car, the travel dua at the airport, and the traveller's notice",
+  "travelDuasSettingsSub": "The riding dua in the car, the travel dua at airports, stations and ports, and the traveller's notice",
   "@travelDuasSettingsSub": {
     "description": "shared key \"travelDuas.settingsSub\""
   },

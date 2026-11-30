@@ -63,4 +63,21 @@ void main() {
     // Tahrir Square, central Cairo: about 20 km from the airport.
     expect(airportAt(list, 30.0444, 31.2357), isNull);
   });
+
+  test('«هل أنت مسافر؟»: airports, named bus stations and real ports (OpenStreetMap); stations need precise', () {
+    final airports = TravelPlace.fromAirports(Airport.parse(File(airportsAsset).readAsStringSync()));
+    final stations = TravelPlace.parseStations(File(stationsAsset).readAsStringSync());
+    expect(stations.length, greaterThan(2000));
+    expect(stations.where((p) => p.kind == TravelPlaceKind.port).length, greaterThan(20));
+    final all = [...airports, ...stations];
+    expect(placeAt(all, 30.1219, 31.4056, precise: false)?.id, 'CAI');
+    // A Nile water-bus stop in Cairo is not a port.
+    expect(placeAt(all, 30.0006, 31.2154), isNull);
+    // Al-Mounib (governorates) microbus station, Giza.
+    final mounib = stations.firstWhere((p) => p.id == 'osm:n14128561729');
+    // (Al-Mounib has a few station areas side by side: one of them.)
+    expect(placeAt(all, mounib.lat, mounib.lng)?.kind, TravelPlaceKind.station);
+    expect(placeAt(all, mounib.lat, mounib.lng, precise: false), isNull);
+  });
 }
+

@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <!-- "Use my location" for prayer times (coarse is enough). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- «هل أنت مسافر؟» at bus stations and ports: a station is ~250 m across, coarse is ~2 km. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <!-- Full adhan at prayer time: a media-playback foreground service (AdhanService.kt) keeps the phone awake
          until the recording ends. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>

@@ -316,6 +316,15 @@ class TravelAlertController extends ChangeNotifier {
     }
   }
 
+  /// True unless the phone gives the app only an approximate position (Android 12+, iOS 14+).
+  Future<bool> precise() async {
+    try {
+      return await Geolocator.getLocationAccuracy() != LocationAccuracyStatus.reduced;
+    } catch (_) {
+      return true;
+    }
+  }
+
   Future<void> openAppSettings() async {
     try {
       await Geolocator.openAppSettings();
@@ -352,6 +361,17 @@ class TravelAlertController extends ChangeNotifier {
         'airportTitle': l.airportNoticeTitle,
         'airportBody': c.dua(TravelContent.travelId)?.text ?? '',
         'airportAsset': airportsAsset,
+        // «هل أنت مسافر؟» at airports, stations (OpenStreetMap) and ports; «نعم» plays the travel dua.
+        'stationsAsset': stationsAsset,
+        // {place} is filled in by the phone.
+        'askBody': l.travelAskBody('{place}'),
+        'placeAirport': l.travelAskAirport,
+        'placeStation': l.travelAskStation,
+        'placePort': l.travelAskPort,
+        'yes': l.travelAskYes,
+        'no': l.travelAskNo,
+        'travelAsset': c.dua(TravelContent.travelId)?.asset ?? 'assets/audio/travel/207.mp3',
+        'travelTitle': l.travelAskDuaTitle,
       });
     } on MissingPluginException {
       // tests, web

@@ -1331,7 +1331,7 @@ abstract class AppLocalizations {
   /// shared key "airport.noticeTitle"
   ///
   /// In en, this message translates to:
-  /// **'You seem to be at the airport: the travel dua'**
+  /// **'Are you travelling?'**
   String get airportNoticeTitle;
 
   /// shared key "alert.adhkarEveningBody"
@@ -9242,16 +9242,64 @@ abstract class AppLocalizations {
   /// **'You are travelling now'**
   String get travelNoticeTitle;
 
+  /// shared key "travelAsk.airport"
+  ///
+  /// In en, this message translates to:
+  /// **'the airport'**
+  String get travelAskAirport;
+
+  /// shared key "travelAsk.body"
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be at {place}. Are you travelling? Tap Yes to play the travel dua.'**
+  String travelAskBody(String place);
+
+  /// shared key "travelAsk.duaTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'The travel dua'**
+  String get travelAskDuaTitle;
+
+  /// shared key "travelAsk.no"
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get travelAskNo;
+
+  /// shared key "travelAsk.port"
+  ///
+  /// In en, this message translates to:
+  /// **'the port'**
+  String get travelAskPort;
+
+  /// shared key "travelAsk.precise"
+  ///
+  /// In en, this message translates to:
+  /// **'To know you are at a station or port, allow «precise» location.'**
+  String get travelAskPrecise;
+
+  /// shared key "travelAsk.station"
+  ///
+  /// In en, this message translates to:
+  /// **'a travel station'**
+  String get travelAskStation;
+
+  /// shared key "travelAsk.yes"
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get travelAskYes;
+
   /// shared key "travelCar.airport"
   ///
   /// In en, this message translates to:
-  /// **'Travel dua at the airport'**
+  /// **'«Are you travelling?» at airports, stations and ports'**
   String get travelCarAirport;
 
   /// shared key "travelCar.airportHint"
   ///
   /// In en, this message translates to:
-  /// **'When you are at an airport, a notification shows the travel dua, once per airport a day.'**
+  /// **'At an airport, an intercity bus or microbus station, or a port, a notice asks «Are you travelling?». Yes plays the travel dua and shows its text; No does nothing. Once per place a day.'**
   String get travelCarAirportHint;
 
   /// shared key "travelCar.always"
@@ -9449,7 +9497,7 @@ abstract class AppLocalizations {
   /// shared key "travelDuas.settingsSub"
   ///
   /// In en, this message translates to:
-  /// **'The riding dua in the car, the travel dua at the airport, and the traveller\'s notice'**
+  /// **'The riding dua in the car, the travel dua at airports, stations and ports, and the traveller\'s notice'**
   String get travelDuasSettingsSub;
 
   /// shared key "traveler.duas"

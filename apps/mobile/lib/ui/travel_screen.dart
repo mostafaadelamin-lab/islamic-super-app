@@ -40,6 +40,9 @@ class TravelCarScreen extends StatefulWidget {
 class _TravelCarScreenState extends State<TravelCarScreen> {
   TravelPermission? _perm;
 
+  /// False when the phone gives only an approximate position: stations and ports need a precise one.
+  bool _precise = true;
+
   @override
   void initState() {
     super.initState();
@@ -51,7 +54,13 @@ class _TravelCarScreenState extends State<TravelCarScreen> {
     final st = context.services.settings;
     if (t == null || !(st.travelAlert || st.travelAirport)) return;
     final p = await t.permission();
-    if (mounted) setState(() => _perm = p);
+    final precise = await t.precise();
+    if (mounted) {
+      setState(() {
+        _perm = p;
+        _precise = precise;
+      });
+    }
   }
 
   Future<void> _pickBluetooth() async {
@@ -137,6 +146,7 @@ class _TravelCarScreenState extends State<TravelCarScreen> {
     if (!mounted) return;
     setState(() => _perm = p);
     if (p == TravelPermission.denied) messenger.showSnackBar(SnackBar(content: Text(l.travelCarDenied)));
+    unawaited(_refreshPermission());
     unawaited(t.check());
   }
 
@@ -285,6 +295,20 @@ class _TravelCarScreenState extends State<TravelCarScreen> {
                           value: settings.travelAirport,
                           onChanged: s.travel == null ? null : _toggleAirport,
                         ),
+                        if (settings.travelAirport && !_precise && _perm != null && _perm != TravelPermission.denied)
+                          ListTile(
+                            key: const Key('travel.precise'),
+                            contentPadding: EdgeInsets.zero,
+                            leading: RIcon(RIcons.info, color: theme.colorScheme.error),
+                            title: Text(l.travelAskPrecise, style: small),
+                            trailing: TextButton(
+                              onPressed: () async {
+                                await s.travel?.openAppSettings();
+                                await _refreshPermission();
+                              },
+                              child: Text(l.travelCarOpenSettings),
+                            ),
+                          ),
                         if ((settings.travelAlert || settings.travelAirport) && _perm == TravelPermission.whileUsing)
                           ListTile(
                             key: const Key('travel.always'),

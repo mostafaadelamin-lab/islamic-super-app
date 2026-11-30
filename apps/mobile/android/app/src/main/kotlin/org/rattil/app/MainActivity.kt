@@ -114,6 +114,15 @@ class MainActivity : AudioServiceActivity() {
                             airportTitle = call.argument<String>("airportTitle") ?: "",
                             airportBody = call.argument<String>("airportBody") ?: "",
                             airportAsset = call.argument<String>("airportAsset") ?: "assets/content/airports.v1.json",
+                            stationsAsset = call.argument<String>("stationsAsset") ?: "assets/content/stations.v1.json",
+                            askBody = call.argument<String>("askBody") ?: "",
+                            placeAirport = call.argument<String>("placeAirport") ?: "",
+                            placeStation = call.argument<String>("placeStation") ?: "",
+                            placePort = call.argument<String>("placePort") ?: "",
+                            yes = call.argument<String>("yes") ?: "",
+                            no = call.argument<String>("no") ?: "",
+                            travelAsset = call.argument<String>("travelAsset") ?: "assets/audio/travel/207.mp3",
+                            travelTitle = call.argument<String>("travelTitle") ?: "",
                         )
                         TravelAlert.save(applicationContext, c)
                         if (before.lat != c.lat || before.lng != c.lng || !c.enabled) TravelAlert.resetTrip(applicationContext)

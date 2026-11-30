@@ -2,6 +2,7 @@ import AVFoundation
 import AppIntents
 import CoreLocation
 import Flutter
+import MediaPlayer
 import UIKit
 import UserNotifications
 #if canImport(AlarmKit)
@@ -46,8 +47,23 @@ import SwiftUI
     // The traveller's notice: iOS starts the app in the background when the phone leaves home's region,
     // so the monitor must be ready at every launch.
     TravelMonitor.shared.start()
+    TravelMonitor.shared.registerAsk()
     _ = engine
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// «هل أنت مسافر؟» answers are handled here (TravelMonitor.handleAsk); every other tap goes to the
+  /// notifications plugin as before.
+  override func userNotificationCenter(
+    _ center: UNUserNotificationCenter,
+    didReceive response: UNNotificationResponse,
+    withCompletionHandler completionHandler: @escaping () -> Void
+  ) {
+    if TravelMonitor.shared.handleAsk(response) {
+      completionHandler()
+      return
+    }
+    super.userNotificationCenter(center, didReceive: response, withCompletionHandler: completionHandler)
   }
 }
 
@@ -453,11 +469,11 @@ struct ContinueAdhanIntent: LiveActivityIntent {
 /// The flutter_local_notifications format, so a tap on a notice posted here reaches Dart
 /// (lib/data/notifications.dart routeTaps) like the plugin's own notifications.
 enum RattilNotice {
-  static func post(id: Int, title: String, body: String, route: String) {
+  static func post(id: Int, title: String, body: String, route: String, sound: Bool = true) {
     let content = UNMutableNotificationContent()
     content.title = title
     content.body = body
-    content.sound = .default
+    if sound { content.sound = .default }
     content.userInfo = [
       "NotificationId": id,
       "presentAlert": true,
@@ -525,26 +541,74 @@ enum CarDuaNative {
     let c = config
     if !force && (c["enabled"] as? Bool ?? false) == false { return false }
     if !force && !takeTurn(gapMinutes: c["gapMinutes"] as? Int ?? 30) { return false }
-    let asset = c["asset"] as? String ?? "assets/audio/travel/206.mp3"
+    return play(
+      asset: c["asset"] as? String ?? "assets/audio/travel/206.mp3",
+      title: c["title"] as? String ?? "دعاء الركوب")
+  }
+
+  /// Plays one bundled dua with the lock screen / CarPlay «Now Playing» card, whose pause button stops it
+  /// (owner 2026-11-30: the riding dua plays by itself and the user can stop it).
+  @discardableResult
+  static func play(asset: String, title: String) -> Bool {
     let key = FlutterDartProject.lookupKey(forAsset: asset)
     guard let path = Bundle.main.path(forResource: key, ofType: nil) else { return false }
     do {
+      stop()
       let session = AVAudioSession.sharedInstance()
       try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
       try session.setActive(true)
       let p = try AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
       p.delegate = delegate
       player = p
-      return p.play()
+      let ok = p.play()
+      if ok { showNowPlaying(title: title, duration: p.duration) }
+      return ok
     } catch {
       return false
     }
   }
 
+  /// Stops the dua (the «Now Playing» pause / stop button, or a new dua).
+  static func stop() {
+    guard let p = player else { return }
+    p.stop()
+    player = nil
+    clearNowPlaying()
+    try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+  }
+
+  private static var commandTargets: [(MPRemoteCommand, Any)] = []
+
+  private static func showNowPlaying(title: String, duration: TimeInterval) {
+    MPNowPlayingInfoCenter.default().nowPlayingInfo = [
+      MPMediaItemPropertyTitle: title,
+      MPMediaItemPropertyArtist: "رتّل وصلِّ",
+      MPMediaItemPropertyPlaybackDuration: duration,
+      MPNowPlayingInfoPropertyElapsedPlaybackTime: 0,
+      MPNowPlayingInfoPropertyPlaybackRate: 1.0,
+    ]
+    let center = MPRemoteCommandCenter.shared()
+    for command in [center.pauseCommand, center.stopCommand, center.togglePlayPauseCommand] as [MPRemoteCommand] {
+      command.isEnabled = true
+      let target = command.addTarget { _ in
+        guard CarDuaNative.player != nil else { return .noActionableNowPlayingItem }
+        CarDuaNative.stop()
+        return .success
+      }
+      commandTargets.append((command, target))
+    }
+  }
+
+  private static func clearNowPlaying() {
+    if commandTargets.isEmpty { return }
+    for (command, target) in commandTargets { command.removeTarget(target) }
+    commandTargets = []
+    MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+  }
+
   private final class Finish: NSObject, AVAudioPlayerDelegate {
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-      CarDuaNative.player = nil
-      try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+      if CarDuaNative.player === player { CarDuaNative.stop() }
     }
   }
 }
@@ -580,10 +644,11 @@ struct RattilShortcuts: AppShortcutsProvider {
 /// back inside the [resetKm] circle lets the next trip notify again. Same rule as lib/domain/travel.dart.
 /// Nothing leaves the phone; only whether this trip was notified is kept.
 ///
-/// «دعاء السفر» at the airport (owner 2026-11-30, its own switch): iOS watches at most 20 circles, so the phone's
-/// significant moves (cell-tower level) pick the 15 nearest airports of the bundled list
-/// (assets/content/airports.v1.json, OurAirports) to watch; entering one posts the travel dua, once per airport
-/// a day.
+/// «هل أنت مسافر؟» (owner 2026-11-30, its own switch): iOS watches at most 20 circles, so the phone's significant
+/// moves (cell-tower level) pick the nearest airports (airports.v1.json, OurAirports) and, with the precise
+/// position, the nearest bus/microbus stations and ports (stations.v1.json, OpenStreetMap) to watch. Entering one
+/// asks «هل أنت مسافر؟» once per place a day; «نعم» plays the travel dua and shows its text, «لا» keeps quiet for
+/// a few hours.
 final class TravelMonitor: NSObject, CLLocationManagerDelegate {
   static let shared = TravelMonitor()
   static let channelName = "org.rattil.app/travel"
@@ -596,10 +661,27 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
   static let airportNoticeId = 7_200_002
   static let airportLastKey = "rattil.airport.last"
   static let airportAtKey = "rattil.airport.at"
-  private static let airportGap: TimeInterval = 12 * 60 * 60
-  private static let airportRegions = 15
-  /// [iata, lat, lng, radius km]
-  private lazy var airports: [(code: String, lat: Double, lng: Double, km: Double)] = loadAirports()
+  static let quietKey = "rattil.airport.quietUntil"
+  private static let airportGap: TimeInterval = 24 * 60 * 60
+  private static let quietAfterNo: TimeInterval = 6 * 60 * 60
+  /// iOS watches at most 20 circles: 2 for home, then the nearest airports and the nearest stations/ports.
+  private static let airportRegions = 4
+  private static let stationRegions = 12
+  static let askCategory = "rattil.travelAsk"
+  static let askYes = "rattil.travelAsk.yes"
+  static let askNo = "rattil.travelAsk.no"
+  /// Airports [iata, lat, lng, radius km] and stations/ports [osm id, lat, lng, radius km, "b"|"p"].
+  private lazy var places: [Place] = loadPlaces()
+
+  struct Place {
+    let id: String
+    let lat: Double
+    let lng: Double
+    let km: Double
+    /// "a" airport, "b" bus/microbus station, "p" port
+    let kind: String
+  }
+
   private let manager = CLLocationManager()
   private var started = false
 
@@ -664,19 +746,28 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
 
   // MARK: airports
 
-  private func loadAirports() -> [(code: String, lat: Double, lng: Double, km: Double)] {
-    let asset = config["airportAsset"] as? String ?? "assets/content/airports.v1.json"
+  private func loadList(_ asset: String, _ field: String) -> [[Any]] {
     let key = FlutterDartProject.lookupKey(forAsset: asset)
     guard let path = Bundle.main.path(forResource: key, ofType: nil),
           let data = FileManager.default.contents(atPath: path),
           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-          let list = json["airports"] as? [[Any]] else { return [] }
-    return list.compactMap { a in
-      guard a.count >= 4, let code = a[0] as? String, let lat = (a[1] as? NSNumber)?.doubleValue,
+          let list = json[field] as? [[Any]] else { return [] }
+    return list
+  }
+
+  private func loadPlaces() -> [Place] {
+    let c = config
+    let airports = loadList(c["airportAsset"] as? String ?? "assets/content/airports.v1.json", "airports")
+    let stations = loadList(c["stationsAsset"] as? String ?? "assets/content/stations.v1.json", "stations")
+    return (airports + stations).compactMap { a in
+      guard a.count >= 4, let id = a[0] as? String, let lat = (a[1] as? NSNumber)?.doubleValue,
             let lng = (a[2] as? NSNumber)?.doubleValue, let km = (a[3] as? NSNumber)?.doubleValue else { return nil }
-      return (code, lat, lng, km)
+      return Place(id: id, lat: lat, lng: lng, km: km, kind: a.count >= 5 ? (a[4] as? String ?? "b") : "a")
     }
   }
+
+  /// A station or port is a few hundred metres across: it needs the precise position.
+  private var precise: Bool { manager.accuracyAuthorization == .fullAccuracy }
 
   private var airportOn: Bool {
     (config["airport"] as? Bool ?? false) && manager.authorizationStatus == .authorizedAlways
@@ -699,21 +790,24 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
 
   private func watchAirports(near loc: CLLocation) {
     guard airportOn, CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self) else { return }
-    let nearest = airports
+    let near = places
+      .filter { abs($0.lat - loc.coordinate.latitude) < 3 && abs($0.lng - loc.coordinate.longitude) < 3 }
       .map { a in (a, CLLocation(latitude: a.lat, longitude: a.lng).distance(from: loc)) }
       .filter { $0.1 < 300_000 }
       .sorted { $0.1 < $1.1 }
-      .prefix(TravelMonitor.airportRegions)
-    let wanted = Set(nearest.map { TravelMonitor.airportPrefix + $0.0.code })
+    let airports = near.filter { $0.0.kind == "a" }.prefix(TravelMonitor.airportRegions)
+    let stations = precise ? Array(near.filter { $0.0.kind != "a" }.prefix(TravelMonitor.stationRegions)) : []
+    let nearest = Array(airports) + stations
+    let wanted = Set(nearest.map { TravelMonitor.airportPrefix + $0.0.id })
     for r in manager.monitoredRegions where r.identifier.hasPrefix(TravelMonitor.airportPrefix) && !wanted.contains(r.identifier) {
       manager.stopMonitoring(for: r)
     }
     let have = Set(manager.monitoredRegions.map { $0.identifier })
-    for (a, _) in nearest where !have.contains(TravelMonitor.airportPrefix + a.code) {
+    for (a, _) in nearest where !have.contains(TravelMonitor.airportPrefix + a.id) {
       let r = CLCircularRegion(
         center: CLLocationCoordinate2D(latitude: a.lat, longitude: a.lng),
         radius: a.km * 1000,
-        identifier: TravelMonitor.airportPrefix + a.code)
+        identifier: TravelMonitor.airportPrefix + a.id)
       r.notifyOnEntry = true
       r.notifyOnExit = false
       manager.startMonitoring(for: r)
@@ -721,32 +815,83 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
     checkAirport(loc.coordinate.latitude, loc.coordinate.longitude, accuracy: loc.horizontalAccuracy)
   }
 
-  /// Already inside an airport's circle (same rule as lib/domain/travel.dart airportAt).
+  /// Already inside a place's circle (same rule as lib/domain/travel.dart placeAt).
   private func checkAirport(_ lat: Double, _ lng: Double, accuracy: Double = 0) {
     guard airportOn, accuracy <= 3000 else { return }
     let here = CLLocation(latitude: lat, longitude: lng)
-    for a in airports where abs(a.lat - lat) <= 0.2 && abs(a.lng - lng) <= 0.3 {
+    for a in places where abs(a.lat - lat) <= 0.2 && abs(a.lng - lng) <= 0.3 {
+      if a.kind != "a" && (accuracy > 300 || !precise) { continue }
       if CLLocation(latitude: a.lat, longitude: a.lng).distance(from: here) <= a.km * 1000 {
-        notifyAirport(a.code)
+        ask(a)
         return
       }
     }
   }
 
-  /// Once per airport a day: the travel dua.
-  private func notifyAirport(_ code: String) {
+  /// «هل أنت مسافر؟» once per place a day, and not again for a few hours after «لا».
+  private func ask(_ place: Place) {
     let d = UserDefaults.standard
     let now = Date().timeIntervalSince1970
-    if d.string(forKey: TravelMonitor.airportLastKey) == code &&
+    if now < d.double(forKey: TravelMonitor.quietKey) { return }
+    if d.string(forKey: TravelMonitor.airportLastKey) == place.id &&
       now - d.double(forKey: TravelMonitor.airportAtKey) < TravelMonitor.airportGap { return }
-    d.set(code, forKey: TravelMonitor.airportLastKey)
+    d.set(place.id, forKey: TravelMonitor.airportLastKey)
     d.set(now, forKey: TravelMonitor.airportAtKey)
     let c = config
+    let whereName: String
+    switch place.kind {
+    case "b": whereName = c["placeStation"] as? String ?? ""
+    case "p": whereName = c["placePort"] as? String ?? ""
+    default: whereName = c["placeAirport"] as? String ?? ""
+    }
+    let body = (c["askBody"] as? String ?? "").replacingOccurrences(of: "{place}", with: whereName)
+    registerAsk {
+      let content = UNMutableNotificationContent()
+      content.title = c["airportTitle"] as? String ?? ""
+      content.body = body
+      content.sound = .default
+      content.categoryIdentifier = TravelMonitor.askCategory
+      let req = UNNotificationRequest(identifier: String(TravelMonitor.airportNoticeId), content: content, trigger: nil)
+      UNUserNotificationCenter.current().add(req)
+    }
+  }
+
+  /// The «نعم» / «لا» buttons (kept beside any other category the app has).
+  func registerAsk(_ then: @escaping () -> Void = {}) {
+    let c = config
+    let yes = UNNotificationAction(identifier: TravelMonitor.askYes, title: c["yes"] as? String ?? "نعم", options: [.foreground])
+    let no = UNNotificationAction(identifier: TravelMonitor.askNo, title: c["no"] as? String ?? "لا", options: [])
+    let cat = UNNotificationCategory(identifier: TravelMonitor.askCategory, actions: [yes, no], intentIdentifiers: [], options: [])
+    let center = UNUserNotificationCenter.current()
+    center.getNotificationCategories { have in
+      var all = have.filter { $0.identifier != TravelMonitor.askCategory }
+      all.insert(cat)
+      center.setNotificationCategories(all)
+      DispatchQueue.main.async(execute: then)
+    }
+  }
+
+  /// A tap on «هل أنت مسافر؟»: true when it was ours. «نعم» (or the notice itself) plays the travel dua and shows
+  /// its text; «لا» keeps quiet for a few hours.
+  func handleAsk(_ response: UNNotificationResponse) -> Bool {
+    guard response.notification.request.content.categoryIdentifier == TravelMonitor.askCategory else { return false }
+    if response.actionIdentifier == TravelMonitor.askNo || response.actionIdentifier == UNNotificationDismissActionIdentifier {
+      if response.actionIdentifier == TravelMonitor.askNo {
+        UserDefaults.standard.set(Date().timeIntervalSince1970 + TravelMonitor.quietAfterNo, forKey: TravelMonitor.quietKey)
+      }
+      return true
+    }
+    let c = config
+    CarDuaNative.play(
+      asset: c["travelAsset"] as? String ?? "assets/audio/travel/207.mp3",
+      title: c["travelTitle"] as? String ?? "")
     RattilNotice.post(
-      id: TravelMonitor.airportNoticeId,
-      title: c["airportTitle"] as? String ?? "",
+      id: TravelMonitor.airportNoticeId + 10,
+      title: c["travelTitle"] as? String ?? "",
       body: c["airportBody"] as? String ?? "",
-      route: "dua:travel")
+      route: "dua:travel",
+      sound: false)
+    return true
   }
 
   func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
@@ -801,7 +946,8 @@ final class TravelMonitor: NSObject, CLLocationManagerDelegate {
 
   func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
     if region.identifier.hasPrefix(TravelMonitor.airportPrefix) {
-      notifyAirport(String(region.identifier.dropFirst(TravelMonitor.airportPrefix.count)))
+      let id = String(region.identifier.dropFirst(TravelMonitor.airportPrefix.count))
+      if let p = places.first(where: { $0.id == id }) { ask(p) }
       return
     }
     guard region.identifier == TravelMonitor.near else { return }

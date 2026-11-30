@@ -164,3 +164,45 @@ Airport? airportAt(List<Airport> airports, double lat, double lng) {
   }
   return null;
 }
+
+/// Intercity bus/microbus stations and ports (OpenStreetMap, ODbL; tools/stations_build.py):
+/// [osm id, lat, lng, radius km, kind 'b' station | 'p' port].
+const stationsAsset = 'assets/content/stations.v1.json';
+
+enum TravelPlaceKind { airport, station, port }
+
+/// A place where «هل أنت مسافر؟» is asked (owner 2026-11-30): airport, travel station or port.
+class TravelPlace {
+  const TravelPlace(this.id, this.lat, this.lng, this.radiusKm, this.kind);
+  final String id;
+  final double lat;
+  final double lng;
+  final double radiusKm;
+  final TravelPlaceKind kind;
+
+  static List<TravelPlace> parseStations(String raw) => [
+    for (final a in (jsonDecode(raw) as Map<String, dynamic>)['stations'] as List)
+      TravelPlace(
+        'osm:${a[0]}',
+        (a[1] as num).toDouble(),
+        (a[2] as num).toDouble(),
+        (a[3] as num).toDouble(),
+        a[4] == 'p' ? TravelPlaceKind.port : TravelPlaceKind.station,
+      ),
+  ];
+
+  static List<TravelPlace> fromAirports(List<Airport> airports) => [
+    for (final a in airports) TravelPlace(a.iata, a.lat, a.lng, a.radiusKm, TravelPlaceKind.airport),
+  ];
+}
+
+/// The travel place at [lat], [lng], or null. A station or port needs a precise position ([precise]):
+/// it is a few hundred metres across. The same rule runs on the phone (TravelAlert.kt, TravelMonitor).
+TravelPlace? placeAt(List<TravelPlace> places, double lat, double lng, {bool precise = true}) {
+  for (final a in places) {
+    if ((a.lat - lat).abs() > 0.2 || (a.lng - lng).abs() > 0.3) continue;
+    if (a.kind != TravelPlaceKind.airport && !precise) continue;
+    if (distanceKm(a.lat, a.lng, lat, lng) <= a.radiusKm) return a;
+  }
+  return null;
+}

@@ -700,7 +700,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adhkarTapToCount => 'اضغط على البطاقة للعدّ';
 
   @override
-  String get airportNoticeTitle => 'يبدو أنك في المطار: دعاء السفر';
+  String get airportNoticeTitle => 'هل أنت مسافر؟';
 
   @override
   String get alertAdhkarEveningBody => 'حان وقت أذكار المساء';
@@ -5127,10 +5127,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get travelNoticeTitle => 'أنت الآن مسافر';
 
   @override
-  String get travelCarAirport => 'دعاء السفر في المطار';
+  String get travelAskAirport => 'المطار';
 
   @override
-  String get travelCarAirportHint => 'لما تكون في مطار يظهر لك إشعار فيه نص دعاء السفر، مرة واحدة لكل مطار في اليوم.';
+  String travelAskBody(String place) {
+    return 'يبدو أنك في $place. هل أنت مسافر؟ اضغط «نعم» ليشتغل دعاء السفر.';
+  }
+
+  @override
+  String get travelAskDuaTitle => 'دعاء السفر';
+
+  @override
+  String get travelAskNo => 'لا';
+
+  @override
+  String get travelAskPort => 'الميناء';
+
+  @override
+  String get travelAskPrecise => 'لكي يعرف التطبيق أنك في موقف أو ميناء، اسمح بالموقع «الدقيق».';
+
+  @override
+  String get travelAskStation => 'موقف سفر';
+
+  @override
+  String get travelAskYes => 'نعم';
+
+  @override
+  String get travelCarAirport => '«هل أنت مسافر؟» في المطار والموقف والميناء';
+
+  @override
+  String get travelCarAirportHint =>
+      'لما تكون في مطار أو موقف سفر (أتوبيسات أو ميكروباصات بين المحافظات) أو ميناء، يظهر لك تنبيه «هل أنت مسافر؟». لو ضغطت «نعم» يشتغل دعاء السفر ويظهر نصه، ولو «لا» لا يحدث شيء. مرة واحدة لكل مكان في اليوم.';
 
   @override
   String get travelCarAlways => 'لكي يصل التنبيه والتطبيق مغلق، اسمح بالموقع «طوال الوقت».';
@@ -5239,7 +5266,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get travelCarTravelHeader => 'في السفر';
 
   @override
-  String get travelDuasSettingsSub => 'دعاء الركوب في العربية، ودعاء السفر في المطار، وتنبيه رخص المسافر';
+  String get travelDuasSettingsSub =>
+      'دعاء الركوب في العربية، ودعاء السفر في المطار والموقف والميناء، وتنبيه رخص المسافر';
 
   @override
   String get travelerDuas => 'أدعية السفر';

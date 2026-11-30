@@ -703,7 +703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhkarTapToCount => 'Tap a card to count it';
 
   @override
-  String get airportNoticeTitle => 'You seem to be at the airport: the travel dua';
+  String get airportNoticeTitle => 'Are you travelling?';
 
   @override
   String get alertAdhkarEveningBody => 'Time for the evening adhkar';
@@ -5156,11 +5156,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get travelNoticeTitle => 'You are travelling now';
 
   @override
-  String get travelCarAirport => 'Travel dua at the airport';
+  String get travelAskAirport => 'the airport';
+
+  @override
+  String travelAskBody(String place) {
+    return 'You seem to be at $place. Are you travelling? Tap Yes to play the travel dua.';
+  }
+
+  @override
+  String get travelAskDuaTitle => 'The travel dua';
+
+  @override
+  String get travelAskNo => 'No';
+
+  @override
+  String get travelAskPort => 'the port';
+
+  @override
+  String get travelAskPrecise => 'To know you are at a station or port, allow «precise» location.';
+
+  @override
+  String get travelAskStation => 'a travel station';
+
+  @override
+  String get travelAskYes => 'Yes';
+
+  @override
+  String get travelCarAirport => '«Are you travelling?» at airports, stations and ports';
 
   @override
   String get travelCarAirportHint =>
-      'When you are at an airport, a notification shows the travel dua, once per airport a day.';
+      'At an airport, an intercity bus or microbus station, or a port, a notice asks «Are you travelling?». Yes plays the travel dua and shows its text; No does nothing. Once per place a day.';
 
   @override
   String get travelCarAlways => 'For the notice to arrive while the app is closed, allow location «All the time».';
@@ -5271,7 +5297,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get travelDuasSettingsSub =>
-      'The riding dua in the car, the travel dua at the airport, and the traveller\'s notice';
+      'The riding dua in the car, the travel dua at airports, stations and ports, and the traveller\'s notice';
 
   @override
   String get travelerDuas => 'Travel duas';

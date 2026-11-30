@@ -25,6 +25,18 @@ mkdirSync(join(pub, "fonts"), { recursive: true });
 // Muezzin collection (built by tools/adhan_catalog.py; the mobile asset is the one source).
 writeJson(join(pub, "data/adhan-catalog.json"), readJson("apps/mobile/assets/content/adhan_catalog.json"));
 
+// «هل أنت مسافر؟» (owner 2026-11-30): the app's airports (OurAirports) and stations/ports (OpenStreetMap,
+// tools/stations_build.py) in one list, fetched by the site only when the user turned it on.
+{
+  const airports = readJson("apps/mobile/assets/content/airports.v1.json").airports;
+  const stations = readJson("apps/mobile/assets/content/stations.v1.json");
+  writeJson(join(pub, "data/travel-places.v1.json"), {
+    version: 1,
+    source: `Airports: OurAirports (public domain). Stations and ports: ${stations.source}`,
+    places: [...airports.map((a) => [a[0], a[1], a[2], a[3], "a"]), ...stations.stations],
+  });
+}
+
 const copies = {
   "packages/shared-schemas/cities.json": "cities.json",
   "packages/shared-schemas/prayer/methods.json": "methods.json",

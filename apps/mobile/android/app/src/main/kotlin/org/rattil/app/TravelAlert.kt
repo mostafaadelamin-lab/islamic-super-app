@@ -53,6 +53,16 @@ object TravelAlert {
         val airportTitle: String = "",
         val airportBody: String = "",
         val airportAsset: String = "assets/content/airports.v1.json",
+        /** «هل أنت مسافر؟» (owner 2026-11-30): bus/microbus stations and ports too, then Yes / No. */
+        val stationsAsset: String = "assets/content/stations.v1.json",
+        val askBody: String = "",
+        val placeAirport: String = "",
+        val placeStation: String = "",
+        val placePort: String = "",
+        val yes: String = "",
+        val no: String = "",
+        val travelAsset: String = "assets/audio/travel/207.mp3",
+        val travelTitle: String = "",
     )
 
     fun save(ctx: Context, c: Config) {
@@ -70,6 +80,15 @@ object TravelAlert {
             .putString("airportTitle", c.airportTitle)
             .putString("airportBody", c.airportBody)
             .putString("airportAsset", c.airportAsset)
+            .putString("stationsAsset", c.stationsAsset)
+            .putString("askBody", c.askBody)
+            .putString("placeAirport", c.placeAirport)
+            .putString("placeStation", c.placeStation)
+            .putString("placePort", c.placePort)
+            .putString("yes", c.yes)
+            .putString("no", c.no)
+            .putString("travelAsset", c.travelAsset)
+            .putString("travelTitle", c.travelTitle)
             .apply()
     }
 
@@ -89,11 +108,23 @@ object TravelAlert {
             airportTitle = p.getString("airportTitle", "") ?: "",
             airportBody = p.getString("airportBody", "") ?: "",
             airportAsset = p.getString("airportAsset", null) ?: "assets/content/airports.v1.json",
+            stationsAsset = p.getString("stationsAsset", null) ?: "assets/content/stations.v1.json",
+            askBody = p.getString("askBody", "") ?: "",
+            placeAirport = p.getString("placeAirport", "") ?: "",
+            placeStation = p.getString("placeStation", "") ?: "",
+            placePort = p.getString("placePort", "") ?: "",
+            yes = p.getString("yes", "") ?: "",
+            no = p.getString("no", "") ?: "",
+            travelAsset = p.getString("travelAsset", null) ?: "assets/audio/travel/207.mp3",
+            travelTitle = p.getString("travelTitle", "") ?: "",
         )
     }
 
     private fun hasLocation(ctx: Context) =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    private fun hasPrecise(ctx: Context) =
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     private fun updatesIntent(ctx: Context): PendingIntent {
         val i = Intent(ctx, TravelLocationReceiver::class.java).setAction(ACTION_LOCATION)
@@ -113,7 +144,14 @@ object TravelAlert {
         }
         if (!(c.enabled || c.airport) || !hasLocation(ctx)) return
         // At an airport the phone must notice a shorter move (home → airport is often under 30 km).
-        val req = if (c.airport) {
+        // A bus station is a few hundred metres across: with «precise» allowed, Wi-Fi/cell positions (no GPS)
+        // every 5 minutes after a 200 m move; with «approximate» only, airports are still found.
+        val req = if (c.airport && hasPrecise(ctx)) {
+            LocationRequest.Builder(Priority.PRIORITY_BALANCED_POWER_ACCURACY, 5 * 60_000L)
+                .setMinUpdateIntervalMillis(3 * 60_000L)
+                .setMinUpdateDistanceMeters(200f)
+                .build()
+        } else if (c.airport) {
             LocationRequest.Builder(Priority.PRIORITY_LOW_POWER, 10 * 60_000L)
                 .setMinUpdateIntervalMillis(5 * 60_000L)
                 .setMinUpdateDistanceMeters(1_000f)
@@ -134,7 +172,7 @@ object TravelAlert {
     /** One position: notice once per trip (see the rule above), and the travel dua at an airport. */
     fun onPosition(ctx: Context, lat: Double, lng: Double, accuracyM: Float = 0f) {
         val c = load(ctx)
-        if (c.airport && accuracyM <= MAX_AIRPORT_ACCURACY_M) checkAirport(ctx, c, lat, lng)
+        if (c.airport) checkPlace(ctx, c, lat, lng, accuracyM)
         if (!c.enabled) return
         val out = FloatArray(1)
         Location.distanceBetween(c.lat, c.lng, lat, lng, out)
@@ -149,52 +187,116 @@ object TravelAlert {
         }
     }
 
-    private var airports: List<DoubleArray>? = null
-    private var airportCodes: List<String>? = null
+    /** A travel place: airport ('a'), bus / microbus station ('b'), port ('p'). */
+    class Place(val id: String, val lat: Double, val lng: Double, val km: Double, val kind: Char)
 
-    /** airports.v1.json (OurAirports): [iata, lat, lng, radius km]. */
-    private fun loadAirports(ctx: Context, asset: String) {
-        if (airports != null) return
-        try {
-            val raw = ctx.assets.open(CarDua.flutterAsset(asset)).bufferedReader().use { it.readText() }
-            val list = JSONObject(raw).getJSONArray("airports")
-            val pts = ArrayList<DoubleArray>(list.length())
-            val codes = ArrayList<String>(list.length())
-            for (i in 0 until list.length()) {
-                val a = list.getJSONArray(i)
-                codes.add(a.getString(0))
-                pts.add(doubleArrayOf(a.getDouble(1), a.getDouble(2), a.getDouble(3)))
+    private var places: List<Place>? = null
+
+    /** airports.v1.json (OurAirports) and stations.v1.json (OpenStreetMap): [id, lat, lng, radius km, kind?]. */
+    private fun loadPlaces(ctx: Context, c: Config): List<Place> {
+        places?.let { return it }
+        val list = ArrayList<Place>(8000)
+        for ((asset, key) in listOf(c.airportAsset to "airports", c.stationsAsset to "stations")) {
+            try {
+                val raw = ctx.assets.open(CarDua.flutterAsset(asset)).bufferedReader().use { it.readText() }
+                val arr = JSONObject(raw).getJSONArray(key)
+                for (i in 0 until arr.length()) {
+                    val a = arr.getJSONArray(i)
+                    val kind = if (a.length() > 4) a.getString(4).firstOrNull() ?: 'a' else 'a'
+                    list.add(Place(a.getString(0), a.getDouble(1), a.getDouble(2), a.getDouble(3), kind))
+                }
+            } catch (_: Exception) {
+                // a missing list: the others still work
             }
-            airports = pts
-            airportCodes = codes
-        } catch (_: Exception) {
-            airports = emptyList()
-            airportCodes = emptyList()
         }
+        places = list
+        return list
     }
 
-    /** The airport at [lat], [lng] (same rule as lib/domain/travel.dart airportAt), or null. */
-    fun airportAt(ctx: Context, asset: String, lat: Double, lng: Double): String? {
-        loadAirports(ctx, asset)
-        val pts = airports ?: return null
+    /** The travel place at [lat], [lng] (same rule as lib/domain/travel.dart placeAt), or null. */
+    fun placeAt(ctx: Context, c: Config, lat: Double, lng: Double, accuracyM: Float): Place? {
         val out = FloatArray(1)
-        for (i in pts.indices) {
-            val a = pts[i]
-            if (Math.abs(a[0] - lat) > 0.2 || Math.abs(a[1] - lng) > 0.3) continue
-            Location.distanceBetween(a[0], a[1], lat, lng, out)
-            if (out[0] / 1000.0 <= a[2]) return airportCodes!![i]
+        for (a in loadPlaces(ctx, c)) {
+            if (Math.abs(a.lat - lat) > 0.2 || Math.abs(a.lng - lng) > 0.3) continue
+            // An approximate position can only tell an airport; a station needs a position within ~300 m.
+            if (a.kind != 'a' && (accuracyM > MAX_STATION_ACCURACY_M || !hasPrecise(ctx))) continue
+            Location.distanceBetween(a.lat, a.lng, lat, lng, out)
+            if (out[0] / 1000.0 <= a.km) return a
         }
         return null
     }
 
-    /** Once per airport a day: the travel dua as a notification. */
-    private fun checkAirport(ctx: Context, c: Config, lat: Double, lng: Double) {
-        val code = airportAt(ctx, c.airportAsset, lat, lng) ?: return
+    /** At a travel place: «هل أنت مسافر؟» once per place a day, and not again for a while after «لا». */
+    private fun checkPlace(ctx: Context, c: Config, lat: Double, lng: Double, accuracyM: Float) {
+        if (accuracyM > MAX_AIRPORT_ACCURACY_M) return
+        val place = placeAt(ctx, c, lat, lng, accuracyM) ?: return
         val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
-        if (p.getString("airportLast", null) == code && now - p.getLong("airportAt", 0L) < AIRPORT_GAP_MS) return
-        p.edit().putString("airportLast", code).putLong("airportAt", now).apply()
-        post(ctx, c, AIRPORT_NOTIFICATION_ID, c.airportTitle, c.airportBody, "dua:travel")
+        if (now < p.getLong("quietUntil", 0L)) return
+        if (p.getString("airportLast", null) == place.id && now - p.getLong("airportAt", 0L) < PLACE_GAP_MS) return
+        p.edit().putString("airportLast", place.id).putLong("airportAt", now).apply()
+        ask(ctx, c, place)
+    }
+
+    /** «هل أنت مسافر؟» with «نعم» (the travel dua plays, its text shows) and «لا». */
+    private fun ask(ctx: Context, c: Config, place: Place) {
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        ensureChannel(ctx, c)
+        val where = when (place.kind) {
+            'b' -> c.placeStation
+            'p' -> c.placePort
+            else -> c.placeAirport
+        }
+        val body = c.askBody.replace("{place}", where)
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        val yes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            PendingIntent.getForegroundService(ctx, ASK_NOTIFICATION_ID, travelDuaIntent(ctx, c), flags)
+        } else {
+            PendingIntent.getService(ctx, ASK_NOTIFICATION_ID, travelDuaIntent(ctx, c), flags)
+        }
+        val no = PendingIntent.getBroadcast(
+            ctx, ASK_NOTIFICATION_ID + 1,
+            Intent(ctx, TravelLocationReceiver::class.java).setAction(ACTION_NO),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val n = NotificationCompat.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_rattil)
+            .setContentTitle(c.airportTitle)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentIntent(yes)
+            .addAction(0, c.yes, yes)
+            .addAction(0, c.no, no)
+            .setAutoCancel(true)
+            .build()
+        try {
+            nm.notify(ASK_NOTIFICATION_ID, n)
+        } catch (_: SecurityException) {
+            // Notifications not allowed.
+        }
+    }
+
+    /** CarDuaService playing the travel dua, its notification showing the dua's text and «إيقاف». */
+    fun travelDuaIntent(ctx: Context, c: Config): Intent = Intent(ctx, CarDuaService::class.java)
+        .setAction(CarDuaService.ACTION_PLAY)
+        .putExtra(CarDuaService.EXTRA_ASSET, c.travelAsset)
+        .putExtra(CarDuaService.EXTRA_TITLE, c.travelTitle)
+        .putExtra(CarDuaService.EXTRA_TEXT, c.airportBody)
+        .putExtra(CarDuaService.EXTRA_ROUTE, "dua:travel")
+        .putExtra(CarDuaService.EXTRA_CANCEL, ASK_NOTIFICATION_ID)
+
+    /** «لا»: not asked again for a few hours. */
+    fun onNo(ctx: Context) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putLong("quietUntil", System.currentTimeMillis() + QUIET_AFTER_NO_MS).apply()
+        ctx.getSystemService(NotificationManager::class.java).cancel(ASK_NOTIFICATION_ID)
+    }
+
+    private fun ensureChannel(ctx: Context, c: Config) {
+        val nm = ctx.getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CHANNEL) == null) {
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, c.channel, NotificationManager.IMPORTANCE_DEFAULT))
+        }
     }
 
     /** A new home: the trip starts over. */
@@ -233,9 +335,12 @@ object TravelAlert {
         }
     }
 
-    const val AIRPORT_NOTIFICATION_ID = 7_200_002
-    private const val AIRPORT_GAP_MS = 12 * 60 * 60 * 1000L
+    const val ASK_NOTIFICATION_ID = 7_200_002
+    private const val PLACE_GAP_MS = 24 * 60 * 60 * 1000L
+    private const val QUIET_AFTER_NO_MS = 6 * 60 * 60 * 1000L
     private const val MAX_AIRPORT_ACCURACY_M = 3_000f
+    private const val MAX_STATION_ACCURACY_M = 300f
+    const val ACTION_NO = "org.rattil.app.TRAVEL_NO"
     const val ACTION_LOCATION = "org.rattil.app.TRAVEL_LOCATION"
     private const val CHANNEL = "travel_notice"
 }
@@ -248,6 +353,7 @@ class TravelLocationReceiver : BroadcastReceiver() {
                 val loc = LocationResult.extractResult(intent)?.lastLocation ?: return
                 TravelAlert.onPosition(context, loc.latitude, loc.longitude, if (loc.hasAccuracy()) loc.accuracy else 0f)
             }
+            TravelAlert.ACTION_NO -> TravelAlert.onNo(context)
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> TravelAlert.apply(context)
         }
     }

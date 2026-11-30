@@ -67,9 +67,15 @@ export interface TravelPrefs {
   on: boolean;
   home: TravelHome | null;
   notified: boolean;
+  /** «هل أنت مسافر؟» at airports, travel stations and ports (owner 2026-11-30), off until turned on. */
+  ask: boolean;
+  /** The last place asked about and when (ms), and no asking until [quietUntil] after «لا». */
+  askedId: string;
+  askedAt: number;
+  quietUntil: number;
 }
 
-const DEFAULT: TravelPrefs = { on: false, home: null, notified: false };
+const DEFAULT: TravelPrefs = { on: false, home: null, notified: false, ask: false, askedId: "", askedAt: 0, quietUntil: 0 };
 
 function sanitize(raw: unknown): TravelPrefs {
   if (!raw || typeof raw !== "object") return DEFAULT;
@@ -88,8 +94,70 @@ function sanitize(raw: unknown): TravelPrefs {
           nameEn: typeof h.nameEn === "string" ? h.nameEn : "",
         }
       : null;
-  return { on: o.on === true, home, notified: o.notified === true };
+  const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+  return {
+    on: o.on === true,
+    home,
+    notified: o.notified === true,
+    ask: o.ask === true,
+    askedId: typeof o.askedId === "string" ? o.askedId : "",
+    askedAt: num(o.askedAt),
+    quietUntil: num(o.quietUntil),
+  };
 }
 
 /** Per browser (a convenience): on/off, home, and whether this trip was already shown. Nothing is sent. */
 export const travelStore = createStore<TravelPrefs>("rattil.travel", DEFAULT, sanitize);
+
+// «هل أنت مسافر؟» (owner 2026-11-30): airports (OurAirports, public domain) and intercity bus/microbus stations and
+// ports (OpenStreetMap, ODbL), the same lists as the app (tools/stations_build.py writes this file too).
+export const PLACES_URL = "/data/travel-places.v1.json";
+
+/** "a" airport, "b" bus/microbus station, "p" port. */
+export type PlaceKind = "a" | "b" | "p";
+
+export interface TravelPlace {
+  id: string;
+  lat: number;
+  lng: number;
+  km: number;
+  kind: PlaceKind;
+}
+
+export function parsePlaces(raw: unknown): TravelPlace[] {
+  const list = (raw as { places?: unknown[] } | null)?.places;
+  if (!Array.isArray(list)) return [];
+  const out: TravelPlace[] = [];
+  for (const r of list) {
+    if (!Array.isArray(r) || r.length < 5) continue;
+    const [id, lat, lng, km, kind] = r as [unknown, unknown, unknown, unknown, unknown];
+    if (typeof id !== "string" || typeof lat !== "number" || typeof lng !== "number" || typeof km !== "number") continue;
+    if (kind !== "a" && kind !== "b" && kind !== "p") continue;
+    out.push({ id, lat, lng, km, kind });
+  }
+  return out;
+}
+
+/** A station or port is a few hundred metres across: it needs a position within this many metres. */
+export const STATION_ACCURACY_M = 300;
+export const AIRPORT_ACCURACY_M = 3000;
+/** Once per place a day, and not again for a few hours after «لا» (same as the app). */
+export const PLACE_GAP_MS = 24 * 60 * 60_000;
+export const QUIET_AFTER_NO_MS = 6 * 60 * 60_000;
+
+/** The travel place at a position, or null (same rule as the app's placeAt). */
+export function placeAt(places: TravelPlace[], lat: number, lng: number, accuracyM: number): TravelPlace | null {
+  if (accuracyM > AIRPORT_ACCURACY_M) return null;
+  for (const a of places) {
+    if (Math.abs(a.lat - lat) > 0.2 || Math.abs(a.lng - lng) > 0.3) continue;
+    if (a.kind !== "a" && accuracyM > STATION_ACCURACY_M) continue;
+    if (distanceKm(a.lat, a.lng, lat, lng) <= a.km) return a;
+  }
+  return null;
+}
+
+/** May «هل أنت مسافر؟» be asked about [id] now? */
+export function askDue(p: TravelPrefs, id: string, now: number): boolean {
+  if (!p.ask || now < p.quietUntil) return false;
+  return !(p.askedId === id && now - p.askedAt < PLACE_GAP_MS);
+}

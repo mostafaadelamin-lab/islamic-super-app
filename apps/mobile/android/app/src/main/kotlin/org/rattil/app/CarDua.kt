@@ -195,8 +195,18 @@ class CarDuaService : Service() {
             return START_NOT_STICKY
         }
         val c = CarDua.load(this)
+        // ACTION_PLAY: another dua (the travel dua after «نعم» on «هل أنت مسافر؟») with its own title and text.
+        val custom = intent?.action == ACTION_PLAY
+        val asset = (if (custom) intent?.getStringExtra(EXTRA_ASSET) else null) ?: c.asset
+        val title = (if (custom) intent?.getStringExtra(EXTRA_TITLE) else null) ?: c.title
+        val text = (if (custom) intent?.getStringExtra(EXTRA_TEXT) else null) ?: c.body
+        val route = (if (custom) intent?.getStringExtra(EXTRA_ROUTE) else null) ?: "dua:ride"
+        if (custom) {
+            val cancel = intent?.getIntExtra(EXTRA_CANCEL, 0) ?: 0
+            if (cancel != 0) getSystemService(NotificationManager::class.java).cancel(cancel)
+        }
         CarDua.ensureChannel(this)
-        val n = notification(c)
+        val n = notification(title, text, route, c.stop)
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(CarDua.NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
@@ -204,12 +214,14 @@ class CarDuaService : Service() {
                 startForeground(CarDua.NOTIFICATION_ID, n)
             }
         } catch (_: Exception) {
-            CarDua.postTapToPlay(this, c)
+            if (!custom) CarDua.postTapToPlay(this, c)
             stopSelf()
             return START_NOT_STICKY
         }
+        handler.removeCallbacksAndMessages(null)
+        releasePlayer()
         try {
-            play(c)
+            play(asset)
         } catch (_: Exception) {
             stopSelf()
             return START_NOT_STICKY
@@ -218,7 +230,7 @@ class CarDuaService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun play(c: CarDua.Config) {
+    private fun play(asset: String) {
         val audio = getSystemService(AudioManager::class.java)
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -234,7 +246,7 @@ class CarDuaService : Service() {
             focus = req
             audio.requestAudioFocus(req)
         }
-        val fd = CarDua.openAsset(this, c.asset)
+        val fd = CarDua.openAsset(this, asset)
         player = MediaPlayer().apply {
             setAudioAttributes(attrs)
             setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
@@ -247,29 +259,37 @@ class CarDuaService : Service() {
         }
     }
 
-    private fun notification(c: CarDua.Config): Notification {
+    private fun notification(title: String, text: String, route: String, stopLabel: String): Notification {
         val stop = PendingIntent.getService(
             this, 0, Intent(this, CarDuaService::class.java).setAction(ACTION_STOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         return NotificationCompat.Builder(this, CarDua.CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_rattil)
-            .setContentTitle(c.title)
-            .setContentText(c.body)
-            .setContentIntent(CarDua.openAppIntent(this, CarDua.NOTIFICATION_ID, "dua:ride"))
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setContentIntent(CarDua.openAppIntent(this, CarDua.NOTIFICATION_ID, route))
             .setDeleteIntent(stop)
-            .addAction(0, c.stop, stop)
+            // The Stop button «إيقاف», on the notification and the lock screen.
+            .addAction(android.R.drawable.ic_media_pause, stopLabel, stop)
             .setOngoing(true)
             .build()
     }
 
-    override fun onDestroy() {
-        handler.removeCallbacksAndMessages(null)
+    private fun releasePlayer() {
         player?.run {
             try { stop() } catch (_: IllegalStateException) {}
             release()
         }
         player = null
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
+        releasePlayer()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             focus?.let { getSystemService(AudioManager::class.java).abandonAudioFocusRequest(it) }
         }
@@ -278,6 +298,12 @@ class CarDuaService : Service() {
 
     companion object {
         const val ACTION_STOP = "org.rattil.app.CAR_DUA_STOP"
+        const val ACTION_PLAY = "org.rattil.app.CAR_DUA_PLAY"
+        const val EXTRA_ASSET = "asset"
+        const val EXTRA_TITLE = "title"
+        const val EXTRA_TEXT = "text"
+        const val EXTRA_ROUTE = "route"
+        const val EXTRA_CANCEL = "cancel"
         private const val MAX_PLAY_MS = 3 * 60 * 1000L
     }
 }

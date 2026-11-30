@@ -40,6 +40,30 @@ const STRINGS = {
   },
   bannerOpen: { ar: "اقرأ الرخص", en: "Read the concessions" },
   close: { ar: "إغلاق", en: "Close" },
+  // «هل أنت مسافر؟» (owner 2026-11-30)
+  askTitle: { ar: "«هل أنت مسافر؟» في المطار والموقف والميناء", en: "«Are you travelling?» at airports, stations and ports" },
+  askBody: {
+    ar: "إذا فتحت الموقع وأنت في مطار أو موقف سفر (أتوبيسات أو ميكروباصات بين المحافظات) أو ميناء، يسألك «هل أنت مسافر؟». «نعم» يشغّل دعاء السفر ويعرض نصه، و«لا» لا يحدث شيء.",
+    en: "If you open the site at an airport, an intercity bus or microbus station, or a port, it asks «Are you travelling?». Yes plays the travel dua and shows its text; No does nothing.",
+  },
+  askOn: { ar: "تفعيل", en: "Turn on" },
+  askOff: { ar: "إيقاف", en: "Turn off" },
+  askHint: {
+    ar: "يحتاج الموقع الدقيق للمواقف والموانئ · يُحسب على جهازك فقط",
+    en: "Stations and ports need the precise location · worked out on your device only",
+  },
+  askQ: { ar: "هل أنت مسافر؟", en: "Are you travelling?" },
+  askHere: {
+    ar: "يبدو أنك في {place}. «نعم» يشغّل دعاء السفر.",
+    en: "You seem to be at {place}. Yes plays the travel dua.",
+  },
+  placeA: { ar: "المطار", en: "the airport" },
+  placeB: { ar: "موقف سفر", en: "a travel station" },
+  placeP: { ar: "الميناء", en: "the port" },
+  yes: { ar: "نعم", en: "Yes" },
+  no: { ar: "لا", en: "No" },
+  stop: { ar: "إيقاف", en: "Stop" },
+  travelDua: { ar: "دعاء السفر", en: "The travel dua" },
   // «رخص المسافر» page
   title: { ar: "رخص المسافر", en: "The traveller's concessions" },
   intro: {
@@ -88,6 +112,8 @@ export const TRAVEL_CSS = `
 .tv-banner p { margin: 2px 0 0; opacity: 0.92; }
 .tv-banner .btn { background: #fff; color: var(--color-primary); }
 .tv-banner .tv-x { background: transparent; border: 0; color: #fff; cursor: pointer; padding: 4px; }
+.tv-banner .tv-ask-dua { font-family: var(--font-quran, inherit); font-size: 1.05rem; line-height: 2; opacity: 1; }
+.tv-banner .tv-ask-btns { display: flex; gap: 8px; }
 .tv-hadith { font-size: 1.15rem; line-height: 2; }
 .tv-hero { display: flex; gap: var(--space-md); align-items: center; }
 @media (max-width: 640px) {
