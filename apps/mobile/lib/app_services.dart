@@ -213,6 +213,7 @@ class AppServices {
       root: storageRoot ?? getApplicationSupportDirectory,
     );
     PrintedMushaf.instance.configure(client: httpClient, root: storageRoot ?? getApplicationSupportDirectory);
+    PrintedMushaf.tajweed.configure(client: httpClient, root: storageRoot ?? getApplicationSupportDirectory);
     TafsirBooks.instance.configure(
       client: httpClient,
       root: storageRoot ?? getApplicationSupportDirectory,
@@ -265,7 +266,11 @@ class AppServices {
     AdhkarSession adhkarNow() {
       final inputs = PrayerInputs.resolve(content, settings);
       final now = c().toUtc();
-      final today = inputs.day(PrayerSchedule(content.calculator), PrayerSchedule.localDate(inputs.location, now), settings.adjustments);
+      final today = inputs.day(
+        PrayerSchedule(content.calculator),
+        PrayerSchedule.localDate(inputs.location, now),
+        settings.adjustments,
+      );
       if (today == null) return c().hour >= 4 && c().hour < 15 ? AdhkarSession.morning : AdhkarSession.evening;
       return sessionAt(now, fajr: today.day.utc['fajr']!, asr: today.day.utc['asr']!);
     }

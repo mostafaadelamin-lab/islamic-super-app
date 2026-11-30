@@ -1255,6 +1255,12 @@ input[type="radio"] {
 .mushaf-page.printed .m-text {
   font-family: var(--printed-font), var(--font-quran);
 }
+/* «المصحف المجوّد» (owner 2026-11-30): the tajweed fonts carry their own colours (black letters + rule colours), drawn
+   as published, so their page always stays on light paper, also in the dark themes. */
+.mushaf-frame:has(.mushaf-page.tajweed) {
+  --color-paper: #fbf6ea;
+  --color-paper-ink: #141414;
+}
 .mushaf-page.centred .m-line {
   text-align: center;
   text-align-last: center;

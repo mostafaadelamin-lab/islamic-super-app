@@ -379,11 +379,7 @@ class PageReaderScreenState extends State<PageReaderScreen> {
                 PopupMenuItem(value: 1, child: Text('A−  ${l.readerFontSmaller}')),
                 PopupMenuItem(value: 2, child: Text(l.surahInfoTitle)),
                 PopupMenuItem(value: 4, key: const Key('menuTafsirBeside'), child: Text(l.readerTafsirBeside)),
-                PopupMenuItem(
-                  value: 5,
-                  key: const Key('menuPrinted'),
-                  child: Text(l.readerFontSwitchShort),
-                ),
+                PopupMenuItem(value: 5, key: const Key('menuPrinted'), child: Text(l.readerFontSwitchShort)),
                 PopupMenuItem(value: 3, child: Text(l.readerHelp)),
               ],
             )
@@ -489,7 +485,11 @@ class PageReaderScreenState extends State<PageReaderScreen> {
                         child: SingleChildScrollView(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [zoomRow, if (_tab == ReaderTab.mushaf) const PrintedDownloadBar(), _controlsStrip(context, wide: false)],
+                            children: [
+                              zoomRow,
+                              if (_tab == ReaderTab.mushaf) const PrintedDownloadBar(),
+                              _controlsStrip(context, wide: false),
+                            ],
                           ),
                         ),
                       ),
@@ -1544,7 +1544,9 @@ class ReaderMiniTool extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final enabled = onPressed != null;
     final bg = selected ? scheme.primary : scheme.surfaceContainerHigh;
-    final fg = selected ? scheme.onPrimary : (enabled ? scheme.primary : scheme.onSurfaceVariant.withValues(alpha: 0.5));
+    final fg = selected
+        ? scheme.onPrimary
+        : (enabled ? scheme.primary : scheme.onSurfaceVariant.withValues(alpha: 0.5));
     return Tooltip(
       message: tooltip,
       child: Semantics(
@@ -1595,10 +1597,15 @@ class ReaderMiniTool extends StatelessWidget {
 /// download the whole Mushaf's Madina font once. Pages already saved are never downloaded again; no file size shown.
 Future<void> showMushafFontMenu(BuildContext context, {required int surah, required List<int> surahPages}) {
   final settings = context.services.settings;
-  final pm = PrintedMushaf.instance;
+  // Owner 2026-11-30: «المصحف المجوّد» is a fourth choice; while it is the font in use, the surah / whole-Mushaf
+  // downloads save the tajweed font.
+  final tajweedOn = settings.mushafPrinted && settings.mushafTajweed && PrintedMushaf.tajweedEnabled;
+  final pm = PrintedMushaf.of(tajweed: tajweedOn);
+  final tj = PrintedMushaf.tajweed;
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     builder: (context) {
       final l = context.l10n;
       final name = context.services.content.quran.surah(surah).nameAr;
@@ -1610,11 +1617,16 @@ Future<void> showMushafFontMenu(BuildContext context, {required int surah, requi
 
       return SafeArea(
         child: FutureBuilder<List<bool>>(
-          future: Future.wait([pm.allSavedIn(surahPages), pm.savedCount(refresh: true).then((n) => n == PrintedMushaf.pages)]),
+          future: Future.wait([
+            pm.allSavedIn(surahPages),
+            pm.savedCount(refresh: true).then((n) => n == PrintedMushaf.pages),
+            tj.savedCount(refresh: true).then((n) => n == PrintedMushaf.pages),
+          ]),
           builder: (context, snap) {
             final surahSaved = snap.data?[0] ?? false;
             final allSaved = snap.data?[1] ?? false;
-            final busy = pm.bulkDone != null;
+            final tajweedSaved = snap.data?[2] ?? false;
+            final busy = PrintedMushaf.instance.bulkDone != null || tj.bulkDone != null;
             final on = settings.mushafPrinted;
             return Column(
               key: const Key('mushafFontMenu'),
@@ -1629,9 +1641,18 @@ Future<void> showMushafFontMenu(BuildContext context, {required int surah, requi
                   key: const Key('fontOptSwitch'),
                   leading: const RIcon(RIcons.pages),
                   title: Text(l.readerFontOptSwitch(on ? l.readerFontUthmani : l.readerFontMadina)),
-                  subtitle: Text(l.readerFontNow(on ? l.readerFontMadina : l.readerFontUthmani)),
+                  subtitle: Text(
+                    l.readerFontNow(
+                      tajweedOn
+                          ? l.readerFontTajweed
+                          : on
+                          ? l.readerFontMadina
+                          : l.readerFontUthmani,
+                    ),
+                  ),
                   onTap: () {
                     Navigator.of(context).pop();
+                    unawaited(settings.setMushafTajweed(false));
                     unawaited(settings.setMushafPrinted(!on));
                   },
                 ),
@@ -1648,9 +1669,36 @@ Future<void> showMushafFontMenu(BuildContext context, {required int surah, requi
                   enabled: !busy && !allSaved,
                   leading: RIcon(allSaved ? RIcons.checkCircle : RIcons.download),
                   title: Text(l.readerFontOptAll),
-                  subtitle: Text(allSaved ? l.readerFontSaved : l.readerFontOptHint),
+                  subtitle: Text(
+                    allSaved
+                        ? l.readerFontSaved
+                        : tajweedOn
+                        ? l.readerFontOptTajweedHint
+                        : l.readerFontOptHint,
+                  ),
                   onTap: () => download([for (var p = 1; p <= PrintedMushaf.pages; p++) p]),
                 ),
+                if (PrintedMushaf.tajweedEnabled) const Divider(height: 1),
+                if (PrintedMushaf.tajweedEnabled)
+                  ListTile(
+                    key: const Key('fontOptTajweed'),
+                    enabled: !busy,
+                    selected: tajweedOn,
+                    leading: RIcon(tajweedOn || tajweedSaved ? RIcons.checkCircle : RIcons.download),
+                    title: Text(tajweedOn ? l.readerFontOptSwitch(l.readerFontMadina) : l.readerFontOptTajweed),
+                    subtitle: Text(tajweedOn ? l.readerFontTajweedSub : l.readerFontOptTajweedHint),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      if (tajweedOn) {
+                        unawaited(settings.setMushafTajweed(false));
+                        return;
+                      }
+                      if (!settings.mushafPrinted) unawaited(settings.setMushafPrinted(true));
+                      unawaited(settings.setMushafTajweed(true));
+                      if (!tajweedSaved) unawaited(tj.downloadAll());
+                    },
+                  ),
+                if (tajweedOn) const TajweedLegend(),
                 const SizedBox(height: DesignTokens.spaceSm),
               ],
             );
@@ -1659,6 +1707,79 @@ Future<void> showMushafFontMenu(BuildContext context, {required int surah, requi
       );
     },
   );
+}
+
+/// «معاني الألوان» of «المصحف المجوّد» (owner approved 2026-11-29): the colour of each tajweed rule, as drawn by
+/// the fonts' own colour palette.
+class TajweedLegend extends StatelessWidget {
+  const TajweedLegend({super.key});
+
+  static const colors = [
+    Color(0xFFB50000),
+    Color(0xFFF40000),
+    Color(0xFFFF7B00),
+    Color(0xFFCE9E00),
+    Color(0xFF09B000),
+    Color(0xFFA5A5A5),
+    Color(0xFF3F48E6),
+    Color(0xFF2FADFF),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final names = [
+      l.readerTjMaddLazim,
+      l.readerTjMaddWajib,
+      l.readerTjMaddJaiz,
+      l.readerTjMaddTabii,
+      l.readerTjGhunna,
+      l.readerTjSilent,
+      l.readerTjTafkhim,
+      l.readerTjQalqala,
+    ];
+    final ink = Theme.of(context).colorScheme.onSurface;
+    Widget row(Widget swatch, String text) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        children: [
+          swatch,
+          const SizedBox(width: 10),
+          Expanded(child: Text(text)),
+        ],
+      ),
+    );
+    return Padding(
+      key: const Key('tajweedLegend'),
+      padding: const EdgeInsets.fromLTRB(DesignTokens.spaceMd, 4, DesignTokens.spaceMd, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.readerTjLegendTitle, style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 4),
+          for (var i = 0; i < colors.length; i++)
+            row(
+              Container(
+                width: 18,
+                height: 18,
+                decoration: BoxDecoration(color: colors[i], borderRadius: BorderRadius.circular(4)),
+              ),
+              names[i],
+            ),
+          row(
+            Container(
+              width: 18,
+              height: 18,
+              decoration: BoxDecoration(border: Border.all(color: ink, width: 1.5)),
+            ),
+            l.readerTjBox,
+          ),
+          const SizedBox(height: 4),
+          Text(l.readerTjLegendNote, style: Theme.of(context).textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
 }
 
 /// The running Madina-font download (from «تغيير الخط»): progress, then «محفوظ» or «تعذّر» with ✕.
@@ -1672,13 +1793,18 @@ class PrintedDownloadBar extends StatefulWidget {
 class _PrintedDownloadBarState extends State<PrintedDownloadBar> {
   bool _seenRun = false;
   bool _closed = false;
+  bool _tajweedLast = false;
 
   @override
   Widget build(BuildContext context) {
-    final pm = PrintedMushaf.instance;
     return ListenableBuilder(
-      listenable: pm,
+      listenable: Listenable.merge([PrintedMushaf.instance, PrintedMushaf.tajweed]),
       builder: (context, _) {
+        // The running (or last) download: the Madina font or the tajweed font.
+        final pm = PrintedMushaf.tajweed.bulkDone != null || (_tajweedLast && PrintedMushaf.instance.bulkDone == null)
+            ? PrintedMushaf.tajweed
+            : PrintedMushaf.instance;
+        _tajweedLast = identical(pm, PrintedMushaf.tajweed);
         final l = context.l10n;
         final scheme = Theme.of(context).colorScheme;
         final running = pm.bulkDone != null;

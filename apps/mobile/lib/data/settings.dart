@@ -468,6 +468,14 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// «المصحف المجوّد» (owner 2026-11-30): the printed look drawn with the tajweed-coloured page fonts (QCF v4), an
+  /// optional download from «تغيير الخط». Off by default; only counts while [mushafPrinted] is on.
+  bool get mushafTajweed => _prefs.getBool('mushaf.tajweed') ?? false;
+  Future<void> setMushafTajweed(bool on) async {
+    await _prefs.setBool('mushaf.tajweed', on);
+    notifyListeners();
+  }
+
   /// The Mushaf reader's player slid down to a thin strip (owner 2026-11-17), so it stops covering the page.
   bool get readerPlayerMin => _prefs.getBool('reader.playerMin') ?? false;
   Future<void> setReaderPlayerMin(bool on) async {

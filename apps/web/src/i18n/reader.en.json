@@ -98,5 +98,20 @@
   "reader.fontOptSurah": "Download surah {name}",
   "reader.fontOptAll": "Download the whole Mushaf once",
   "reader.fontOptHint": "The Madina font for reading offline, downloaded only once",
-  "reader.fontSaved": "Saved on this device"
+  "reader.fontSaved": "Saved on this device",
+  "reader.fontTajweed": "Tajweed Mushaf",
+  "reader.fontOptTajweed": "Tajweed Mushaf (colour-coded tajweed)",
+  "reader.fontOptTajweedHint": "The same Madina font, each letter in the colour of its rule. Downloads once",
+  "reader.fontTajweedSub": "In use: Tajweed Mushaf",
+  "reader.tjLegendTitle": "Colour key",
+  "reader.tjMaddLazim": "Necessary madd, 6 counts",
+  "reader.tjMaddWajib": "Obligatory madd, 4 or 5 counts",
+  "reader.tjMaddJaiz": "Permissible madd, 2, 4 or 6 (when stopping)",
+  "reader.tjMaddTabii": "Natural madd, 2 counts",
+  "reader.tjGhunna": "Ghunnah and ikhfa",
+  "reader.tjSilent": "Idgham, and letters not pronounced",
+  "reader.tjTafkhim": "Heavy letters (tafkhim)",
+  "reader.tjQalqala": "Qalqalah",
+  "reader.tjBox": "Frame: the word's ending before a stop sign, said differently if you stop",
+  "reader.tjLegendNote": "Colours mark tajweed rules on letters only; the text is the King Fahd Complex's, unchanged. Colouring by Quran.com."
 }

@@ -1515,5 +1515,20 @@
   "airport.noticeTitle": "You seem to be at the airport: the travel dua",
   "travelCar.airport": "Travel dua at the airport",
   "travelCar.airportHint": "When you are at an airport, a notification shows the travel dua, once per airport a day.",
-  "travelDuas.settingsSub": "The riding dua in the car, the travel dua at the airport, and the traveller's notice"
+  "travelDuas.settingsSub": "The riding dua in the car, the travel dua at the airport, and the traveller's notice",
+  "reader.fontTajweed": "Tajweed Mushaf",
+  "reader.fontOptTajweed": "Tajweed Mushaf (colour-coded tajweed)",
+  "reader.fontOptTajweedHint": "The same Madina font, each letter in the colour of its rule. Downloads once",
+  "reader.fontTajweedSub": "In use: Tajweed Mushaf",
+  "reader.tjLegendTitle": "Colour key",
+  "reader.tjMaddLazim": "Necessary madd, 6 counts",
+  "reader.tjMaddWajib": "Obligatory madd, 4 or 5 counts",
+  "reader.tjMaddJaiz": "Permissible madd, 2, 4 or 6 (when stopping)",
+  "reader.tjMaddTabii": "Natural madd, 2 counts",
+  "reader.tjGhunna": "Ghunnah and ikhfa",
+  "reader.tjSilent": "Idgham, and letters not pronounced",
+  "reader.tjTafkhim": "Heavy letters (tafkhim)",
+  "reader.tjQalqala": "Qalqalah",
+  "reader.tjBox": "Frame: the word's ending before a stop sign, said differently if you stop",
+  "reader.tjLegendNote": "Colours mark tajweed rules on letters only; the text is the King Fahd Complex's, unchanged. Colouring by Quran.com."
 }

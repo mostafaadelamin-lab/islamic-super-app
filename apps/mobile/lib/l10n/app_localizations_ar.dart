@@ -3425,6 +3425,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get readerFontOptTajweed => 'المصحف المجوّد (ملوّن بأحكام التجويد)';
+
+  @override
+  String get readerFontOptTajweedHint => 'خط المدينة نفسه، كل حرف بلون حكمه. يتحمّل مرة واحدة';
+
+  @override
   String get readerFontSaved => 'محفوظ على الجهاز';
 
   @override
@@ -3440,6 +3446,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get readerFontSwitchShort => 'تغيير الخط';
+
+  @override
+  String get readerFontTajweed => 'المصحف المجوّد';
+
+  @override
+  String get readerFontTajweedSub => 'المستخدم الآن: المصحف المجوّد';
 
   @override
   String get readerFontUthmani => 'الخط العثماني';
@@ -3630,6 +3642,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get readerTafsirBesideSurah => 'التفسير بجانب السورة';
+
+  @override
+  String get readerTjBox => 'إطار: آخر الكلمة قبل علامة الوقف، يتغيّر نطقه إذا وقفت';
+
+  @override
+  String get readerTjGhunna => 'غُنّة وإخفاء';
+
+  @override
+  String get readerTjLegendNote =>
+      'الألوان على الحروف حسب حكم التجويد فقط، والنص نص مجمع الملك فهد كما هو. التلوين من Quran.com.';
+
+  @override
+  String get readerTjLegendTitle => 'معاني الألوان';
+
+  @override
+  String get readerTjMaddJaiz => 'مدّ جائز ٢ أو ٤ أو ٦ (عند الوقف)';
+
+  @override
+  String get readerTjMaddLazim => 'مدّ لازم ٦ حركات';
+
+  @override
+  String get readerTjMaddTabii => 'مدّ طبيعي حركتان';
+
+  @override
+  String get readerTjMaddWajib => 'مدّ واجب ٤ أو ٥ حركات';
+
+  @override
+  String get readerTjQalqala => 'قلقلة';
+
+  @override
+  String get readerTjSilent => 'إدغام، وحروف لا تُنطق';
+
+  @override
+  String get readerTjTafkhim => 'تفخيم';
 
   @override
   String readerZoomReset(String pct) {

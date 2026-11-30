@@ -1515,5 +1515,20 @@
   "airport.noticeTitle": "يبدو أنك في المطار: دعاء السفر",
   "travelCar.airport": "دعاء السفر في المطار",
   "travelCar.airportHint": "لما تكون في مطار يظهر لك إشعار فيه نص دعاء السفر، مرة واحدة لكل مطار في اليوم.",
-  "travelDuas.settingsSub": "دعاء الركوب في العربية، ودعاء السفر في المطار، وتنبيه رخص المسافر"
+  "travelDuas.settingsSub": "دعاء الركوب في العربية، ودعاء السفر في المطار، وتنبيه رخص المسافر",
+  "reader.fontTajweed": "المصحف المجوّد",
+  "reader.fontOptTajweed": "المصحف المجوّد (ملوّن بأحكام التجويد)",
+  "reader.fontOptTajweedHint": "خط المدينة نفسه، كل حرف بلون حكمه. يتحمّل مرة واحدة",
+  "reader.fontTajweedSub": "المستخدم الآن: المصحف المجوّد",
+  "reader.tjLegendTitle": "معاني الألوان",
+  "reader.tjMaddLazim": "مدّ لازم ٦ حركات",
+  "reader.tjMaddWajib": "مدّ واجب ٤ أو ٥ حركات",
+  "reader.tjMaddJaiz": "مدّ جائز ٢ أو ٤ أو ٦ (عند الوقف)",
+  "reader.tjMaddTabii": "مدّ طبيعي حركتان",
+  "reader.tjGhunna": "غُنّة وإخفاء",
+  "reader.tjSilent": "إدغام، وحروف لا تُنطق",
+  "reader.tjTafkhim": "تفخيم",
+  "reader.tjQalqala": "قلقلة",
+  "reader.tjBox": "إطار: آخر الكلمة قبل علامة الوقف، يتغيّر نطقه إذا وقفت",
+  "reader.tjLegendNote": "الألوان على الحروف حسب حكم التجويد فقط، والنص نص مجمع الملك فهد كما هو. التلوين من Quran.com."
 }
