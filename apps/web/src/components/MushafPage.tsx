@@ -139,7 +139,7 @@ export function MushafPage({
     return (
       <div
         ref={pageRef}
-        className={centred ? "mushaf-page printed centred" : "mushaf-page printed"}
+        className={`mushaf-page printed${centred ? " centred" : ""}${printed.family.startsWith("QCF4P") ? " tajweed" : ""}`}
         lang="ar"
         dir="rtl"
         data-testid="mushaf-page"

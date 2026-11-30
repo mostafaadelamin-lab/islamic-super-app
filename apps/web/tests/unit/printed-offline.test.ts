@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   downloadAllPrinted,
+  downloadPrinted,
   PRINTED_CACHE,
+  printedFamily,
+  printedFontUrl,
+  TAJWEED_CACHE,
   PRINTED_PAGES,
   printedJob,
   printedSavedCount,
@@ -29,7 +33,9 @@ describe("Madina font offline", () => {
   let cache: FakeCache;
   beforeEach(() => {
     cache = new FakeCache();
-    vi.stubGlobal("caches", { open: async (name: string) => (name === PRINTED_CACHE ? cache : new FakeCache()) });
+    vi.stubGlobal("caches", {
+      open: async (name: string) => (name === PRINTED_CACHE ? cache : new FakeCache()),
+    });
   });
   afterEach(() => vi.unstubAllGlobals());
 
@@ -63,7 +69,10 @@ describe("Madina font offline", () => {
   });
 
   it("downloads one surah's pages from the font menu and reports the job", async () => {
-    vi.stubGlobal("fetch", async (url: string) => new Response(String(url).endsWith(".json") ? "{}" : "font"));
+    vi.stubGlobal(
+      "fetch",
+      async (url: string) => new Response(String(url).endsWith(".json") ? "{}" : "font"),
+    );
     const pages = surahPages(3);
     expect(pages[0]).toBe(50);
     expect(pages.at(-1)).toBe(76);
@@ -71,5 +80,43 @@ describe("Madina font offline", () => {
     expect(printedJob()).toMatchObject({ running: false, failed: false, finished: true, done: pages.length });
     expect(await printedSavedIn(pages)).toBe(true);
     expect(await printedSavedCount()).toBe(pages.length);
+  });
+});
+
+/** Owner 2026-11-30: «المصحف المجوّد» = the QCF v4 tajweed fonts, saved apart from the Madina font. */
+describe("Tajweed Mushaf font", () => {
+  const caches = new Map<string, FakeCache>();
+  beforeEach(() => {
+    caches.clear();
+    vi.stubGlobal("caches", {
+      open: async (name: string) => {
+        if (!caches.has(name)) caches.set(name, new FakeCache());
+        return caches.get(name)!;
+      },
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("uses the v4 tajweed fonts and its own families", () => {
+    expect(printedFontUrl(3, "tajweed")).toBe(
+      "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p3.woff2",
+    );
+    expect(printedFontUrl(3)).toBe("https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p3.woff2");
+    expect(printedFamily(3, "tajweed")).toBe("QCF4P3");
+    expect(printedFamily(3)).toBe("QCF2P3");
+  });
+
+  it("saves the tajweed font in its own cache, leaving the Madina font as it is", async () => {
+    const asked: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      asked.push(url);
+      return new Response(url.endsWith(".json") ? "{}" : "font");
+    }) as unknown as typeof fetch;
+    expect(await downloadPrinted([1, 2], () => {}, undefined, fetchImpl, "tajweed")).toBe(true);
+    expect(asked.filter((u) => u.includes("/v4/"))).toHaveLength(2);
+    expect(await printedSavedIn([1, 2], "tajweed")).toBe(true);
+    expect(await printedSavedIn([1, 2])).toBe(false);
+    expect(caches.has(TAJWEED_CACHE)).toBe(true);
+    expect(await printedSavedCount("tajweed")).toBe(2);
   });
 });

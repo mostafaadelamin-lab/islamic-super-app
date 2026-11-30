@@ -69,9 +69,29 @@ class PrintedLayout {
 }
 
 /// Loads the layout once and the page fonts on demand (cached on the device).
+///
+/// Two sets of page fonts share the one layout: [instance] = «خط المدينة» (QCF v2) and [tajweed] = «المصحف المجوّد»
+/// (owner 2026-11-30): the QCF v4 page fonts, the same King Fahd Complex glyph codes, pages and lines as v2, with
+/// every letter coloured by its tajweed rule (colour layers inside the font, coloured by Quran.com). The fonts are
+/// used exactly as published: nothing in them is changed.
 class PrintedMushaf extends ChangeNotifier {
-  PrintedMushaf._();
+  PrintedMushaf._({this.isTajweed = false});
   static final instance = PrintedMushaf._();
+  static final tajweed = PrintedMushaf._(isTajweed: true);
+
+  /// The tajweed fonts (TTF, as the app's font loader needs) from Quran.com's font server.
+  static const tajweedFontUrl = 'https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/ttf/p{page}.ttf';
+
+  final bool isTajweed;
+
+  /// Owner 2026-11-30 («QCF4 مع مراجعة شيخ»): the tajweed fonts are a new drawing of the Complex's glyphs (2025) that
+  /// can't be proven letter-for-letter by fingerprint like the Uthmani text, so «المصحف المجوّد» stays hidden until a
+  /// sheikh has reviewed the comparison sheet (project files _sync/tajweed-mushaf/review). Build with
+  /// --dart-define=TAJWEED_MUSHAF=true only after that approval (tests switch it on).
+  static bool tajweedEnabled = const bool.fromEnvironment('TAJWEED_MUSHAF');
+
+  /// The fonts to use for the current setting (tajweed only counts while the printed look is on).
+  static PrintedMushaf of({required bool tajweed}) => tajweed && tajweedEnabled ? PrintedMushaf.tajweed : instance;
 
   static const asset = 'assets/content/mushaf-printed.v1.json';
   static const pages = 604;
@@ -94,11 +114,20 @@ class PrintedMushaf extends ChangeNotifier {
   int? bulkDone;
   bool bulkFailed = false;
 
-  static String family(int page) => 'QCF2P$page';
+  static String family(int page, {bool tajweed = false}) => '${tajweed ? 'QCF4P' : 'QCF2P'}$page';
+
+  /// The font family of [page] in this set.
+  String familyOf(int page) => family(page, tajweed: isTajweed);
 
   bool isReady(int page) => layout != null && _loaded.contains(page);
 
   Future<PrintedLayout?> loadLayout([AssetBundle? bundle]) => _loading ??= () async {
+    if (isTajweed) {
+      // One layout for both font sets.
+      layout = await instance.loadLayout(bundle);
+      notifyListeners();
+      return layout;
+    }
     try {
       layout = PrintedLayout.parse(await (bundle ?? rootBundle).loadString(asset));
       notifyListeners();
@@ -111,7 +140,7 @@ class PrintedMushaf extends ChangeNotifier {
   Future<String?> _base(int page) async {
     final r = _root;
     if (r == null) return null;
-    return '${(await r()).path}/qcf2/p$page';
+    return '${(await r()).path}/${isTajweed ? 'qcf4' : 'qcf2'}/p$page';
   }
 
   /// Older builds kept the plain font (`p<page>.ttf`); new saves are gzipped (`p<page>.ttf.gz`, about a third
@@ -152,7 +181,7 @@ class PrintedMushaf extends ChangeNotifier {
     try {
       final bytes = await _readSaved(page) ?? await _download(l, page);
       if (bytes == null) return false;
-      final loader = FontLoader(family(page))..addFont(Future.value(ByteData.sublistView(bytes)));
+      final loader = FontLoader(familyOf(page))..addFont(Future.value(ByteData.sublistView(bytes)));
       await loader.load();
       _loaded.add(page);
       notifyListeners();
@@ -166,7 +195,7 @@ class PrintedMushaf extends ChangeNotifier {
   Future<Uint8List?> _download(PrintedLayout l, int page) async {
     final c = _client;
     if (c == null) return null;
-    final res = await c.get(Uri.parse(l.fontUrl.replaceAll('{page}', '$page')));
+    final res = await c.get(Uri.parse((isTajweed ? tajweedFontUrl : l.fontUrl).replaceAll('{page}', '$page')));
     if (res.statusCode != 200 || res.bodyBytes.isEmpty) return null;
     final b = await _base(page);
     if (b != null) {

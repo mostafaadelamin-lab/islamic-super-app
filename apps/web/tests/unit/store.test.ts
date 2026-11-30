@@ -97,6 +97,7 @@ describe("settings sanitisers", () => {
       paletteV: 2,
       mushafPrinted: true,
       mushafPrintedV: 3,
+      mushafTajweed: false,
     });
     // 12 h is the default since 2026-11-20 (owner); a "24" saved before that was the old default and is dropped.
     expect(sanitizePrefs({ clock: "24" }).clock).toBe("12");
@@ -107,6 +108,10 @@ describe("settings sanitisers", () => {
     expect(sanitizePrefs({ mushafPrinted: false, mushafPrintedV: 2 }).mushafPrinted).toBe(true);
     expect(sanitizePrefs({ mushafPrinted: false, mushafPrintedV: 3 }).mushafPrinted).toBe(false);
     expect(sanitizePrefs({ mushafPrinted: true, mushafPrintedV: 3 }).mushafPrinted).toBe(true);
+    // «المصحف المجوّد» (owner 2026-11-30): off unless chosen.
+    expect(sanitizePrefs({}).mushafTajweed).toBe(false);
+    expect(sanitizePrefs({ mushafTajweed: true }).mushafTajweed).toBe(true);
+    expect(sanitizePrefs({ mushafTajweed: "yes" }).mushafTajweed).toBe(false);
     expect(sanitizePrefs({ clock: "13" }).clock).toBe("12");
     // colour styles: «ليل المدينة» is the default since 1.2.8 (owner 2026-11-17); a style saved before 1.2.8
     // (no paletteV) is dropped once, a style picked after that is kept

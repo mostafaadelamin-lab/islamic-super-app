@@ -79,40 +79,41 @@ class PrintedMetrics {
   PrintedMetrics._();
   static const refSize = 100.0;
   static final Map<String, double> _widths = {};
-  static final Map<int, double> _heights = {};
+  static final Map<String, double> _heights = {};
 
-  static TextStyle style(int page, double size, Color color) =>
-      TextStyle(fontFamily: PrintedMushaf.family(page), fontSize: size, color: color, height: 1.0);
+  /// [family] = the page's font family (Madina QCF v2 or tajweed QCF v4: their glyph widths differ).
+  static TextStyle style(String family, double size, Color color) =>
+      TextStyle(fontFamily: family, fontSize: size, color: color, height: 1.0);
 
-  static double _measure(int page, String text) => _widths.putIfAbsent('$page|$text', () {
+  static double _measure(String family, String text) => _widths.putIfAbsent('$family|$text', () {
     final tp = TextPainter(
-      text: TextSpan(text: text, style: style(page, refSize, const Color(0xFF000000))),
+      text: TextSpan(text: text, style: style(family, refSize, const Color(0xFF000000))),
       textDirection: TextDirection.rtl,
       maxLines: 1,
     )..layout();
-    _heights[page] ??= tp.height;
+    _heights[family] ??= tp.height;
     final w = tp.width;
     tp.dispose();
     return w;
   });
 
-  static double _height(int page) {
-    if (!_heights.containsKey(page)) _measure(page, '\uFC41');
-    return _heights[page]!;
+  static double _height(String family) {
+    if (!_heights.containsKey(family)) _measure(family, '\uFC41');
+    return _heights[family]!;
   }
 
   /// Largest size at which a line of [words] fits [width] with a small gap between words.
-  static double fitWidth(int page, double width, List<PrintedWord> words) {
+  static double fitWidth(String family, double width, List<PrintedWord> words) {
     var w = 0.0;
     for (final x in words) {
-      w += _measure(page, x.glyph);
+      w += _measure(family, x.glyph);
     }
     final em = w / refSize + 0.08 * math.max(0, words.length - 1);
     return em <= 0 ? double.infinity : width / em;
   }
 
-  static double fitHeight(int page, double lineHeight) => lineHeight * 0.95 * refSize / _height(page);
-  static double lineHeightFor(int page, double font) => font * _height(page) / (0.95 * refSize);
+  static double fitHeight(String family, double lineHeight) => lineHeight * 0.95 * refSize / _height(family);
+  static double lineHeightFor(String family, double font) => font * _height(family) / (0.95 * refSize);
 }
 
 /// A phone held sideways: wider than tall and short. Its Mushaf page takes the
@@ -166,7 +167,7 @@ class MushafPageView extends StatelessWidget {
   Widget _page(BuildContext context) {
     final s = context.services;
     if (!s.settings.mushafPrinted) return _build(context, null);
-    final pm = PrintedMushaf.instance;
+    final pm = PrintedMushaf.of(tajweed: s.settings.mushafTajweed);
     return ListenableBuilder(
       listenable: pm,
       builder: (context, _) {
@@ -175,17 +176,20 @@ class MushafPageView extends StatelessWidget {
           unawaited(pm.ensure(page));
           return _build(context, null);
         }
-        return _build(context, pm.layout!.page(page));
+        return _build(context, pm.layout!.page(page), pm.familyOf(page));
       },
     );
   }
 
-  Widget _build(BuildContext context, List<PrintedLine>? printed) {
+  Widget _build(BuildContext context, List<PrintedLine>? printed, [String family = '']) {
     final s = context.services;
     final q = s.content.quran;
     final layout = s.content.mushaf.page(page);
-    final paper = AppTheme.of(context, 'paper');
-    final ink = AppTheme.of(context, 'paperInk');
+    // «المصحف المجوّد»: the tajweed fonts carry their own colours (black letters + rule colours), drawn as
+    // published, so their page always stays on light paper, also in the dark themes.
+    final tajweedPage = printed != null && family.startsWith('QCF4P');
+    final paper = tajweedPage ? const Color(0xFFFBF6EA) : AppTheme.of(context, 'paper');
+    final ink = tajweedPage ? const Color(0xFF141414) : AppTheme.of(context, 'paperInk');
     final frame = AppTheme.of(context, 'frame');
     final names = q.surahsOnPage(page).map((n) => q.surah(n).nameAr).join(' · ');
     final l = context.l10n;
@@ -215,16 +219,16 @@ class MushafPageView extends StatelessWidget {
             font = math.min(font, MushafMetrics.fitWidth(innerW * 0.985, ref, words[i].length, markers));
           }
           if (printed != null) {
-            font = sideways ? double.infinity : PrintedMetrics.fitHeight(page, lineH);
+            font = sideways ? double.infinity : PrintedMetrics.fitHeight(family, lineH);
             for (final pl in printed) {
               if (pl is PrintedText) {
-                font = math.min(font, PrintedMetrics.fitWidth(page, innerW * 0.985, pl.words));
+                font = math.min(font, PrintedMetrics.fitWidth(family, innerW * 0.985, pl.words));
               }
             }
             if (layout.centered) font *= 0.94;
             if (sideways) {
-              if (!font.isFinite) font = PrintedMetrics.fitHeight(page, lineH);
-              lineH = PrintedMetrics.lineHeightFor(page, font) * 1.3;
+              if (!font.isFinite) font = PrintedMetrics.fitHeight(family, lineH);
+              lineH = PrintedMetrics.lineHeightFor(family, font) * 1.3;
             }
           } else if (layout.centered) {
             font *= 0.94;
@@ -349,7 +353,7 @@ class MushafPageView extends StatelessWidget {
               ),
             ),
             PrintedText(:final words) => () {
-              final style = PrintedMetrics.style(page, font, ink);
+              final style = PrintedMetrics.style(family, font, ink);
               final children = <Widget>[
                 for (final w in words)
                   MetaData(

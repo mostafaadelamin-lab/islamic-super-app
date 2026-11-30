@@ -37,6 +37,9 @@ export interface Preferences {
    * normal look = the Complex's v2.2 text and font, proven by fingerprint); only a choice made after that counts; owner 2026-11-27: ON by default again (mushafPrintedV 3), the whole font downloads once from the reader. */
   mushafPrinted: boolean;
   mushafPrintedV: 3;
+  /** «المصحف المجوّد» (owner 2026-11-30): the printed look drawn with the tajweed-coloured page fonts (QCF v4), an
+   * optional download from «تغيير الخط». Off by default; only counts while mushafPrinted is on. */
+  mushafTajweed: boolean;
 }
 export const DEFAULT_PREFS: Preferences = {
   locale: null,
@@ -50,6 +53,7 @@ export const DEFAULT_PREFS: Preferences = {
   paletteV: 2,
   mushafPrinted: true,
   mushafPrintedV: 3,
+  mushafTajweed: false,
 };
 
 export const HIJRI_OFFSET_MAX = 2;
@@ -81,6 +85,7 @@ export function sanitizePrefs(raw: unknown): Preferences {
     paletteV: 2,
     mushafPrinted: r.mushafPrintedV === 3 ? r.mushafPrinted !== false : true,
     mushafPrintedV: 3,
+    mushafTajweed: r.mushafTajweed === true,
   };
 }
 

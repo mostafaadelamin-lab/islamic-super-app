@@ -39,7 +39,12 @@ import {
   type ResolvedPage,
 } from "@/lib/mushaf";
 import { loadMushafData, type MushafData } from "@/lib/mushaf-data";
-import { printedIfReady, usePrintedPage } from "@/lib/mushaf-printed";
+import {
+  printedIfReady,
+  TAJWEED_MUSHAF_ENABLED,
+  usePrintedPage,
+  type PrintedKind,
+} from "@/lib/mushaf-printed";
 import { MushafFontMenu, PrintedDownloadBar } from "./PrintedDownloadBar";
 import { FONT_MAX, FONT_MIN, lastReadStore, prefsStore } from "@/lib/settings";
 import { bookmarksStore, isBookmarked, toggleBookmark } from "@/lib/bookmarks";
@@ -421,12 +426,13 @@ export function PageReader({ locale, initial }: PageReaderProps) {
   const sizeStep = useCallback((dir: 1 | -1) => {
     readerPageScaleStore.set((v) => stepPageScale(v, dir));
   }, []);
-  const printed = usePrintedPage(page, prefs.mushafPrinted);
+  const printedKind: PrintedKind = prefs.mushafTajweed && TAJWEED_MUSHAF_ENABLED ? "tajweed" : "madina";
+  const printed = usePrintedPage(page, prefs.mushafPrinted, printedKind);
   useFitFont(
     pageEl,
     page,
     fullScreen,
-    `${duo ? `duo${wide ? "-wide" : ""}` : ""}${printed ? "|printed" : ""}`,
+    `${duo ? `duo${wide ? "-wide" : ""}` : ""}${printed ? `|printed-${printedKind}` : ""}`,
     pageScale,
   );
   // Ctrl + mouse wheel and a laptop touchpad pinch (sent by the browser as Ctrl + wheel) resize the page
@@ -964,7 +970,7 @@ export function PageReader({ locale, initial }: PageReaderProps) {
           <MushafPage
             data={other}
             markerLabel={markerLabel}
-            printed={prefs.mushafPrinted ? printedIfReady(other.page) : null}
+            printed={prefs.mushafPrinted ? printedIfReady(other.page, printedKind) : null}
           />
           <div className="mushaf-folio">{localizeDigits(other.page, "ar")}</div>
           {role === "under" && turn ? <div className="mushaf-shade" style={{ opacity: turn.shade }} /> : null}
@@ -1134,6 +1140,7 @@ export function PageReader({ locale, initial }: PageReaderProps) {
           locale={locale}
           surah={surahs[0] ?? 1}
           printed={prefs.mushafPrinted}
+          tajweed={prefs.mushafPrinted && prefs.mushafTajweed && TAJWEED_MUSHAF_ENABLED}
           onClose={() => setFontMenu(false)}
         />
       ) : null}

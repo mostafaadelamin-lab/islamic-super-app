@@ -6164,6 +6164,18 @@ abstract class AppLocalizations {
   /// **'Switch to {font}'**
   String readerFontOptSwitch(String font);
 
+  /// shared key "reader.fontOptTajweed"
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed Mushaf (colour-coded tajweed)'**
+  String get readerFontOptTajweed;
+
+  /// shared key "reader.fontOptTajweedHint"
+  ///
+  /// In en, this message translates to:
+  /// **'The same Madina font, each letter in the colour of its rule. Downloads once'**
+  String get readerFontOptTajweedHint;
+
   /// shared key "reader.fontSaved"
   ///
   /// In en, this message translates to:
@@ -6193,6 +6205,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Font'**
   String get readerFontSwitchShort;
+
+  /// shared key "reader.fontTajweed"
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed Mushaf'**
+  String get readerFontTajweed;
+
+  /// shared key "reader.fontTajweedSub"
+  ///
+  /// In en, this message translates to:
+  /// **'In use: Tajweed Mushaf'**
+  String get readerFontTajweedSub;
 
   /// shared key "reader.fontUthmani"
   ///
@@ -6553,6 +6577,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tafsir beside the surah'**
   String get readerTafsirBesideSurah;
+
+  /// shared key "reader.tjBox"
+  ///
+  /// In en, this message translates to:
+  /// **'Frame: the word\'s ending before a stop sign, said differently if you stop'**
+  String get readerTjBox;
+
+  /// shared key "reader.tjGhunna"
+  ///
+  /// In en, this message translates to:
+  /// **'Ghunnah and ikhfa'**
+  String get readerTjGhunna;
+
+  /// shared key "reader.tjLegendNote"
+  ///
+  /// In en, this message translates to:
+  /// **'Colours mark tajweed rules on letters only; the text is the King Fahd Complex\'s, unchanged. Colouring by Quran.com.'**
+  String get readerTjLegendNote;
+
+  /// shared key "reader.tjLegendTitle"
+  ///
+  /// In en, this message translates to:
+  /// **'Colour key'**
+  String get readerTjLegendTitle;
+
+  /// shared key "reader.tjMaddJaiz"
+  ///
+  /// In en, this message translates to:
+  /// **'Permissible madd, 2, 4 or 6 (when stopping)'**
+  String get readerTjMaddJaiz;
+
+  /// shared key "reader.tjMaddLazim"
+  ///
+  /// In en, this message translates to:
+  /// **'Necessary madd, 6 counts'**
+  String get readerTjMaddLazim;
+
+  /// shared key "reader.tjMaddTabii"
+  ///
+  /// In en, this message translates to:
+  /// **'Natural madd, 2 counts'**
+  String get readerTjMaddTabii;
+
+  /// shared key "reader.tjMaddWajib"
+  ///
+  /// In en, this message translates to:
+  /// **'Obligatory madd, 4 or 5 counts'**
+  String get readerTjMaddWajib;
+
+  /// shared key "reader.tjQalqala"
+  ///
+  /// In en, this message translates to:
+  /// **'Qalqalah'**
+  String get readerTjQalqala;
+
+  /// shared key "reader.tjSilent"
+  ///
+  /// In en, this message translates to:
+  /// **'Idgham, and letters not pronounced'**
+  String get readerTjSilent;
+
+  /// shared key "reader.tjTafkhim"
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy letters (tafkhim)'**
+  String get readerTjTafkhim;
 
   /// shared key "reader.zoomReset"
   ///

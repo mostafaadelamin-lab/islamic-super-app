@@ -3439,6 +3439,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get readerFontOptTajweed => 'Tajweed Mushaf (colour-coded tajweed)';
+
+  @override
+  String get readerFontOptTajweedHint => 'The same Madina font, each letter in the colour of its rule. Downloads once';
+
+  @override
   String get readerFontSaved => 'Saved on this device';
 
   @override
@@ -3454,6 +3460,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerFontSwitchShort => 'Font';
+
+  @override
+  String get readerFontTajweed => 'Tajweed Mushaf';
+
+  @override
+  String get readerFontTajweedSub => 'In use: Tajweed Mushaf';
 
   @override
   String get readerFontUthmani => 'Uthmani font';
@@ -3649,6 +3661,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerTafsirBesideSurah => 'Tafsir beside the surah';
+
+  @override
+  String get readerTjBox => 'Frame: the word\'s ending before a stop sign, said differently if you stop';
+
+  @override
+  String get readerTjGhunna => 'Ghunnah and ikhfa';
+
+  @override
+  String get readerTjLegendNote =>
+      'Colours mark tajweed rules on letters only; the text is the King Fahd Complex\'s, unchanged. Colouring by Quran.com.';
+
+  @override
+  String get readerTjLegendTitle => 'Colour key';
+
+  @override
+  String get readerTjMaddJaiz => 'Permissible madd, 2, 4 or 6 (when stopping)';
+
+  @override
+  String get readerTjMaddLazim => 'Necessary madd, 6 counts';
+
+  @override
+  String get readerTjMaddTabii => 'Natural madd, 2 counts';
+
+  @override
+  String get readerTjMaddWajib => 'Obligatory madd, 4 or 5 counts';
+
+  @override
+  String get readerTjQalqala => 'Qalqalah';
+
+  @override
+  String get readerTjSilent => 'Idgham, and letters not pronounced';
+
+  @override
+  String get readerTjTafkhim => 'Heavy letters (tafkhim)';
 
   @override
   String readerZoomReset(String pct) {

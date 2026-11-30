@@ -1741,15 +1741,125 @@ button.mn-ref {
 }
 
 /* «خط المدينة»: save the whole Mushaf's font once (owner 2026-11-26). */
-.rd-printed-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; padding: 8px 12px; border-radius: var(--radius-md); background: var(--color-primary-soft, color-mix(in srgb, var(--color-primary) 14%, transparent)); color: var(--color-text); font-size: 14px; font-weight: 600; }
-.rd-printed-bar > span:first-child { flex: 1 1 220px; }
-.rd-printed-bar progress { flex: 0 0 90px; accent-color: var(--color-primary); }
-.rd-printed-go { background: var(--color-primary); color: var(--color-on-primary, #fff); border: 0; border-radius: 999px; padding: 6px 18px; font: inherit; cursor: pointer; }
-.rd-printed-later, .rd-printed-x { background: none; border: 0; color: var(--color-primary); font: inherit; cursor: pointer; padding: 6px 8px; }
-.rd-font-menu { margin: 4px 0 6px; padding: 8px 12px 10px; border-radius: var(--radius-md); background: var(--color-surface, #fff); border: 1px solid var(--color-border, rgba(0,0,0,.12)); box-shadow: 0 6px 18px rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 4px; }
-.rd-font-menu-head { display: flex; align-items: center; justify-content: space-between; }
-.rd-font-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; background: none; border: 0; border-radius: var(--radius-md); padding: 10px 8px; font: inherit; color: var(--color-text); cursor: pointer; min-height: 48px; }
-.rd-font-opt:hover:not(:disabled) { background: color-mix(in srgb, var(--color-primary) 10%, transparent); }
-.rd-font-opt:disabled { opacity: .6; cursor: default; }
-.rd-font-opt > span { font-weight: 700; }
-.rd-font-opt small { color: var(--color-muted, #666); }
+.rd-printed-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft, color-mix(in srgb, var(--color-primary) 14%, transparent));
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.rd-printed-bar > span:first-child {
+  flex: 1 1 220px;
+}
+.rd-printed-bar progress {
+  flex: 0 0 90px;
+  accent-color: var(--color-primary);
+}
+.rd-printed-go {
+  background: var(--color-primary);
+  color: var(--color-on-primary, #fff);
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+.rd-printed-later,
+.rd-printed-x {
+  background: none;
+  border: 0;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+.rd-font-menu {
+  margin: 4px 0 6px;
+  padding: 8px 12px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.12));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rd-font-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rd-font-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  font: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+  min-height: 48px;
+}
+.rd-font-opt:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+.rd-font-opt:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.rd-font-opt > span {
+  font-weight: 700;
+}
+.rd-font-opt small {
+  color: var(--color-muted, #666);
+}
+/* «المصحف المجوّد» (owner 2026-11-30): the fourth font choice and its colour key. */
+.rd-font-tajweed {
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: 0;
+}
+.rd-font-tajweed.on > span {
+  color: var(--color-primary);
+}
+.rd-tj-legend {
+  padding: 6px 10px 10px;
+  font-size: 14px;
+}
+.rd-tj-legend ul {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 4px 12px;
+}
+.rd-tj-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rd-tj-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex: none;
+}
+.rd-tj-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #141414;
+  flex: none;
+}
+.rd-tj-legend small {
+  color: var(--color-muted, #666);
+}

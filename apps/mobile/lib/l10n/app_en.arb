@@ -5087,6 +5087,14 @@
       }
     }
   },
+  "readerFontOptTajweed": "Tajweed Mushaf (colour-coded tajweed)",
+  "@readerFontOptTajweed": {
+    "description": "shared key \"reader.fontOptTajweed\""
+  },
+  "readerFontOptTajweedHint": "The same Madina font, each letter in the colour of its rule. Downloads once",
+  "@readerFontOptTajweedHint": {
+    "description": "shared key \"reader.fontOptTajweedHint\""
+  },
   "readerFontSaved": "Saved on this device",
   "@readerFontSaved": {
     "description": "shared key \"reader.fontSaved\""
@@ -5111,6 +5119,14 @@
   "readerFontSwitchShort": "Font",
   "@readerFontSwitchShort": {
     "description": "shared key \"reader.fontSwitchShort\""
+  },
+  "readerFontTajweed": "Tajweed Mushaf",
+  "@readerFontTajweed": {
+    "description": "shared key \"reader.fontTajweed\""
+  },
+  "readerFontTajweedSub": "In use: Tajweed Mushaf",
+  "@readerFontTajweedSub": {
+    "description": "shared key \"reader.fontTajweedSub\""
   },
   "readerFontUthmani": "Uthmani font",
   "@readerFontUthmani": {
@@ -5379,6 +5395,50 @@
   "readerTafsirBesideSurah": "Tafsir beside the surah",
   "@readerTafsirBesideSurah": {
     "description": "shared key \"reader.tafsirBesideSurah\""
+  },
+  "readerTjBox": "Frame: the word's ending before a stop sign, said differently if you stop",
+  "@readerTjBox": {
+    "description": "shared key \"reader.tjBox\""
+  },
+  "readerTjGhunna": "Ghunnah and ikhfa",
+  "@readerTjGhunna": {
+    "description": "shared key \"reader.tjGhunna\""
+  },
+  "readerTjLegendNote": "Colours mark tajweed rules on letters only; the text is the King Fahd Complex's, unchanged. Colouring by Quran.com.",
+  "@readerTjLegendNote": {
+    "description": "shared key \"reader.tjLegendNote\""
+  },
+  "readerTjLegendTitle": "Colour key",
+  "@readerTjLegendTitle": {
+    "description": "shared key \"reader.tjLegendTitle\""
+  },
+  "readerTjMaddJaiz": "Permissible madd, 2, 4 or 6 (when stopping)",
+  "@readerTjMaddJaiz": {
+    "description": "shared key \"reader.tjMaddJaiz\""
+  },
+  "readerTjMaddLazim": "Necessary madd, 6 counts",
+  "@readerTjMaddLazim": {
+    "description": "shared key \"reader.tjMaddLazim\""
+  },
+  "readerTjMaddTabii": "Natural madd, 2 counts",
+  "@readerTjMaddTabii": {
+    "description": "shared key \"reader.tjMaddTabii\""
+  },
+  "readerTjMaddWajib": "Obligatory madd, 4 or 5 counts",
+  "@readerTjMaddWajib": {
+    "description": "shared key \"reader.tjMaddWajib\""
+  },
+  "readerTjQalqala": "Qalqalah",
+  "@readerTjQalqala": {
+    "description": "shared key \"reader.tjQalqala\""
+  },
+  "readerTjSilent": "Idgham, and letters not pronounced",
+  "@readerTjSilent": {
+    "description": "shared key \"reader.tjSilent\""
+  },
+  "readerTjTafkhim": "Heavy letters (tafkhim)",
+  "@readerTjTafkhim": {
+    "description": "shared key \"reader.tjTafkhim\""
   },
   "readerZoomReset": "{pct}% · Normal size",
   "@readerZoomReset": {
