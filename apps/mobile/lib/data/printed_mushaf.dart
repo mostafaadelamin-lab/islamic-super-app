@@ -84,11 +84,9 @@ class PrintedMushaf extends ChangeNotifier {
 
   final bool isTajweed;
 
-  /// Owner 2026-11-30 («QCF4 مع مراجعة شيخ»): the tajweed fonts are a new drawing of the Complex's glyphs (2025) that
-  /// can't be proven letter-for-letter by fingerprint like the Uthmani text, so «المصحف المجوّد» stays hidden until a
-  /// sheikh has reviewed the comparison sheet (project files _sync/tajweed-mushaf/review). Build with
-  /// --dart-define=TAJWEED_MUSHAF=true only after that approval (tests switch it on).
-  static bool tajweedEnabled = const bool.fromEnvironment('TAJWEED_MUSHAF');
+  /// Owner 2026-11-30 (late): «خط مجمع الملك فهد الملوّن انقله زى ما هو بدون تعديل مننا» — «المصحف المجوّد» is ON,
+  /// fonts used exactly as published (no glyph, colour or page patching). --dart-define=TAJWEED_MUSHAF=false hides it.
+  static bool tajweedEnabled = const bool.fromEnvironment('TAJWEED_MUSHAF', defaultValue: true);
 
   /// The fonts to use for the current setting (tajweed only counts while the printed look is on).
   static PrintedMushaf of({required bool tajweed}) => tajweed && tajweedEnabled ? PrintedMushaf.tajweed : instance;

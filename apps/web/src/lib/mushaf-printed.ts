@@ -25,11 +25,10 @@ export interface PrintedPage {
  */
 export type PrintedKind = "madina" | "tajweed";
 /**
- * Owner 2026-11-30 («QCF4 مع مراجعة شيخ»): the tajweed fonts are a new drawing of the Complex's glyphs (2025) that can't
- * be proven letter-for-letter by fingerprint like the Uthmani text, so «المصحف المجوّد» stays hidden until a sheikh has
- * reviewed the comparison sheet (project files _sync/tajweed-mushaf/review). Set true only after that approval.
+ * Owner 2026-11-30 (late): «خط مجمع الملك فهد الملوّن انقله زى ما هو بدون تعديل مننا» — «المصحف المجوّد» is ON, fonts
+ * used exactly as published (no glyph, colour or page patching). NEXT_PUBLIC_TAJWEED_MUSHAF=0 hides it.
  */
-export const TAJWEED_MUSHAF_ENABLED: boolean = process.env.NEXT_PUBLIC_TAJWEED_MUSHAF === "1";
+export const TAJWEED_MUSHAF_ENABLED: boolean = process.env.NEXT_PUBLIC_TAJWEED_MUSHAF !== "0";
 const FONT_URLS: Record<PrintedKind, string> = {
   madina: "https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p{page}.woff2",
   tajweed: "https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p{page}.woff2",
