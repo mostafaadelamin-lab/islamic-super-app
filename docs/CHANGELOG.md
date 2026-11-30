@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.31] — mini player bar; tajweed Mushaf ready but hidden — 2026-11-30
+- The bottom audio player slides down to one thin row while browsing and opens again with a tap (app + website; eb75511).
+- «المصحف المجوّد» (tajweed-coloured Mushaf, 02767f7) is in the code but stays hidden: NEXT_PUBLIC_TAJWEED_MUSHAF / --dart-define=TAJWEED_MUSHAF are OFF until the owner confirms a sheikh reviewed it.
+- Includes everything in 1.2.30 (airport travel dua, travel duas in the duas section) and 1.2.29.
+
 ## [1.2.29] — one release of the 2026-11-29 work (app + website) — 2026-11-30
 Owner 2026-11-29: «جهزها فى نسخه وحده للموقع و الابليكاشن». Combines: adhkar ornamented themes (749f11e) and their settings fix (868d554); seven home-screen widgets (4239c3d) with their strings kept by gen_arb (d2c158e); kids tajweed in the parent lock (1a5f145); website menus list every part (155a862); coloured tajweed row above the surah index (633f7d8); «الرُّخَص الشرعية» (940ac83); adhkar: morning/evening page, clean hub, Hisn grouped into daily adhkar and duas (19f7b8d); «الصحابة والقصص» + kids «ركن الأبطال» (7e011ba; quiz hidden in store builds until reviewed); al-Habashi ruqyah section (6934c2c, audio served from /ruqyah-audio/). The sections below describe each part.
 
