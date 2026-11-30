@@ -216,6 +216,16 @@ export const sahabaSavedStore = createStore<string[]>("rattil.sahabaSaved", [], 
 /** Best quiz score per story (0..3): adults' «اختبر نفسك» and the kids' stars. */
 export const sahabaQuizStore = createStore<Record<string, number>>("rattil.sahabaQuiz", {}, scores);
 
+/** «أكمل القراءة»: the page reached in each story (0 = first) and the story read last. */
+export const sahabaPageStore = createStore<Record<string, number>>("rattil.sahabaPage", {}, scores);
+export const sahabaLastStore = createStore<string>("rattil.sahabaLast", "", (raw) =>
+  typeof raw === "string" ? raw : "",
+);
+export function setStoryPage(id: string, page: number): void {
+  sahabaPageStore.set((m) => ({ ...m, [id]: page }));
+  sahabaLastStore.set(id);
+}
+
 export function setRead(id: string, on: boolean): void {
   sahabaReadStore.set((l) => {
     const rest = l.filter((x) => x !== id);

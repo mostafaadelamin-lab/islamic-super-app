@@ -6,6 +6,7 @@ import 'package:rattil/domain/kids_learn.dart';
 import 'package:rattil/domain/lessons.dart';
 import 'package:rattil/domain/sahaba.dart';
 import 'package:rattil/ui/lessons_screen.dart';
+import 'package:rattil/ui/sahaba_book.dart';
 import 'package:rattil/ui/sahaba_kids_screen.dart';
 import 'package:rattil/ui/sahaba_screen.dart';
 
@@ -102,19 +103,27 @@ void main() {
     expect(find.text('مسموعة'), findsWidgets);
     await tester.tap(find.byKey(const Key('sahaba.item.abu-ubayda')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('sahaba.listen')), findsOneWidget);
+    // A book: framed pages turned one by one, the source under each page.
+    expect(find.byKey(const Key('sahaba.page.0')), findsOneWidget);
+    expect(find.byKey(const Key('sahaba.listenBtn')), findsOneWidget);
     expect(find.textContaining('صور من حياة الصحابة'), findsWidgets);
-    // A dotted word opens its meaning from the book's footnotes.
     final story = cat.byId('abu-ubayda')! as SahabaStory;
     expect(story.notes, isNotEmpty);
-    await tester.drag(find.byKey(const Key('sahaba.read')), const Offset(0, -40000));
-    await tester.pumpAndSettle();
+    expect(app.services.settings.storyRead('abu-ubayda'), isFalse);
+    var turns = 0;
+    while (find.byKey(const Key('sahaba.end')).evaluate().isEmpty && turns < 60) {
+      await tester.tap(find.byKey(const Key('sahaba.pageNext')).last);
+      await tester.pumpAndSettle();
+      turns++;
+    }
+    expect(turns, greaterThan(1), reason: 'the story spans several pages');
+    expect(find.byKey(const Key('sahaba.end')), findsOneWidget);
     expect(app.services.settings.storyRead('abu-ubayda'), isTrue);
+    expect(app.services.settings.lastStory, 'abu-ubayda');
+    expect(find.byKey(const Key('sahaba.listen')), findsOneWidget);
     expect(find.byKey(const Key('sahaba.next')), findsNothing, reason: 'last of the Ten');
     // Quiz (approved by the owner 2026-11-30: shown everywhere, no «pending» mark).
-    await tester.drag(find.byKey(const Key('sahaba.read')), const Offset(0, 40000));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('اختبر نفسك'));
+    await tester.tap(find.byKey(const Key('sahaba.quizStart')));
     await tester.pumpAndSettle();
     expect(story.quiz!.approved, isTrue);
     expect(find.byKey(const Key('quiz.pending')), findsNothing);
@@ -135,10 +144,41 @@ void main() {
     await pushScreen(tester, SahabaListScreen(catalog: cat, group: cat.groups.last));
     await tester.tap(find.byKey(const Key('sahaba.item.ghar')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('sunnah.hadith')), findsOneWidget);
-    expect(find.text('الشرح الميسّر'), findsOneWidget);
-    await tester.scrollUntilVisible(find.byKey(const Key('sahaba.next')), 400, scrollable: find.byType(Scrollable).last);
+    expect(find.byKey(const Key('sunnah.hadith')), findsWidgets);
+    var explain = false;
+    var turns = 0;
+    while (find.byKey(const Key('sahaba.end')).evaluate().isEmpty && turns < 30) {
+      explain = explain || find.text('الشرح الميسّر').evaluate().isNotEmpty;
+      await tester.tap(find.byKey(const Key('sahaba.pageNext')).last);
+      await tester.pumpAndSettle();
+      turns++;
+    }
+    expect(explain, isTrue);
     expect(find.byKey(const Key('sahaba.next')), findsOneWidget);
+  });
+
+  testWidgets('pages keep every word and every meaning marker, and each page fits', (tester) async {
+    await pumpApp(tester, size: tallPhone);
+    final ctx = tester.element(find.byType(Scaffold).first);
+    final pal = BookPalette.of(ctx);
+    for (final id in ['abu-bakr', 'abu-ubayda', 'ghar']) {
+      final it = cat.byId(id)!;
+      final chunks = storyChunks(it, explainLabel: 'الشرح', attribution: (s) => s.attribution);
+      for (final (w, h) in [(300.0, 520.0), (520.0, 760.0)]) {
+        final pages = paginate(
+          chunks,
+          width: w,
+          height: h,
+          style: (k) => chunkStyle(k, 19, pal),
+          scaler: TextScaler.noScaling,
+          direction: TextDirection.rtl,
+        );
+        expect(pages.length, greaterThan(1), reason: id);
+        expect(pages.every((p) => p.isNotEmpty), isTrue);
+        String joined(Iterable<BookChunk> l) => l.map((c) => c.raw).join().replaceAll(RegExp(r'\s'), '');
+        expect(joined(pages.expand((p) => p)), joined(chunks), reason: '$id ${w}x$h');
+      }
+    }
   });
 
   testWidgets('kids «ركن الأبطال»: books, quiz stars, a card won with three stars', (tester) async {

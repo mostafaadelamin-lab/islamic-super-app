@@ -75,6 +75,10 @@ for (const f of [
   "IBMPlexSansArabic-Regular.ttf",
   "IBMPlexSansArabic-SemiBold.ttf",
   "OFL-IBMPlexSansArabic.txt",
+  // «الصحابة والقصص» book pages: Amiri 1.000 (OFL), Arabic subset.
+  "Amiri-Regular.woff2",
+  "Amiri-Bold.woff2",
+  "OFL-Amiri.txt",
 ]) {
   copyFileSync(join(repo, "content/fonts", f), join(pub, "fonts", f));
 }

@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutFonts =>
-      'Fonts: Quran — KFGQPC HAFS Uthmanic Script v18 (King Fahd Complex, unmodified, under its licence); interface — IBM Plex Sans Arabic, SIL Open Font License 1.1.';
+      'Fonts: Quran — KFGQPC HAFS Uthmanic Script v18 (King Fahd Complex, unmodified, under its licence); interface — IBM Plex Sans Arabic and, for «الصحابة والقصص» pages, Amiri, both SIL Open Font License 1.1.';
 
   @override
   String get aboutOpenSource => 'Open source and free forever. No tracking, no ads, no in-app purchases.';
@@ -4099,6 +4099,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sahabaBadgeRead => 'Read';
 
   @override
+  String get sahabaContents => 'Contents';
+
+  @override
+  String get sahabaContinue => 'Continue reading';
+
+  @override
   String get sahabaEntrySub =>
       'The Ten · famous Companions · Mothers of the Believers · Successors · Prophets · Seerah · stories from the Sunnah — read and listen';
 
@@ -4108,6 +4114,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sahabaIntro =>
       'Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.';
+
+  @override
+  String get sahabaLibrary => 'Library';
+
+  @override
+  String sahabaLibraryCount(String books, String stories) {
+    return '$books books · $stories stories';
+  }
 
   @override
   String get sahabaListen => 'Listen';
@@ -4122,6 +4136,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sahabaMarkRead => 'Mark as read';
+
+  @override
+  String get sahabaMarkedRead => 'Marked as read';
 
   @override
   String get sahabaMarks => 'Marks:';
@@ -4141,6 +4158,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String sahabaNext(String title) {
     return 'Next: $title';
   }
+
+  @override
+  String get sahabaNextInBook => 'Next story in this book';
+
+  @override
+  String get sahabaNextPage => 'Next page';
 
   @override
   String get sahabaNoResults => 'No story with that name.';
@@ -4166,6 +4189,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String sahabaPage(String n) {
     return 'p. $n';
   }
+
+  @override
+  String sahabaPageNofM(String n, String m) {
+    return '$n of $m';
+  }
+
+  @override
+  String sahabaPageOf(String n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get sahabaPrevPage => 'Previous page';
 
   @override
   String get sahabaQuiz => 'Test yourself';
@@ -4204,11 +4240,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sahabaQuizStart => 'Start the quiz';
+
+  @override
   String get sahabaRead => 'Read';
 
   @override
   String sahabaReadCount(String n) {
     return '$n read';
+  }
+
+  @override
+  String sahabaReadOfTotal(String read, String total) {
+    return '$read of $total read';
   }
 
   @override
@@ -4230,11 +4274,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sahabaShareFooter => 'From the Rattil wa Salli app — rattilwasalli.com';
 
   @override
+  String get sahabaShelfNotStarted => 'Not started';
+
+  @override
+  String sahabaShelfRead(String n) {
+    return 'Read $n';
+  }
+
+  @override
   String get sahabaSource => 'Source';
 
   @override
   String get sahabaSourcesNote =>
       'Texts from al-Basha\'s «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi\'s «Sifat al-Safwa», Ibn Hazm\'s «Jawami al-Sira» and HadeethEnc. Full list on the sources page.';
+
+  @override
+  String get sahabaStartReading => 'Start reading';
 
   @override
   String sahabaStoriesCount(String n) {
@@ -4249,6 +4304,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sahabaTextSize => 'Text size';
+
+  @override
+  String get sahabaTheEnd => 'The end';
 
   @override
   String get sahabaTitle => 'Companions & stories';

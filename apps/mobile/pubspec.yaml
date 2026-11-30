@@ -73,6 +73,12 @@ flutter:
     - family: KFGQPC HAFS Uthmanic Script
       fonts:
         - asset: assets/fonts/KFGQPC-HAFS-Uthmanic-v22.ttf
+    # «الصحابة والقصص» book pages (Amiri 1.000, OFL, Arabic subset).
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700
     - family: IBM Plex Sans Arabic
       fonts:
         - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf

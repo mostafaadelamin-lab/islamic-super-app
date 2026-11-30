@@ -30,6 +30,7 @@ import {
 } from "@/lib/sahaba";
 import { Icon, type IconName } from "./Icon";
 import { NowPlaying, PlayerSlot, type Track } from "./RecitationLibrary";
+import { BookReader, ContinueCard, Contents, Shelf } from "./SahabaBook";
 import { SAHABA_CSS } from "./sahaba-css";
 import { sahabaStr } from "./sahaba-strings";
 
@@ -354,17 +355,6 @@ function StoryPage({
   const idx = list.findIndex((x) => x.id === item.id);
   const next = idx >= 0 ? list[idx + 1] : undefined;
 
-  // ✓ when the end of the story comes into view.
-  useEffect(() => {
-    const end = document.getElementById("sh-end");
-    if (!end || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) setRead(item.id, true);
-    });
-    io.observe(end);
-    return () => io.disconnect();
-  }, [item.id, quiz]);
-
   const sourceLine = (st: SahabaStory): string => {
     const b = cat.books[st.book];
     const where = [st.vol ? s.vol(n(Number(st.vol))) : "", st.page ? s.page(n(st.page)) : ""]
@@ -372,6 +362,10 @@ function StoryPage({
       .join(" · ");
     return b ? [`«${b.ar}»`, b.author, where].filter(Boolean).join(" · ") : where;
   };
+  const shortSource = (st: SahabaStory): string =>
+    [cat.books[st.book]?.ar ?? "", st.vol ? s.vol(n(Number(st.vol))) : "", st.page ? s.page(n(st.page)) : ""]
+      .filter(Boolean)
+      .join(" · ");
   const sourceRow = (line: string) => (
     <div className="sh-source">
       <Icon name="book" size={16} />
@@ -393,21 +387,11 @@ function StoryPage({
           {paras(it).map((p, k) => (
             <Para key={k} text={p.t} notes={it.notes} onWord={(w, m) => setMeaning([w, m])} />
           ))}
-          {Object.keys(it.notes).length ? <p className="muted small">{s.meaningsHint}</p> : null}
-          {meaning ? (
-            <div className="sh-meaning" data-testid="sahaba-meaning" role="status">
-              <span className="muted small">{s.meaningTitle}</span>
-              <div>
-                <strong>{meaning[0]}</strong>: {meaning[1]}
-              </div>
-            </div>
-          ) : null}
-          {sourceRow(sourceLine(it))}
         </>
       );
     }
     if (it.kind === "sunnah")
-      return <SunnahBody locale={locale} it={it} source={sourceRow(s.sunnahSource)} />;
+      return <SunnahBody locale={locale} it={it} />;
     return null;
   };
   const shareText = (): string =>
@@ -505,70 +489,96 @@ function StoryPage({
           <Icon name="chevron" />
         </Link>
       ) : null}
-      {hasQuiz ? (
-        <div className="sh-tabs" role="group">
-          <button
-            type="button"
-            className={quiz ? "btn btn-sm" : "btn btn-sm btn-primary"}
-            aria-pressed={!quiz}
-            onClick={() => setQuiz(false)}
-          >
-            {s.story}
+      {quiz && item.quiz ? (
+        <>
+          <button type="button" className="btn btn-sm" data-testid="sahaba-quiz-back" onClick={() => setQuiz(false)}>
+            <Icon name="openBook" /> {s.story}
           </button>
-          <button
-            type="button"
-            className={quiz ? "btn btn-sm btn-primary" : "btn btn-sm"}
-            aria-pressed={quiz}
-            data-testid="sahaba-tab-quiz"
-            onClick={() => setQuiz(true)}
-          >
-            {s.quiz}
+          <QuizBox locale={locale} id={item.id} quiz={item.quiz} />
+        </>
+      ) : null}
+      {!quiz && item.kind !== "prophet" ? (
+        <BookReader
+          key={item.id}
+          locale={locale}
+          id={item.id}
+          source={item.kind === "story" ? shortSource(item) : item.attribution}
+          onEnd={() => setRead(item.id, true)}
+          end={
+            <div className="sh-end">
+              <div className="sh-band">{s.theEnd}</div>
+              {isRead ? <p className="sh-green sh-center">{s.markedRead}</p> : null}
+              {hasQuiz ? (
+                <p className="sh-center">
+                  <button
+                    type="button"
+                    className="btn sh-gold-btn"
+                    data-testid="sahaba-tab-quiz"
+                    onClick={() => {
+                      setQuiz(true);
+                      window.scrollTo?.({ top: 0 });
+                    }}
+                  >
+                    <Icon name="help" /> {s.quiz} · {s.quizCount(n(item.quiz?.items.length ?? 0))}
+                  </button>
+                </p>
+              ) : null}
+              {item.kind === "story" ? sourceRow(sourceLine(item)) : sourceRow(s.sunnahSource)}
+              {item.kind === "story" && Object.keys(item.notes).length ? (
+                <p className="muted small">{s.meaningsHint}</p>
+              ) : null}
+              <div className="row sh-mt">
+                <button
+                  type="button"
+                  className={isRead ? "btn btn-sm btn-primary" : "btn btn-sm"}
+                  aria-pressed={isRead}
+                  data-testid="sahaba-done"
+                  onClick={() => setRead(item.id, !isRead)}
+                >
+                  <Icon name="check" /> {isRead ? s.bDone : s.markRead}
+                </button>
+              </div>
+              {next ? (
+                <button
+                  type="button"
+                  className="sh-item sh-mt"
+                  data-testid="sahaba-next"
+                  onClick={() => onOpen(next.id)}
+                >
+                  <span className="sh-mini-cover" data-group={next.group} />
+                  <span className="tile-text">
+                    <strong className="sh-bookface">{next.ar}</strong>
+                    <span className="muted small">{s.nextInBook}</span>
+                  </span>
+                  <Icon name="chevron" />
+                </button>
+              ) : null}
+            </div>
+          }
+        >
+          <article className="sh-pages">
+            <h2>{item.ar}</h2>
+            {item.sub && item.kind === "story" ? <p className="sh-subtitle">{item.sub}</p> : null}
+            {body(item)}
+          </article>
+        </BookReader>
+      ) : null}
+      {meaning ? (
+        <div className="sh-meaning" data-testid="sahaba-meaning" role="status">
+          <button type="button" className="sh-meaning-x" aria-label="×" onClick={() => setMeaning(null)}>
+            ×
           </button>
+          <span className="muted small">{s.meaningTitle}</span>
+          <div>
+            <strong>{meaning[0]}</strong>: {meaning[1]}
+          </div>
         </div>
       ) : null}
-      {quiz && item.quiz ? (
-        <QuizBox locale={locale} id={item.id} quiz={item.quiz} />
-      ) : (
-        <>
-          {item.kind === "prophet" ? null : (
-            <article className="sh-read" data-testid="sahaba-read">
-              <h2>{item.ar}</h2>
-              {body(item)}
-            </article>
-          )}
-          <div id="sh-end" className="row sh-mt">
-            <button
-              type="button"
-              className={isRead ? "btn btn-sm btn-primary" : "btn btn-sm"}
-              aria-pressed={isRead}
-              data-testid="sahaba-done"
-              onClick={() => setRead(item.id, !isRead)}
-            >
-              <Icon name="check" /> {isRead ? s.bDone : s.markRead}
-            </button>
-          </div>
-          {next ? (
-            <button
-              type="button"
-              className="sh-item sh-mt"
-              data-testid="sahaba-next"
-              onClick={() => onOpen(next.id)}
-            >
-              <Icon name={doorIcon(next.group)} />
-              <span className="tile-text">
-                <strong>{s.nextStory(next.ar)}</strong>
-                {next.sub ? <span className="muted small">{next.sub}</span> : null}
-              </span>
-              <Icon name="chevron" />
-            </button>
-          ) : null}
-        </>
-      )}
     </>
   );
 }
 
-function SunnahBody({ locale, it, source }: { locale: Locale; it: SunnahStory; source: ReactNode }) {
+function SunnahBody({ locale, it }: { locale: Locale; it: SunnahStory }) {
   const s = sahabaStr(locale);
   return (
     <>
@@ -585,7 +595,6 @@ function SunnahBody({ locale, it, source }: { locale: Locale; it: SunnahStory; s
         .map((p) => (
           <p key={p}>{p.trim()}</p>
         ))}
-      {source}
     </>
   );
 }
@@ -735,84 +744,53 @@ export function SahabaView({ locale }: { locale: Locale }) {
         <button type="button" className="btn btn-sm" data-testid="sahaba-back" onClick={() => go(null)}>
           <Icon name="back" /> {s.title}
         </button>
-        <h2>{groupTitle(g, ar) ?? ""}</h2>
-        <input
-          className="input"
-          type="search"
-          placeholder={s.search}
-          aria-label={s.search}
-          value={query}
-          data-testid="sahaba-search"
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <p className="row small sh-gap">
-          <span className="muted">{s.marks}</span>
-          <span className="sh-b sh-b-read">{s.bRead}</span>
-          <span className="sh-b sh-b-audio">{s.bAudio}</span>
-          <span className="sh-b sh-b-done">{s.bDone}</span>
-        </p>
-        {note ? <p className="muted small">{note}</p> : null}
-        {view.id === "ten" && cat.tenHadith && !query ? (
-          <div className="sh-hadith-ten" data-testid="sahaba-ten-hadith">
-            {cat.tenHadith.text}
-            <p className="muted small">{cat.tenHadith.source}</p>
-          </div>
+        {g ? (
+          <Contents
+            locale={locale}
+            group={g}
+            items={results}
+            read={read}
+            note={note}
+            onOpen={(id) => openStory(id)}
+            extra={
+              <>
+                <input
+                  className="input sh-mt"
+                  type="search"
+                  placeholder={s.search}
+                  aria-label={s.search}
+                  value={query}
+                  data-testid="sahaba-search"
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {view.id === "ten" && cat.tenHadith && !query ? (
+                  <div className="sh-hadith-ten" data-testid="sahaba-ten-hadith">
+                    {cat.tenHadith.text}
+                    <p className="muted small">{cat.tenHadith.source}</p>
+                  </div>
+                ) : null}
+                {results.length ? null : <p className="muted">{s.none}</p>}
+              </>
+            }
+          />
         ) : null}
-        {results.length ? null : <p className="muted">{s.none}</p>}
-        <ul className="sh-list sh-mt" data-testid="sahaba-list">
-          {results.map((x, k) => (
-            <ItemRow
-              key={x.id}
-              locale={locale}
-              item={x}
-              num={view.id === "ten" && !query ? k + 1 : undefined}
-              read={read.includes(x.id)}
-              onOpen={(id) => openStory(id)}
-            />
-          ))}
-        </ul>
       </>
     );
   }
 
   const savedItems = saved.map((id) => byId(cat, id)).filter((x): x is SahabaItem => Boolean(x));
-  const door = (id: string, wide = false) => {
-    const g = cat.groups.find((x) => x.id === id);
-    if (!g) return null;
-    const items = inGroup(cat, id);
-    const audio = items.filter((x) => x.audio.length).length;
-    const done = items.filter((x) => read.includes(x.id)).length;
-    return (
-      <button
-        key={id}
-        type="button"
-        className={wide ? "sh-door sh-door-wide" : "sh-door"}
-        data-testid={`sahaba-door-${id}`}
-        onClick={() => go(`g-${id}`)}
-      >
-        <span className="sh-ico">
-          <Icon name={doorIcon(id)} />
-        </span>
-        <span className="tile-text">
-          <strong>{ar ? g.ar : g.en}</strong>
-          <span className="muted small">
-            {[s.count(n(items.length)), audio ? s.audioCount(n(audio)) : "", done ? s.readCount(n(done)) : ""]
-              .filter(Boolean)
-              .join(" · ")}
-          </span>
-        </span>
-      </button>
-    );
-  };
+  const total = cat.stories.length + cat.sunnah.length + cat.prophets.length;
   return (
     <>
       <Styles />
       <p className="muted">{s.intro}</p>
       <StoryOfDay locale={locale} onOpen={openStory} />
-      <div className="sh-doors" data-testid="sahaba-doors">
-        {cat.groups.filter((g) => g.id !== "sunnah").map((g) => door(g.id))}
-        {door("sunnah", true)}
+      <ContinueCard locale={locale} cat={cat} byId={(id) => byId(cat, id)} onOpen={(id) => openStory(id)} />
+      <div className="sh-lib-head">
+        <h2 className="section-title">{s.library}</h2>
+        <span className="muted small">{s.libraryCount(n(cat.groups.length), n(total))}</span>
       </div>
+      <Shelf locale={locale} cat={cat} read={read} onOpen={(id) => go(`g-${id}`)} />
       {savedItems.length ? (
         <>
           <h2 className="section-title">{s.saved}</h2>

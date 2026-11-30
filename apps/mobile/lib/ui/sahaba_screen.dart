@@ -16,6 +16,7 @@ import 'l10n_ext.dart';
 import 'lessons_screen.dart' show loadLessons, lessonEpisode;
 import 'play_origin.dart';
 import 'r_icon.dart';
+import 'sahaba_book.dart';
 import 'stories_screen.dart' show NarrationBar, InlineNarrationPlayer;
 import 'story_screen.dart';
 
@@ -271,7 +272,7 @@ class StoryOfDayCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         item.ar,
-                        style: theme.textTheme.titleLarge?.copyWith(color: cream, fontWeight: FontWeight.w700),
+                        style: const TextStyle(fontFamily: bookFont, fontSize: 24, height: 1.4, color: cream, fontWeight: FontWeight.w700),
                       ),
                       if (item.sub != null && item.sub!.isNotEmpty || minutes > 0)
                         Text(
@@ -361,8 +362,8 @@ class SahabaHubScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final ar = context.isArabic;
     final theme = Theme.of(context);
+    final pal = BookPalette.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(l.sahabaTitle),
@@ -395,101 +396,54 @@ class SahabaHubScreen extends StatelessWidget {
               builder: (context, _) {
                 final st = context.services.settings;
                 final saved = [for (final id in st.savedStories) ?cat.byId(id)];
-                Widget door(SahabaGroup g, {bool wide = false}) {
-                  final items = cat.inGroup(g.id);
-                  final audio = items.where((x) => x.audio.isNotEmpty).length;
-                  final read = items.where((x) => st.storyRead(x.id)).length;
-                  return Card(
-                    key: Key('sahaba.door.${g.id}'),
-                    margin: EdgeInsets.zero,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => SahabaListScreen(catalog: cat, group: g)),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(DesignTokens.spaceMd),
-                        child: Flex(
-                          direction: wide ? Axis.horizontal : Axis.vertical,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(DesignTokens.spaceSm),
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.secondary.withValues(alpha: 0.18),
-                                borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                              ),
-                              child: RIcon(_doorIcons[g.id] ?? RIcons.book, color: theme.colorScheme.primary),
-                            ),
-                            SizedBox(width: wide ? DesignTokens.spaceMd : 0, height: wide ? 0 : DesignTokens.spaceSm),
-                            Flexible(
-                              fit: wide ? FlexFit.tight : FlexFit.loose,
-                              child: Column(
-                                crossAxisAlignment: wide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    g.title(ar),
-                                    textAlign: wide ? TextAlign.start : TextAlign.center,
-                                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    [
-                                      l.sahabaStoriesCount(context.num(items.length)),
-                                      if (audio > 0) l.sahabaAudioCount(context.num(audio)),
-                                      if (read > 0) l.sahabaReadCount(context.num(read)),
-                                    ].join(' · '),
-                                    textAlign: wide ? TextAlign.start : TextAlign.center,
-                                    style: theme.textTheme.bodySmall,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }
-
-                final doors = [for (final g in cat.groups) if (g.id != 'sunnah') g];
-                final sunnah = cat.groups.where((g) => g.id == 'sunnah').firstOrNull;
+                final total = cat.stories.length + cat.sunnah.length + cat.prophets.length;
                 return ListView(
                   key: const Key('sahaba.hub'),
                   padding: const EdgeInsets.only(bottom: DesignTokens.spaceXl),
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, 0),
-                      child: Text(l.sahabaIntro, style: theme.textTheme.bodyMedium),
-                    ),
                     const StoryOfDayCard(),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spaceLg),
-                      child: GridView.count(
-                        crossAxisCount: MediaQuery.sizeOf(context).width > 700 ? 3 : 2,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        mainAxisSpacing: DesignTokens.spaceSm,
-                        crossAxisSpacing: DesignTokens.spaceSm,
-                        childAspectRatio: 1.25,
-                        children: [for (final g in doors) door(g)],
+                      child: ContinueReadingCard(catalog: cat, onOpen: (it) => openSahabaItem(context, cat, it)),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, 0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(l.sahabaLibrary, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                          const Spacer(),
+                          Text(
+                            l.sahabaLibraryCount(context.num(cat.groups.length), context.num(total)),
+                            style: theme.textTheme.bodySmall?.copyWith(color: pal.muted),
+                          ),
+                        ],
                       ),
                     ),
-                    if (sunnah != null)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceSm, DesignTokens.spaceLg, 0),
-                        child: door(sunnah, wide: true),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spaceLg),
+                      child: SahabaShelf(
+                        catalog: cat,
+                        onOpen: (g) => Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => SahabaListScreen(catalog: cat, group: g)),
+                        ),
                       ),
+                    ),
                     if (saved.isNotEmpty) ...[
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceLg, DesignTokens.spaceLg, 0),
+                        padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, 0),
                         child: Text(l.sahabaSaved, style: theme.textTheme.titleSmall),
                       ),
                       for (final it in saved) _StoryTile(catalog: cat, item: it, list: saved),
                     ],
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceLg, DesignTokens.spaceLg, 0),
-                      child: Text(l.sahabaSourcesNote, style: theme.textTheme.bodySmall),
+                      padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, 0),
+                      child: Text(
+                        l.sahabaSourcesNote,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(color: pal.muted),
+                      ),
                     ),
                   ],
                 );
@@ -573,6 +527,7 @@ class _SahabaListScreenState extends State<SahabaListScreen> {
         if (q.isEmpty || _norm(s.ar).contains(q) || _norm(s.sub ?? '').contains(q)) s,
     ];
     final ten = g?.id == 'ten' && q.isEmpty ? cat.tenHadith : null;
+    if (g != null) return _contents(context, cat, g, all, ten);
     return Scaffold(
       appBar: AppBar(title: Text(g?.title(context.isArabic) ?? l.sahabaSearch)),
       bottomNavigationBar: const Column(mainAxisSize: MainAxisSize.min, children: [NarrationBar(), MiniPlayer()]),
@@ -645,6 +600,177 @@ class _SahabaListScreenState extends State<SahabaListScreen> {
                 _StoryTile(catalog: cat, item: it, list: items, number: g?.id == 'ten' && q.isEmpty ? i + 1 : null),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  /// A door as a book: its cover with «ابدأ/أكمل القراءة», then the contents page with each story's
+  /// page in the printed book, ✓ for the stories read and 🎧 for those with an episode.
+  Widget _contents(BuildContext context, SahabaCatalog cat, SahabaGroup g, List<SahabaItem> items, TenHadith? ten) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final pal = BookPalette.of(context);
+    final note = _groupNote(context, g.id);
+    return Scaffold(
+      appBar: AppBar(title: Text(g.title(context.isArabic))),
+      bottomNavigationBar: const Column(mainAxisSize: MainAxisSize.min, children: [NarrationBar(), MiniPlayer()]),
+      body: ReadableWidth(
+        child: ListenableBuilder(
+          listenable: context.services.settings,
+          builder: (context, _) {
+            final st = context.services.settings;
+            final read = items.where((x) => st.storyRead(x.id)).length;
+            final audio = items.where((x) => x.audio.isNotEmpty).length;
+            final last = st.lastStory;
+            final resume = items.where((x) => x.id == last).firstOrNull;
+            final start = resume ?? items.where((x) => !st.storyRead(x.id)).firstOrNull ?? items.firstOrNull;
+            return ListView(
+              key: const Key('sahaba.list'),
+              padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, DesignTokens.spaceXl),
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(width: 104, height: 144, child: BookCover(group: g.id, title: g.title(context.isArabic))),
+                    const SizedBox(width: DesignTokens.spaceMd),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            g.title(context.isArabic),
+                            style: TextStyle(fontFamily: bookFont, fontSize: 22, height: 1.4, fontWeight: FontWeight.w700, color: pal.title),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            [
+                              l.sahabaStoriesCount(context.num(items.length)),
+                              if (audio > 0) l.sahabaAudioCount(context.num(audio)),
+                            ].join(' · '),
+                            style: theme.textTheme.bodySmall?.copyWith(color: pal.muted),
+                          ),
+                          Text(
+                            l.sahabaReadOfTotal(context.num(read), context.num(items.length)),
+                            style: theme.textTheme.bodySmall?.copyWith(color: doneGreen),
+                          ),
+                          const SizedBox(height: DesignTokens.spaceSm),
+                          if (start != null)
+                            FilledButton.icon(
+                              key: const Key('sahaba.bookStart'),
+                              style: FilledButton.styleFrom(backgroundColor: AppTheme.brand('gold'), foregroundColor: const Color(0xFF3B2410)),
+                              icon: const RIcon(RIcons.openBook, size: 18, color: Color(0xFF3B2410)),
+                              label: Text(resume != null || read > 0 ? l.sahabaContinue : l.sahabaStartReading),
+                              onPressed: () => openSahabaItem(context, cat, start, list: items),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                if (note != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: DesignTokens.spaceMd),
+                    child: Text(note, style: theme.textTheme.bodySmall?.copyWith(color: pal.muted)),
+                  ),
+                if (ten != null)
+                  Container(
+                    key: const Key('sahaba.tenHadith'),
+                    margin: const EdgeInsets.only(top: DesignTokens.spaceMd),
+                    padding: const EdgeInsets.all(DesignTokens.spaceMd),
+                    decoration: BoxDecoration(
+                      color: pal.paper,
+                      borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                      border: Border.all(color: pal.gold.withValues(alpha: 0.6)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(ten.text, style: TextStyle(fontFamily: bookFont, fontSize: 18, height: 2.0, color: pal.ink)),
+                        Divider(color: pal.line),
+                        Text(ten.source, style: theme.textTheme.bodySmall?.copyWith(color: pal.muted)),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: DesignTokens.spaceMd),
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(center: const Alignment(0, -0.3), radius: 1.2, colors: [pal.paper, pal.paperEdge]),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: pal.gold, width: 1.6),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(DesignTokens.spaceMd, DesignTokens.spaceMd, DesignTokens.spaceMd, DesignTokens.spaceSm),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      TitleBand(l.sahabaContents),
+                      const SizedBox(height: DesignTokens.spaceXs),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 4,
+                        children: [
+                          _Badge(icon: RIcons.openBook, label: l.sahabaBadgeRead, kind: 0),
+                          _Badge(icon: RIcons.headphones, label: l.sahabaBadgeAudio, kind: 1),
+                          _Badge(icon: RIcons.check, label: l.sahabaBadgeDone, kind: 2),
+                        ],
+                      ),
+                      const SizedBox(height: DesignTokens.spaceXs),
+                      for (final (i, it) in items.indexed) _tocRow(context, cat, it, i, items),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _tocRow(BuildContext context, SahabaCatalog cat, SahabaItem it, int i, List<SahabaItem> items) {
+    final pal = BookPalette.of(context);
+    final done = context.services.settings.storyRead(it.id);
+    final page = it is SahabaStory ? it.page : null;
+    return InkWell(
+      key: Key('sahaba.item.${it.id}'),
+      onTap: () => openSahabaItem(context, cat, it, list: items),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: pal.line.withValues(alpha: 0.5)))),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 30,
+              child: Text(
+                context.num(i + 1),
+                style: TextStyle(fontFamily: bookFont, fontWeight: FontWeight.w700, fontSize: 16, color: pal.gold),
+              ),
+            ),
+            Flexible(
+              flex: 6,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    it.ar,
+                    style: TextStyle(fontFamily: bookFont, fontSize: 17.5, height: 1.35, color: done ? pal.title : pal.ink),
+                  ),
+                  if (it.sub != null && it.sub!.isNotEmpty)
+                    Text(it.sub!, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: pal.muted)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            const Expanded(flex: 2, child: DottedLeader()),
+            const SizedBox(width: 6),
+            if (it.audio.isNotEmpty) Padding(padding: const EdgeInsetsDirectional.only(end: 4), child: RIcon(RIcons.headphones, size: 14, color: pal.muted)),
+            if (page != null) Text(context.num(page), style: TextStyle(fontFamily: bookFont, fontSize: 15, color: pal.ink)),
+            SizedBox(
+              width: 22,
+              child: done ? const RIcon(RIcons.check, size: 16, color: doneGreen) : null,
+            ),
+          ],
         ),
       ),
     );
@@ -798,29 +924,27 @@ class SahabaStoryScreen extends StatefulWidget {
 }
 
 class _SahabaStoryScreenState extends State<SahabaStoryScreen> {
-  final _scroll = ScrollController();
   final _taps = <TapGestureRecognizer>[];
-  late bool _quiz = widget.startOnQuiz && quizVisible(widget.item.quiz);
+  PageController? _pager;
+  List<List<BookChunk>> _pages = const [];
+  Object? _pagesKey;
+  int _page = 0;
 
   SahabaItem get item => widget.item;
 
   @override
   void initState() {
     super.initState();
-    _scroll.addListener(_onScroll);
-  }
-
-  void _onScroll() {
-    final p = _scroll.position;
-    if (!_quiz && p.maxScrollExtent > 0 && p.pixels >= p.maxScrollExtent - 120) {
-      final st = context.services.settings;
-      if (!st.storyRead(item.id)) st.setStoryRead(item.id, true);
+    if (widget.startOnQuiz && quizVisible(item.quiz)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openQuiz();
+      });
     }
   }
 
   @override
   void dispose() {
-    _scroll.dispose();
+    _pager?.dispose();
     for (final t in _taps) {
       t.dispose();
     }
@@ -850,60 +974,6 @@ class _SahabaStoryScreenState extends State<SahabaStoryScreen> {
             Text(meaning, key: const Key('meaning.text'), style: theme.textTheme.bodyLarge?.copyWith(height: 1.8)),
           ],
         ),
-      ),
-    );
-  }
-
-  /// A paragraph: the word before each `{k}` marker is dotted-underlined and opens its meaning.
-  Widget _para(SahabaPara p, Map<String, String> notes, TextStyle base) {
-    final t = p.text;
-    final heading = t.length < 60 && (t.startsWith('[') || t.endsWith(':')) && !t.contains('{');
-    if (t.trim() == '* * *') {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: DesignTokens.spaceSm),
-        child: Text('*   *   *', textAlign: TextAlign.center, style: base.copyWith(color: AppTheme.brand('gold'))),
-      );
-    }
-    final spans = <InlineSpan>[];
-    var at = 0;
-    for (final m in SahabaPara.marker.allMatches(t)) {
-      final before = t.substring(at, m.start);
-      final meaning = notes[m.group(1)];
-      final ws = before.lastIndexOf(RegExp(r'[\s"«(]'));
-      final word = before.substring(ws + 1);
-      spans.add(TextSpan(text: before.substring(0, ws + 1)));
-      if (meaning == null || word.isEmpty) {
-        spans.add(TextSpan(text: word));
-      } else {
-        final r = TapGestureRecognizer()..onTap = () => _meaning(word, meaning);
-        _taps.add(r);
-        spans.add(
-          TextSpan(
-            text: word,
-            recognizer: r,
-            style: TextStyle(
-              decoration: TextDecoration.underline,
-              decorationStyle: TextDecorationStyle.dotted,
-              decorationColor: AppTheme.brand('gold'),
-              decorationThickness: 2,
-            ),
-          ),
-        );
-      }
-      at = m.end;
-    }
-    spans.add(TextSpan(text: t.substring(at)));
-    final quoted = t.startsWith('"') && t.endsWith('"');
-    return Padding(
-      padding: const EdgeInsets.only(bottom: DesignTokens.spaceSm),
-      child: Text.rich(
-        TextSpan(children: spans),
-        textAlign: quoted ? TextAlign.center : TextAlign.start,
-        style: heading
-            ? base.copyWith(fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.primary)
-            : quoted
-            ? base.copyWith(color: Theme.of(context).colorScheme.primary)
-            : base,
       ),
     );
   }
@@ -957,20 +1027,198 @@ class _SahabaStoryScreenState extends State<SahabaStoryScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  void _openQuiz() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(item.ar)),
+          body: ReadableWidth(
+            child: ListView(
+              padding: const EdgeInsets.all(DesignTokens.spaceLg),
+              children: [QuizView(key: ValueKey('quiz.${item.id}'), id: item.id, quiz: item.quiz!)],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _listen() {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, 0, DesignTokens.spaceLg, DesignTokens.spaceLg),
+          child: _ListenCard(item: item),
+        ),
+      ),
+    );
+  }
+
+  /// The short source under each page: the book, volume and page (or the hadith's collector).
+  String _footSource() {
+    final it = item;
+    if (it is SahabaStory) {
+      final b = widget.catalog.books[it.book];
+      return [
+        if (b != null) b.ar,
+        if (it.vol != null && it.vol!.isNotEmpty) context.l10n.sahabaVol(context.num(it.vol!)),
+        if (it.page != null) context.l10n.sahabaPage(context.num(it.page!)),
+      ].join(' · ');
+    }
+    if (it is SunnahStory) return it.attribution;
+    return '';
+  }
+
+  void _turn(int to) {
+    final p = _pager;
+    if (p == null || !p.hasClients || to < 0 || to > _pages.length) return;
+    p.animateToPage(to, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+  }
+
+  void _onPage(int i) {
+    setState(() => _page = i);
+    final st = context.services.settings;
+    st.setStoryPage(item.id, i);
+    if (i >= _pages.length && !st.storyRead(item.id)) st.setStoryRead(item.id, true);
+  }
+
+  Widget _chunk(BookChunk c, double size, BookPalette pal) {
+    final notes = item is SahabaStory ? (item as SahabaStory).notes : const <String, String>{};
+    final text = Text.rich(
+      chunkSpan(c.raw, notes, bookDotColor(), _taps, _meaning),
+      key: c.kind == ChunkKind.hadith ? const Key('sunnah.hadith') : null,
+      textAlign: chunkAlign(c.kind),
+      style: chunkStyle(c.kind, size, pal),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: chunkGap),
+      child: c.kind == ChunkKind.hadith ? DecoratedBox(decoration: BoxDecoration(color: pal.gold.withValues(alpha: 0.10)), child: text) : text,
+    );
+  }
+
+  Widget _footer(int i, BookPalette pal) {
+    final l = context.l10n;
+    final small = TextStyle(fontSize: 11.5, color: pal.muted);
+    Widget arrow(String key, RIconData icon, String tip, int to, bool on) => Tooltip(
+      message: tip,
+      child: InkResponse(
+        key: Key(key),
+        radius: 18,
+        onTap: on ? () => _turn(to) : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: RIcon(icon, size: 20, color: on ? pal.title : pal.line),
+        ),
+      ),
+    );
+    return Row(
+      children: [
+        arrow('sahaba.pagePrev', RIcons.chevron, l.sahabaPrevPage, i - 1, i > 0),
+        Expanded(child: Text(_footSource(), maxLines: 1, overflow: TextOverflow.ellipsis, style: small)),
+        Text(
+          l.sahabaPageNofM(context.num(i + 1), context.num(_pages.length)),
+          style: TextStyle(fontFamily: bookFont, fontSize: 15, color: pal.title),
+        ),
+        arrow('sahaba.pageNext', RIcons.chevronForward, l.sahabaNextPage, i + 1, true),
+      ],
+    );
+  }
+
+  /// After the last page: ✓ read, «اختبر نفسك», «استمع», the source and the next story in this book.
+  Widget _endPage(BookPalette pal) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final st = context.services.settings;
-    final hasQuiz = quizVisible(item.quiz);
-    for (final t in _taps) {
-      t.dispose();
-    }
-    _taps.clear();
+    final next = _next;
+    return BookPaper(
+      key: const Key('sahaba.end'),
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          const SizedBox(height: DesignTokens.spaceLg),
+          TitleBand(l.sahabaTheEnd),
+          const SizedBox(height: DesignTokens.spaceSm),
+          if (st.storyRead(item.id))
+            Text(l.sahabaMarkedRead, textAlign: TextAlign.center, style: const TextStyle(color: doneGreen, fontWeight: FontWeight.w600)),
+          const SizedBox(height: DesignTokens.spaceMd),
+          if (quizVisible(item.quiz))
+            Center(
+              child: FilledButton.icon(
+                key: const Key('sahaba.quizStart'),
+                style: FilledButton.styleFrom(backgroundColor: AppTheme.brand('gold'), foregroundColor: const Color(0xFF3B2410)),
+                icon: const RIcon(RIcons.help, size: 18, color: Color(0xFF3B2410)),
+                label: Text('${l.sahabaQuiz} · ${l.sahabaQuizCount(context.num(item.quiz!.items.length))}'),
+                onPressed: _openQuiz,
+              ),
+            ),
+          const SizedBox(height: DesignTokens.spaceMd),
+          _ListenCard(item: item),
+          const SizedBox(height: DesignTokens.spaceSm),
+          Row(
+            children: [
+              RIcon(RIcons.book, size: 16, color: pal.muted),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  item is SahabaStory ? _sourceLine(item as SahabaStory) : l.sahabaSunnahSource,
+                  key: const Key('sahaba.sourceLine'),
+                  style: theme.textTheme.bodySmall?.copyWith(color: pal.muted),
+                ),
+              ),
+              TextButton(
+                key: const Key('sahaba.source'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => InAppDocScreen(title: l.sahabaSource, asset: InAppDocScreen.sourcesAsset, anchor: 'sahaba'),
+                  ),
+                ),
+                child: Text(l.sahabaSource),
+              ),
+            ],
+          ),
+          if (item is SahabaStory && (item as SahabaStory).notes.isNotEmpty)
+            Text(l.sahabaMeaningsHint, style: theme.textTheme.bodySmall?.copyWith(color: pal.muted)),
+          const SizedBox(height: DesignTokens.spaceSm),
+          _doneRow(),
+          if (next != null) ...[
+            const SizedBox(height: DesignTokens.spaceSm),
+            Card(
+              margin: EdgeInsets.zero,
+              color: pal.paper,
+              child: ListTile(
+                key: const Key('sahaba.next'),
+                leading: SizedBox(width: 22, height: 30, child: BookCover(group: next.group, title: '')),
+                title: Text(next.ar, style: TextStyle(fontFamily: bookFont, fontSize: 18, color: pal.ink)),
+                subtitle: Text(l.sahabaNextInBook, style: TextStyle(color: pal.muted)),
+                trailing: const RIcon(RIcons.chevron, size: 18),
+                onTap: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SahabaStoryScreen(catalog: widget.catalog, item: next, list: widget.list),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final st = context.services.settings;
+    final pal = BookPalette.of(context);
     return Scaffold(
+      backgroundColor: pal.paperEdge,
       appBar: AppBar(
         title: Text(item.ar, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
+          if (item.audio.isNotEmpty)
+            IconButton(key: const Key('sahaba.listenBtn'), tooltip: l.sahabaListen, icon: const RIcon(RIcons.headphones), onPressed: _listen),
           IconButton(key: const Key('sahaba.textSize'), tooltip: l.sahabaTextSize, icon: const RIcon(RIcons.textSize), onPressed: _textSize),
           ListenableBuilder(
             listenable: st,
@@ -991,78 +1239,56 @@ class _SahabaStoryScreenState extends State<SahabaStoryScreen> {
       body: ReadableWidth(
         child: ListenableBuilder(
           listenable: st,
-          builder: (context, _) {
-            final base = (theme.textTheme.bodyLarge ?? const TextStyle()).copyWith(
-              fontSize: 18 * st.storyScale,
-              height: 2.0,
-            );
-            return ListView(
-              key: const Key('sahaba.read'),
-              controller: _scroll,
-              padding: const EdgeInsets.fromLTRB(DesignTokens.spaceLg, DesignTokens.spaceMd, DesignTokens.spaceLg, DesignTokens.spaceXl),
-              children: [
-                _ListenCard(item: item),
-                if (item.audio.isNotEmpty) const SizedBox(height: DesignTokens.spaceSm),
-                if (hasQuiz)
-                  SegmentedButton<bool>(
-                    key: const Key('sahaba.tabs'),
-                    segments: [
-                      ButtonSegment(value: false, label: Text(l.sahabaTabStory)),
-                      ButtonSegment(value: true, label: Text(l.sahabaQuiz)),
-                    ],
-                    selected: {_quiz},
-                    showSelectedIcon: false,
-                    onSelectionChanged: (v) => setState(() => _quiz = v.first),
-                  ),
-                const SizedBox(height: DesignTokens.spaceSm),
-                if (_quiz)
-                  QuizView(key: ValueKey('quiz.${item.id}'), id: item.id, quiz: item.quiz!)
-                else ...[
-                  Card(
-                    margin: EdgeInsets.zero,
-                    child: Padding(
-                      padding: const EdgeInsets.all(DesignTokens.spaceLg),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            item.ar,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              color: theme.colorScheme.primary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: DesignTokens.spaceMd),
-                          ..._body(base),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: DesignTokens.spaceSm),
-                  _doneRow(),
-                  if (_next != null) ...[
-                    const SizedBox(height: DesignTokens.spaceSm),
-                    Card(
-                      margin: EdgeInsets.zero,
-                      child: ListTile(
-                        key: const Key('sahaba.next'),
-                        leading: RIcon(_doorIcons[_next!.group] ?? RIcons.book, color: theme.colorScheme.primary),
-                        title: Text(l.sahabaNext(_next!.ar)),
-                        subtitle: _next!.sub == null ? null : Text(_next!.sub!, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        trailing: const RIcon(RIcons.chevron, size: 18),
-                        onTap: () => Navigator.of(context).pushReplacement(
-                          MaterialPageRoute<void>(
-                            builder: (_) => SahabaStoryScreen(catalog: widget.catalog, item: _next!, list: widget.list),
-                          ),
+          builder: (context, _) => LayoutBuilder(
+            builder: (context, box) {
+              final size = 19.0 * st.storyScale;
+              const pad = BookPaper.contentPadding;
+              final w = box.maxWidth - pad.horizontal;
+              final h = box.maxHeight - pad.vertical - BookPaper.footerHeight;
+              final dir = Directionality.of(context);
+              final scaler = MediaQuery.textScalerOf(context);
+              final key = (w.round(), h.round(), size, dir, scaler);
+              if (key != _pagesKey) {
+                _pagesKey = key;
+                _pages = paginate(
+                  storyChunks(item, explainLabel: l.sahabaExplain, attribution: (s) => '${s.attribution} · ${s.grade}'),
+                  width: w,
+                  height: h,
+                  style: (k) => chunkStyle(k, size, pal),
+                  scaler: scaler,
+                  direction: dir,
+                );
+                if (_pager == null) {
+                  final saved = st.storyPage(item.id);
+                  _page = saved < _pages.length ? saved : 0;
+                  _pager = PageController(initialPage: _page);
+                } else {
+                  _page = _page.clamp(0, _pages.length);
+                  final to = _page;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (_pager?.hasClients ?? false) _pager!.jumpToPage(to);
+                  });
+                }
+              }
+              // Arabic book: the next page is on the left, so a swipe to the right turns it (the RTL PageView).
+              return PageView.builder(
+                key: const Key('sahaba.read'),
+                controller: _pager,
+                itemCount: _pages.length + 1,
+                onPageChanged: _onPage,
+                itemBuilder: (context, i) => i >= _pages.length
+                    ? _endPage(pal)
+                    : BookPaper(
+                        key: Key('sahaba.page.$i'),
+                        footer: _footer(i, pal),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [for (final c in _pages[i]) _chunk(c, size, pal)],
                         ),
                       ),
-                    ),
-                  ],
-                ],
-              ],
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -1085,66 +1311,6 @@ class _SahabaStoryScreenState extends State<SahabaStoryScreen> {
     );
   }
 
-  List<Widget> _body(TextStyle base) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    Widget source(String line, {String? anchor}) => Container(
-      margin: const EdgeInsets.only(top: DesignTokens.spaceMd),
-      padding: const EdgeInsets.only(top: DesignTokens.spaceSm),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: theme.dividerColor))),
-      child: Row(
-        children: [
-          const RIcon(RIcons.book, size: 16),
-          const SizedBox(width: 6),
-          Expanded(child: Text(line, key: const Key('sahaba.sourceLine'), style: theme.textTheme.bodySmall)),
-          TextButton(
-            key: const Key('sahaba.source'),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => InAppDocScreen(title: l.sahabaSource, asset: InAppDocScreen.sourcesAsset, anchor: 'sahaba'),
-              ),
-            ),
-            child: Text(l.sahabaSource),
-          ),
-        ],
-      ),
-    );
-    final it = item;
-    if (it is SahabaStory) {
-      return [
-        for (final p in it.paras.skip(it.paras.isNotEmpty && SahabaPara.marker.hasMatch(it.paras.first.text) == false && _norm(it.paras.first.text).startsWith(_norm(it.ar).split(' ').first) ? 1 : 0))
-          _para(p, it.notes, base),
-        if (it.notes.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: DesignTokens.spaceSm),
-            child: Text(l.sahabaMeaningsHint, style: theme.textTheme.bodySmall),
-          ),
-        source(_sourceLine(it)),
-      ];
-    }
-    if (it is SunnahStory) {
-      return [
-        Container(
-          padding: const EdgeInsets.all(DesignTokens.spaceMd),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.secondary.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-          ),
-          child: Text(it.hadith, key: const Key('sunnah.hadith'), style: base),
-        ),
-        const SizedBox(height: DesignTokens.spaceXs),
-        Text('${it.attribution} · ${it.grade}', style: theme.textTheme.bodySmall),
-        const SizedBox(height: DesignTokens.spaceMd),
-        Text(l.sahabaExplain, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)),
-        const SizedBox(height: DesignTokens.spaceXs),
-        for (final p in it.explanation.split('\n'))
-          if (p.trim().isNotEmpty)
-            Padding(padding: const EdgeInsets.only(bottom: DesignTokens.spaceSm), child: Text(p.trim(), style: base)),
-        source(l.sahabaSunnahSource),
-      ];
-    }
-    return const [];
-  }
 }
 
 /// «اختبر نفسك»: three questions, each answer showing the sentence of the story that holds it.

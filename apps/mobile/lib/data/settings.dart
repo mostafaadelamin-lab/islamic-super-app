@@ -182,6 +182,15 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// «أكمل القراءة»: the story read last and the book page reached in each story (0 = first page).
+  String? get lastStory => _prefs.getString('sahaba.last');
+  int storyPage(String id) => _prefs.getInt('sahabaPage.$id') ?? 0;
+  Future<void> setStoryPage(String id, int page) async {
+    await _prefs.setString('sahaba.last', id);
+    await _prefs.setInt('sahabaPage.$id', page);
+    notifyListeners();
+  }
+
   /// Reading text size of the stories.
   static const storyScaleMin = 0.85, storyScaleMax = 1.6;
   double get storyScale => (_prefs.getDouble('sahaba.scale') ?? 1.0).clamp(storyScaleMin, storyScaleMax);

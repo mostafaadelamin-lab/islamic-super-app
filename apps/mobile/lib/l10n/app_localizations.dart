@@ -95,7 +95,7 @@ abstract class AppLocalizations {
   /// shared key "about.fonts"
   ///
   /// In en, this message translates to:
-  /// **'Fonts: Quran — KFGQPC HAFS Uthmanic Script v18 (King Fahd Complex, unmodified, under its licence); interface — IBM Plex Sans Arabic, SIL Open Font License 1.1.'**
+  /// **'Fonts: Quran — KFGQPC HAFS Uthmanic Script v18 (King Fahd Complex, unmodified, under its licence); interface — IBM Plex Sans Arabic and, for «الصحابة والقصص» pages, Amiri, both SIL Open Font License 1.1.'**
   String get aboutFonts;
 
   /// shared key "about.openSource"
@@ -7364,6 +7364,18 @@ abstract class AppLocalizations {
   /// **'Read'**
   String get sahabaBadgeRead;
 
+  /// shared key "sahaba.contents"
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get sahabaContents;
+
+  /// shared key "sahaba.continue"
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get sahabaContinue;
+
   /// shared key "sahaba.entrySub"
   ///
   /// In en, this message translates to:
@@ -7381,6 +7393,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Short stories copied word for word from published books, many with an episode from the «Understand your religion» series.'**
   String get sahabaIntro;
+
+  /// shared key "sahaba.library"
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get sahabaLibrary;
+
+  /// shared key "sahaba.libraryCount"
+  ///
+  /// In en, this message translates to:
+  /// **'{books} books · {stories} stories'**
+  String sahabaLibraryCount(String books, String stories);
 
   /// shared key "sahaba.listen"
   ///
@@ -7405,6 +7429,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark as read'**
   String get sahabaMarkRead;
+
+  /// shared key "sahaba.markedRead"
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as read'**
+  String get sahabaMarkedRead;
 
   /// shared key "sahaba.marks"
   ///
@@ -7435,6 +7465,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next: {title}'**
   String sahabaNext(String title);
+
+  /// shared key "sahaba.nextInBook"
+  ///
+  /// In en, this message translates to:
+  /// **'Next story in this book'**
+  String get sahabaNextInBook;
+
+  /// shared key "sahaba.nextPage"
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get sahabaNextPage;
 
   /// shared key "sahaba.noResults"
   ///
@@ -7477,6 +7519,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'p. {n}'**
   String sahabaPage(String n);
+
+  /// shared key "sahaba.pageNofM"
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {m}'**
+  String sahabaPageNofM(String n, String m);
+
+  /// shared key "sahaba.pageOf"
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n}'**
+  String sahabaPageOf(String n);
+
+  /// shared key "sahaba.prevPage"
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get sahabaPrevPage;
 
   /// shared key "sahaba.quiz"
   ///
@@ -7538,6 +7598,12 @@ abstract class AppLocalizations {
   /// **'You got {score} of {total}'**
   String sahabaQuizScore(String score, String total);
 
+  /// shared key "sahaba.quizStart"
+  ///
+  /// In en, this message translates to:
+  /// **'Start the quiz'**
+  String get sahabaQuizStart;
+
   /// shared key "sahaba.read"
   ///
   /// In en, this message translates to:
@@ -7549,6 +7615,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} read'**
   String sahabaReadCount(String n);
+
+  /// shared key "sahaba.readOfTotal"
+  ///
+  /// In en, this message translates to:
+  /// **'{read} of {total} read'**
+  String sahabaReadOfTotal(String read, String total);
 
   /// shared key "sahaba.save"
   ///
@@ -7586,6 +7658,18 @@ abstract class AppLocalizations {
   /// **'From the Rattil wa Salli app — rattilwasalli.com'**
   String get sahabaShareFooter;
 
+  /// shared key "sahaba.shelfNotStarted"
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get sahabaShelfNotStarted;
+
+  /// shared key "sahaba.shelfRead"
+  ///
+  /// In en, this message translates to:
+  /// **'Read {n}'**
+  String sahabaShelfRead(String n);
+
   /// shared key "sahaba.source"
   ///
   /// In en, this message translates to:
@@ -7597,6 +7681,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Texts from al-Basha\'s «Suwar min Hayat al-Sahaba» and «al-Sahabiyat», Ibn al-Jawzi\'s «Sifat al-Safwa», Ibn Hazm\'s «Jawami al-Sira» and HadeethEnc. Full list on the sources page.'**
   String get sahabaSourcesNote;
+
+  /// shared key "sahaba.startReading"
+  ///
+  /// In en, this message translates to:
+  /// **'Start reading'**
+  String get sahabaStartReading;
 
   /// shared key "sahaba.storiesCount"
   ///
@@ -7621,6 +7711,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text size'**
   String get sahabaTextSize;
+
+  /// shared key "sahaba.theEnd"
+  ///
+  /// In en, this message translates to:
+  /// **'The end'**
+  String get sahabaTheEnd;
 
   /// shared key "sahaba.title"
   ///

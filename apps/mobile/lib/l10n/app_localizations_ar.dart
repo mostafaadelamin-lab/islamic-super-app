@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutFonts =>
-      'الخطوط: خط المصحف — خط مجمع الملك فهد (حفص، الإصدار ١٨) دون أي تعديل وفق رخصة المجمع؛ خط الواجهة — IBM Plex Sans Arabic برخصة SIL المفتوحة ١٫١.';
+      'الخطوط: خط المصحف — خط مجمع الملك فهد (حفص، الإصدار ١٨) دون أي تعديل وفق رخصة المجمع؛ خط الواجهة — IBM Plex Sans Arabic، وخط صفحات «الصحابة والقصص» — Amiri، وكلاهما برخصة SIL المفتوحة ١٫١.';
 
   @override
   String get aboutOpenSource => 'مفتوح المصدر ومجاني للأبد. بلا تتبع ولا إعلانات ولا مشتريات داخل التطبيق.';
@@ -4079,6 +4079,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sahabaBadgeRead => 'مقروءة';
 
   @override
+  String get sahabaContents => 'الفهرس';
+
+  @override
+  String get sahabaContinue => 'أكمل القراءة';
+
+  @override
   String get sahabaEntrySub =>
       'العشرة المبشرون بالجنة · أشهر الصحابة · أمهات المؤمنين · التابعون · الأنبياء · السيرة · قصص من السنة — تُقرأ وتُسمع';
 
@@ -4087,6 +4093,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sahabaIntro => 'قصص قصيرة منقولة حرفيًا من كتب منشورة، وفوق كثير منها حلقة صوتية من سلاسل «افهم دينك».';
+
+  @override
+  String get sahabaLibrary => 'المكتبة';
+
+  @override
+  String sahabaLibraryCount(String books, String stories) {
+    return '$books كتب · $stories قصة';
+  }
 
   @override
   String get sahabaListen => 'استمع';
@@ -4101,6 +4115,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sahabaMarkRead => 'علّمها مقروءة';
+
+  @override
+  String get sahabaMarkedRead => 'سُجّلت «قرأتها»';
 
   @override
   String get sahabaMarks => 'العلامات:';
@@ -4120,6 +4137,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String sahabaNext(String title) {
     return 'التالي: $title';
   }
+
+  @override
+  String get sahabaNextInBook => 'القصة التالية في الكتاب';
+
+  @override
+  String get sahabaNextPage => 'الصفحة التالية';
 
   @override
   String get sahabaNoResults => 'لا توجد قصة بهذا الاسم.';
@@ -4145,6 +4168,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String sahabaPage(String n) {
     return 'ص$n';
   }
+
+  @override
+  String sahabaPageNofM(String n, String m) {
+    return '$n من $m';
+  }
+
+  @override
+  String sahabaPageOf(String n) {
+    return 'صفحة $n';
+  }
+
+  @override
+  String get sahabaPrevPage => 'الصفحة السابقة';
 
   @override
   String get sahabaQuiz => 'اختبر نفسك';
@@ -4183,11 +4219,19 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get sahabaQuizStart => 'ابدأ الاختبار';
+
+  @override
   String get sahabaRead => 'اقرأ';
 
   @override
   String sahabaReadCount(String n) {
     return 'قرأت $n';
+  }
+
+  @override
+  String sahabaReadOfTotal(String read, String total) {
+    return 'قرأت $read من $total';
   }
 
   @override
@@ -4209,11 +4253,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sahabaShareFooter => 'من تطبيق «رتّل وصلِّ» — rattilwasalli.com';
 
   @override
+  String get sahabaShelfNotStarted => 'لم تبدأ';
+
+  @override
+  String sahabaShelfRead(String n) {
+    return 'قرأت $n';
+  }
+
+  @override
   String get sahabaSource => 'المصدر';
 
   @override
   String get sahabaSourcesNote =>
       'النصوص من: «صور من حياة الصحابة» و«صور من حياة الصحابيات» لعبد الرحمن رأفت الباشا، و«صفة الصفوة» لابن الجوزي، و«جوامع السيرة» لابن حزم، وموسوعة الأحاديث النبوية. القائمة كاملة في صفحة المصادر.';
+
+  @override
+  String get sahabaStartReading => 'ابدأ القراءة';
 
   @override
   String sahabaStoriesCount(String n) {
@@ -4228,6 +4283,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sahabaTextSize => 'حجم الخط';
+
+  @override
+  String get sahabaTheEnd => 'تمت القصة';
 
   @override
   String get sahabaTitle => 'الصحابة والقصص';
